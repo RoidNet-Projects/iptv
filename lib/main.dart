@@ -1,16 +1,14 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:media_kit/media_kit.dart';
-import 'package:media_kit_video/media_kit_video.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:video_player/video_player.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'channels.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  MediaKit.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   runApp(const MaterialApp(debugShowCheckedModeBanner: false, home: ZapperPage()));
 }
@@ -26,8 +24,7 @@ class _ZapperPageState extends State<ZapperPage> {
   int index = 0;
   int sourceIndex = 0;
   int token = 0; // Invalidates stale async work when the channel changes
-  Player? player;
-  VideoController? videoCtrl;
+  VideoPlayerController? video;
   WebViewController? web;
   bool showBanner = false, showList = false, failed = false;
   bool showExitHint = false;
@@ -66,14 +63,12 @@ class _ZapperPageState extends State<ZapperPage> {
     SharedPreferences.getInstance().then((p) => p.setInt('last', index));
     _banner();
 
-    // Dispose old player
-    final oldPlayer = player;
-    player = null;
-    videoCtrl = null;
+    final old = video;
+    video = null;
     web = null;
     failed = false;
     setState(() {});
-    oldPlayer?.dispose();
+    await old?.dispose();
 
     final ch = channels[index];
     // Try every source in order; the viewer never knows which one plays.
@@ -102,64 +97,27 @@ class _ZapperPageState extends State<ZapperPage> {
         return;
       }
 
-      // HLS / direct stream via media_kit (libmpv/ffmpeg)
-      final p = Player();
-      final vc = VideoController(p);
+      final c = VideoPlayerController.networkUrl(Uri.parse(src.url), httpHeaders: {
+        'User-Agent': 'Mozilla/5.0',
+        if (src.referrer.isNotEmpty) 'Referer': src.referrer,
+      });
       try {
-        final completer = Completer<bool>();
-        // Listen for errors
-        late StreamSubscription errSub;
-        errSub = p.stream.error.listen((error) {
-          if (!completer.isCompleted) completer.complete(false);
-          errSub.cancel();
-        });
-        // Listen for first video frame or playing state
-        late StreamSubscription playSub;
-        playSub = p.stream.playing.listen((playing) {
-          if (playing && !completer.isCompleted) {
-            completer.complete(true);
-            playSub.cancel();
-            errSub.cancel();
+        await c.initialize().timeout(const Duration(seconds: 7));
+        if (my != token) {
+          await c.dispose();
+          return;
+        }
+        c.addListener(() {
+          // Mid-stream failure: move on to the next source.
+          if (c.value.hasError && my == token && video == c) {
+            _play(index, s + 1, zapDir: zapDir, skipsLeft: skipsLeft);
           }
         });
-
-        await p.open(
-          Media(src.url, httpHeaders: {
-            'User-Agent': 'Mozilla/5.0',
-            if (src.referrer.isNotEmpty) 'Referer': src.referrer,
-          }),
-          play: true,
-        );
-
-        final ok = await completer.future.timeout(
-          const Duration(seconds: 10),
-          onTimeout: () => p.state.playing,
-        );
-        await errSub.cancel();
-        await playSub.cancel();
-
-        if (my != token) {
-          p.dispose();
-          return;
-        }
-
-        if (ok || p.state.playing) {
-          // Listen for mid-stream failure
-          p.stream.error.listen((error) {
-            if (my == token && player == p) {
-              _play(index, s + 1, zapDir: zapDir, skipsLeft: skipsLeft);
-            }
-          });
-          setState(() {
-            player = p;
-            videoCtrl = vc;
-          });
-          return;
-        } else {
-          p.dispose();
-        }
+        await c.play();
+        setState(() => video = c);
+        return;
       } catch (_) {
-        p.dispose();
+        await c.dispose();
       }
     }
     if (my != token) return;
@@ -283,7 +241,7 @@ class _ZapperPageState extends State<ZapperPage> {
     typeTimer?.cancel();
     exitTimer?.cancel();
     skipTimer?.cancel();
-    player?.dispose();
+    video?.dispose();
     focus.dispose();
     scroll.dispose();
     super.dispose();
@@ -305,7 +263,7 @@ class _ZapperPageState extends State<ZapperPage> {
         child: Scaffold(
           backgroundColor: Colors.black,
           body: Stack(fit: StackFit.expand, children: [
-            if (videoCtrl != null) Video(controller: videoCtrl!, fill: Colors.black),
+            if (video != null) Center(child: AspectRatio(aspectRatio: video!.value.aspectRatio, child: VideoPlayer(video!))),
             // IgnorePointer so the remote keys stay with our own key handler.
             if (web != null) IgnorePointer(child: WebViewWidget(controller: web!)),
             if (failed)
