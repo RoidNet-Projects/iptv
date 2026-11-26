@@ -9,9 +9,10 @@ class Source {
   final bool isYoutube;
   final String url; // stream url, or YouTube channel id
   final String referrer;
-  /// Force media_kit for this source (audio codec ExoPlayer can't decode,
-  /// e.g. MP2). Set in channels.json as "mpv": true; detected automatically
-  /// at runtime otherwise (see AudioProbe).
+  /// Route this source's audio through the media_kit sidecar (audio codec
+  /// ExoPlayer can't decode, e.g. MP2). Set in channels.json as "mpv": true;
+  /// detected automatically at runtime otherwise (see AudioProbe).
+  /// Video always plays on ExoPlayer — this flag only affects the sound.
   final bool mpv;
   Source(this.isYoutube, this.url, this.referrer, {this.mpv = false});
 }
