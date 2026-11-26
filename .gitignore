@@ -7,3 +7,4 @@ key.properties
 local.properties
 
 scripts/__pycache__/
+ispot-*.zip

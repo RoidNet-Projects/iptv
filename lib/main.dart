@@ -81,11 +81,20 @@ class _ZapperPageState extends State<ZapperPage> {
     final existing = audioPlayer;
     if (existing != null) return existing;
     final p = Player(
-      // 4 MB is plenty for audio and starts fast on weak boxes.
-      configuration: PlayerConfiguration(bufferSize: 4 * 1024 * 1024),
+      // 1 MB demuxer cache: small read-ahead keeps the sidecar close to
+      // the live edge so its audio tracks ExoPlayer's video.
+      configuration: PlayerConfiguration(bufferSize: 1024 * 1024),
     );
     // Audio only from the very first file: no video decoding at all.
     unawaited(p.setVideoTrack(VideoTrack.no()));
+    // A/V sync: ffmpeg's HLS demuxer starts live streams 3 segments BEHIND
+    // the live edge by default (live_start_index = -3) while ExoPlayer
+    // starts at the edge — that gap is the audio-lagging-video drift.
+    // Start at the newest segment instead.
+    final np = p.platform;
+    if (np is NativePlayer) {
+      unawaited(np.setProperty('demuxer-lavf-o', 'live_start_index=0'));
+    }
     audioPlayer = p;
     return p;
   }
@@ -425,7 +434,25 @@ class _ZapperPageState extends State<ZapperPage> {
         autofocus: true,
         descendantsAreFocusable: false,
         onKeyEvent: _onKey,
-        child: Scaffold(
+        child: GestureDetector(
+          // Touch phones have no remote keys: tap = OK (open/close the
+          // channel list), vertical swipe = channel zap. TV remotes keep
+          // the key path above.
+          behavior: HitTestBehavior.opaque,
+          onTap: () {
+            if (showList) {
+              setState(() => showList = false);
+            } else {
+              _openList();
+            }
+          },
+          onVerticalDragEnd: (d) {
+            if (showList || channels.isEmpty) return;
+            final v = d.primaryVelocity ?? 0;
+            if (v <= -250) _play(index + 1, 0, zapDir: 1, skipsLeft: maxAutoSkips);
+            if (v >= 250) _play(index - 1, 0, zapDir: -1, skipsLeft: maxAutoSkips);
+          },
+          child: Scaffold(
           backgroundColor: Colors.black,
           body: Stack(fit: StackFit.expand, children: [
             if (video != null) Center(child: AspectRatio(aspectRatio: video!.value.aspectRatio, child: VideoPlayer(video!))),
@@ -506,6 +533,7 @@ class _ZapperPageState extends State<ZapperPage> {
             if (showList) _channelListPanel(),
           ]),
         ),
+        ),
       ),
     );
   }
@@ -575,7 +603,14 @@ class _ZapperPageState extends State<ZapperPage> {
     final ch = channels[i];
     final selected = i == listIndex; // cursor
     final playing = i == index; // channel currently on screen
-    return Container(
+    return GestureDetector(
+      // Touch: tapping a row tunes it (same as OK on the remote).
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        listIndex = i;
+        _play(i, 0);
+      },
+      child: Container(
       margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       height: rowH - 8,
       decoration: BoxDecoration(
@@ -632,6 +667,7 @@ class _ZapperPageState extends State<ZapperPage> {
             child: Icon(Icons.play_circle_fill, color: Color(0xFFFFB300), size: 22),
           ),
       ]),
+    ),
     );
   }
 
@@ -698,7 +734,9 @@ class _LogoImageState extends State<_LogoImage> {
             .timeout(const Duration(seconds: 6));
         if (r.statusCode == 200 && r.bodyBytes.length > 64) bytes = r.bodyBytes;
       } catch (_) {}
-      if (bytes != null && _cache.length > 200) _cache.clear();
+      // 600 entries ≈ 5 MB worst case — comfortably above the channel count
+      // (264) so a full scroll never wipes the cache and refetches every logo.
+      if (bytes != null && _cache.length > 600) _cache.clear();
       _cache[widget.url] = bytes;
       if (mounted) {
         setState(() {
