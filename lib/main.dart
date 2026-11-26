@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:http/http.dart' as http;
 import 'package:media_kit/media_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:video_player/video_player.dart';
@@ -54,6 +55,11 @@ class _ZapperPageState extends State<ZapperPage> {
   bool audioActive = false; // sidecar currently owns the sound
   int audioRetries = 0;
 
+  // Small on-screen diagnostic line for the audio chain (MP2 channels only):
+  // shows probe/sidecar state so audio problems are visible while tuning.
+  String? audioHint;
+  Timer? audioHintTimer;
+
   @override
   void initState() {
     super.initState();
@@ -71,10 +77,18 @@ class _ZapperPageState extends State<ZapperPage> {
   }
 
   /// Lazily creates the audio-only sidecar player (once per app run).
-  Player _ensureAudio() => audioPlayer ??= Player(
-        // 4 MB is plenty for audio and starts fast on weak boxes.
-        configuration: PlayerConfiguration(bufferSize: 4 * 1024 * 1024),
-      );
+  Player _ensureAudio() {
+    final existing = audioPlayer;
+    if (existing != null) return existing;
+    final p = Player(
+      // 4 MB is plenty for audio and starts fast on weak boxes.
+      configuration: PlayerConfiguration(bufferSize: 4 * 1024 * 1024),
+    );
+    // Audio only from the very first file: no video decoding at all.
+    unawaited(p.setVideoTrack(VideoTrack.no()));
+    audioPlayer = p;
+    return p;
+  }
 
   /// Plays channel [n] starting at source [k].
   /// When [zapDir] is +1 or -1 (channel up/down), automatically skips dead channels
@@ -187,11 +201,13 @@ class _ZapperPageState extends State<ZapperPage> {
       if (my != token) return;
       audioErrSub?.cancel();
       final done = Completer<bool>();
+      String? firstErr;
       late final StreamSubscription ps, es;
       ps = p.stream.playing.listen((v) {
         if (v && !done.isCompleted) done.complete(true);
       });
-      es = p.stream.error.listen((_) {
+      es = p.stream.error.listen((e) {
+        firstErr ??= '$e';
         if (!done.isCompleted) done.complete(false);
       });
       await p.open(
@@ -215,14 +231,18 @@ class _ZapperPageState extends State<ZapperPage> {
       if (my != token) return;
       if (ok) {
         audioActive = true;
+        _showAudioHint('الصوت الجانبي يعمل ✓');
         // The sidecar owns the sound now: silence ExoPlayer so a false
         // detection can never produce an echo.
         await video?.setVolume(0.0);
         audioErrSub = p.stream.error.listen((_) => _onAudioError(src, my));
       } else {
+        _showAudioHint('فشل الصوت: ${firstErr ?? 'مهلة 10 ثوان'}');
         unawaited(p.stop());
       }
-    } catch (_) {}
+    } catch (e) {
+      _showAudioHint('استثناء الصوت: $e');
+    }
   }
 
   /// Sidecar died mid-stream (live streams hiccup): retry it a couple of
@@ -232,11 +252,22 @@ class _ZapperPageState extends State<ZapperPage> {
     audioActive = false;
     if (audioRetries >= 2) return;
     audioRetries++;
+    _showAudioHint('انقطع الصوت — إعادة المحاولة...');
     Timer(const Duration(seconds: 8), () {
       if (mounted && my == token && !audioActive && video != null) {
         _startMpvAudio(src, my);
       }
     });
+  }
+
+  void _showAudioHint(String msg) {
+    if (!mounted) return;
+    audioHint = msg;
+    audioHintTimer?.cancel();
+    audioHintTimer = Timer(const Duration(seconds: 6), () {
+      if (mounted) setState(() => audioHint = null);
+    });
+    setState(() {});
   }
 
   void _probeAudio(Source src, int my) {
@@ -247,6 +278,12 @@ class _ZapperPageState extends State<ZapperPage> {
         await Future<void>.delayed(const Duration(seconds: 3));
         if (!mounted || my != token || video == null) return;
         final need = await AudioProbe.needsMpv(src.url, referrer: src.referrer);
+        final v = AudioProbe.lastVerdict;
+        if (v == 'fetch-failed' || v == 'segment-fetch-failed' || v == 'probe-exception') {
+          _showAudioHint('فحص الصوت تعطل: $v');
+        } else if (need) {
+          _showAudioHint('MP2 → تشغيل الصوت الجانبي...');
+        }
         if (mounted && need && my == token && video != null && !audioActive) {
           await _startMpvAudio(src, my);
         }
@@ -366,6 +403,7 @@ class _ZapperPageState extends State<ZapperPage> {
     typeTimer?.cancel();
     exitTimer?.cancel();
     skipTimer?.cancel();
+    audioHintTimer?.cancel();
     video?.dispose();
     audioErrSub?.cancel();
     audioPlayer?.dispose();
@@ -452,6 +490,19 @@ class _ZapperPageState extends State<ZapperPage> {
                 ),
               ),
             if (typed.isNotEmpty) Positioned(top: 24, right: 24, child: Text(typed, style: const TextStyle(color: Colors.white, fontSize: 56))),
+            if (audioHint != null)
+              Positioned(
+                bottom: 120,
+                left: 24,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  color: Colors.black87,
+                  child: Text(
+                    audioHint!,
+                    style: const TextStyle(color: Colors.amberAccent, fontSize: 17),
+                  ),
+                ),
+              ),
             if (showList) _channelListPanel(),
           ]),
         ),
@@ -585,12 +636,6 @@ class _ZapperPageState extends State<ZapperPage> {
   }
 
   Widget _logo(Channel ch) {
-    final Widget fallback = Center(
-      child: Text(
-        ch.name.isNotEmpty ? ch.name.substring(0, 1) : '?',
-        style: const TextStyle(color: Color(0xFFBFD3EC), fontSize: 20, fontWeight: FontWeight.w700),
-      ),
-    );
     return Container(
       width: 46,
       height: 46,
@@ -599,16 +644,82 @@ class _ZapperPageState extends State<ZapperPage> {
         borderRadius: BorderRadius.circular(10),
       ),
       clipBehavior: Clip.antiAlias,
-      child: ch.logo.isEmpty
-          ? fallback
-          : Image.network(
-              ch.logo,
-              cacheWidth: 92, // decode small: logos are cheap to scroll
-              filterQuality: FilterQuality.low,
-              gaplessPlayback: true,
-              fit: BoxFit.contain,
-              errorBuilder: (_, __, ___) => fallback,
-            ),
+      child: ch.logo.isEmpty ? _logoFallback(ch) : _LogoImage(url: ch.logo, fallback: _logoFallback(ch)),
+    );
+  }
+
+  Widget _logoFallback(Channel ch) => Center(
+    child: Text(
+      ch.name.isNotEmpty ? ch.name.substring(0, 1) : '?',
+      style: const TextStyle(color: Color(0xFFBFD3EC), fontSize: 20, fontWeight: FontWeight.w700),
+    ),
+  );
+}
+
+/// Robust logo loader: hard 6 s timeout + negative cache, so a blocked or
+/// hanging CDN (e.g. imgur, blocked in some countries) shows the channel
+/// initial instead of an empty box forever. Logos are decoded at 92 px —
+/// scrolling the list stays cheap.
+class _LogoImage extends StatefulWidget {
+  final String url;
+  final Widget fallback;
+  const _LogoImage({required this.url, required this.fallback});
+
+  @override
+  State<_LogoImage> createState() => _LogoImageState();
+}
+
+class _LogoImageState extends State<_LogoImage> {
+  static final Map<String, Uint8List?> _cache = {};
+  Uint8List? _bytes;
+  bool _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  void _load() {
+    final cached = _cache[widget.url];
+    if (cached != null) {
+      _bytes = cached;
+      return;
+    }
+    if (_cache.containsKey(widget.url)) {
+      _failed = true; // known-dead URL: don't hammer it again this run
+      return;
+    }
+    unawaited(() async {
+      Uint8List? bytes;
+      try {
+        final r = await http
+            .get(Uri.parse(widget.url), headers: {'User-Agent': 'Mozilla/5.0'})
+            .timeout(const Duration(seconds: 6));
+        if (r.statusCode == 200 && r.bodyBytes.length > 64) bytes = r.bodyBytes;
+      } catch (_) {}
+      if (bytes != null && _cache.length > 200) _cache.clear();
+      _cache[widget.url] = bytes;
+      if (mounted) {
+        setState(() {
+          _bytes = bytes;
+          _failed = bytes == null;
+        });
+      }
+    }());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final b = _bytes;
+    if (b == null) return _failed ? widget.fallback : const SizedBox.shrink();
+    return Image.memory(
+      b,
+      cacheWidth: 92,
+      filterQuality: FilterQuality.low,
+      gaplessPlayback: true,
+      fit: BoxFit.contain,
+      errorBuilder: (_, __, ___) => widget.fallback,
     );
   }
 }

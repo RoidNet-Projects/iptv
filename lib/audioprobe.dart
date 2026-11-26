@@ -15,6 +15,10 @@ class AudioProbe {
   /// In-memory cache: one probe per source URL per app run.
   static final Map<String, bool> _cache = {};
 
+  /// Last probe outcome (diagnostics): e.g. 'ts:mp2', 'master:safe-audio',
+  /// 'fetch-failed', 'ts:no-pmt'. Read right after [needsMpv] returns.
+  static String? lastVerdict;
+
   static const _timeout = Duration(seconds: 4);
   static const _tsBytes = 320 * 1024; // ~300ms of a live stream: PAT+PMT repeat
 
@@ -30,12 +34,20 @@ class AudioProbe {
   static Future<bool> _probe(String url, String referrer) async {
     try {
       final body = await _getText(url, referrer);
-      if (body == null || !body.contains('#EXTM3U')) return false;
+      if (body == null) {
+        lastVerdict = 'fetch-failed';
+        return false;
+      }
+      if (!body.contains('#EXTM3U')) {
+        lastVerdict = 'not-m3u8';
+        return false;
+      }
       if (body.contains('#EXT-X-STREAM-INF')) {
         return _probeMaster(body, url, referrer);
       }
       return _probeMediaPlaylist(body, url, referrer);
     } catch (_) {
+      lastVerdict = 'probe-exception';
       return false;
     }
   }
@@ -56,8 +68,14 @@ class AudioProbe {
         }
       }
     }
-    if (unsafe) return true;
-    if (declaredAudio) return false;
+    if (unsafe) {
+      lastVerdict = 'master:unsafe-audio';
+      return true;
+    }
+    if (declaredAudio) {
+      lastVerdict = 'master:safe-audio';
+      return false;
+    }
 
     // Audio may live in a separate rendition; its playlist holds the truth.
     if (body.contains('TYPE=AUDIO')) {
@@ -78,17 +96,32 @@ class AudioProbe {
 
   /// Media playlist: fetch the start of the first segment and read the PMT.
   static Future<bool> _probeMediaPlaylist(String body, String url, String referrer) async {
-    if (body.contains('#EXT-X-MAP')) return false; // fMP4: CODECS is declared by spec
+    if (body.contains('#EXT-X-MAP')) {
+      lastVerdict = 'fmp4:declared-by-spec';
+      return false; // fMP4: CODECS is declared by spec
+    }
     for (final line in body.split('\n')) {
       final l = line.trim();
       if (l.isEmpty || l.startsWith('#')) continue;
       final segUrl = Uri.parse(url).resolve(l).toString();
       final data = await _getBytes(segUrl, referrer, _tsBytes);
-      if (data == null || data.length < 188) return false;
+      if (data == null) {
+        lastVerdict = 'segment-fetch-failed';
+        return false;
+      }
+      if (data.length < 188) {
+        lastVerdict = 'segment-too-short';
+        return false;
+      }
       // Not a TS stream (fMP4/WebVTT/...): assume declared-safe.
-      if (data[0] != 0x47 || data[188] != 0x47) return false;
-      return _tsAudioNeedsMpv(data);
+      if (data[0] != 0x47 || data[188] != 0x47) {
+        lastVerdict = 'not-ts';
+        return false;
+      }
+      final r = _tsAudioNeedsMpv(data);
+      return r;
     }
+    lastVerdict = 'no-segment-lines';
     return false;
   }
 
@@ -180,7 +213,10 @@ class AudioProbe {
         sawPmt = true;
       }
     }
-    if (!sawPmt) return false;
+    if (!sawPmt) {
+      lastVerdict = 'ts:no-pmt';
+      return false;
+    }
     var unsafe = false;
     for (final t in streamTypes.values) {
       switch (t) {
@@ -201,6 +237,7 @@ class AudioProbe {
           break;
       }
     }
+    lastVerdict = unsafe ? 'ts:mp2-family' : 'ts:safe-audio';
     return unsafe;
   }
 
