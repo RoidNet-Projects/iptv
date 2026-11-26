@@ -88,6 +88,9 @@ jobs:
       - name: Accept Android Licenses
         run: yes | flutter doctor --android-licenses || true
 
+      - name: Generate Android Host Project
+        run: bash scripts/setup.sh
+
       - name: Prepare Android Signing
         run: |
           # Create key.properties dynamically
