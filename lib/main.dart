@@ -483,6 +483,14 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
           child: Scaffold(
           backgroundColor: Colors.black,
           body: Stack(fit: StackFit.expand, children: [
+            // Inner stack: the video and the transient overlays (banner,
+            // hints, typed digits...) toggle on and off freely. If they
+            // toggled as siblings of the channel-list panel, the panel's
+            // slot in the children list would shift and Flutter would
+            // REMOUNT it — resetting the list scroll to the top while the
+            // cursor stays put (the list "jumping back to the start" by
+            // itself, e.g. when the 4s banner hides while it is open).
+            Stack(fit: StackFit.expand, children: [
             if (video != null) Center(child: AspectRatio(aspectRatio: video!.value.aspectRatio, child: VideoPlayer(video!))),
             // IgnorePointer so the remote keys stay with our own key handler.
             if (web != null) IgnorePointer(child: WebViewWidget(controller: web!)),
@@ -558,6 +566,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
                   ),
                 ),
               ),
+            ]),
             if (showList) _channelListPanel(),
           ]),
         ),
