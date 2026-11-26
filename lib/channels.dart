@@ -9,14 +9,19 @@ class Source {
   final bool isYoutube;
   final String url; // stream url, or YouTube channel id
   final String referrer;
-  Source(this.isYoutube, this.url, this.referrer);
+  /// Force media_kit for this source (audio codec ExoPlayer can't decode,
+  /// e.g. MP2). Set in channels.json as "mpv": true; detected automatically
+  /// at runtime otherwise (see AudioProbe).
+  final bool mpv;
+  Source(this.isYoutube, this.url, this.referrer, {this.mpv = false});
 }
 
 class Channel {
   final String name;
   final String logo;
+  final String group;
   final List<Source> sources;
-  Channel(this.name, this.logo, this.sources);
+  Channel(this.name, this.logo, this.group, this.sources);
 }
 
 List<Channel>? _parse(String body) {
@@ -30,10 +35,10 @@ List<Channel>? _parse(String body) {
         if (s['type'] == 'yt') {
           srcs.add(Source(true, '${s['id']}', ''));
         } else {
-          srcs.add(Source(false, '${s['url']}', '${s['ref'] ?? ''}'));
+          srcs.add(Source(false, '${s['url']}', '${s['ref'] ?? ''}', mpv: s['mpv'] == true));
         }
       }
-      if (srcs.isNotEmpty) out.add(Channel('${c['name']}', '${c['logo'] ?? ''}', srcs));
+      if (srcs.isNotEmpty) out.add(Channel('${c['name']}', '${c['logo'] ?? ''}', '${c['group'] ?? ''}', srcs));
     }
     return out.isEmpty ? null : out;
   } catch (_) {

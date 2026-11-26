@@ -5,3 +5,5 @@ android/
 *.keystore
 key.properties
 local.properties
+
+scripts/__pycache__/

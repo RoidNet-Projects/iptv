@@ -1,4 +1,4 @@
-import json,re
+import json,re,subprocess,concurrent.futures as cf
 live=json.load(open('channels.json'))
 YT={'Al Arabiya':'UCahpxixMCwoANAftn6IxkTg','Sky News Arabia':'UCIJXOvggjKtCagMfxvcCzAA','Al Hadath':'UCrj5BGAhtWxDfqbza9T9hqA','France 24 Arabic':'UCdTyuXgmJkG_O8_75eqej-w','DW Arabic':'UC30ditU5JI16o5NbFsHde_Q','Al Ghad':'UCH4UNKBHSNwstan99YDoCVg'}
 def norm(n):
@@ -21,5 +21,28 @@ for e in by.values():
     e['sources'].sort(key=lambda s:(s['type']=='yt',-s.get('q',0)))
     out.append(e)
 out.sort(key=lambda e:(e['group'],e['name'].lower()))
+
+# Audio-codec check: ExoPlayer (video_player) silently drops audio it cannot
+# decode (MP2/AC-3/DTS are common in Arabic IPTV TS streams) -> those sources
+# must be flagged "mpv": true so the app routes them to media_kit/ffmpeg.
+def needs_mpv(s):
+    if s['type']!='hls': return False
+    try:
+        cmd=['ffprobe','-v','error','-user-agent','Mozilla/5.0']
+        if s.get('ref'): cmd+=['-headers',f"Referer: {s['ref']}\r\n"]
+        cmd+=['-show_entries','stream=codec_name,codec_type','-of','csv=p=0','-rw_timeout','15000000',s['url']]
+        r=subprocess.run(cmd,capture_output=True,text=True,timeout=25)
+        auds=[l.split(',')[0] for l in r.stdout.strip().splitlines() if len(l.split(','))>1 and l.split(',')[1]=='audio']
+        return bool(auds) and auds[0] not in ('aac','mp3')
+    except Exception:
+        return False
+with cf.ThreadPoolExecutor(8) as ex:
+    flags=list(ex.map(needs_mpv,[s for e in out for s in e['sources']]))
+i=0
+for e in out:
+    for s in e['sources']:
+        if flags[i]: s['mpv']=True
+        i+=1
+
 json.dump(out,open('public/channels.json','w'),ensure_ascii=False)
-print(len(out),'channels;',sum(1 for e in out if len({s['type'] for s in e['sources']})>1),'with both sources;',sum(1 for e in out if len(e['sources'])>1),'with fallback')
+print(len(out),'channels;',sum(1 for e in out if len({s['type'] for s in e['sources']})>1),'with both sources;',sum(1 for e in out if len(e['sources'])>1),'with fallback;',sum(1 for f in flags if f),'need mpv')
