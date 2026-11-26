@@ -1,13 +1,16 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:media_kit/media_kit.dart';
+import 'package:media_kit_video/media_kit_video.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:video_player/video_player.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'channels.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  MediaKit.ensureInitialized();
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
   runApp(const MaterialApp(debugShowCheckedModeBanner: false, home: ZapperPage()));
 }
@@ -23,7 +26,8 @@ class _ZapperPageState extends State<ZapperPage> {
   int index = 0;
   int sourceIndex = 0;
   int token = 0; // Invalidates stale async work when the channel changes
-  VideoPlayerController? video;
+  Player? player;
+  VideoController? videoCtrl;
   WebViewController? web;
   bool showBanner = false, showList = false, failed = false;
   bool showExitHint = false;
@@ -61,12 +65,16 @@ class _ZapperPageState extends State<ZapperPage> {
     sourceIndex = k;
     SharedPreferences.getInstance().then((p) => p.setInt('last', index));
     _banner();
-    final old = video;
-    video = null;
+
+    // Dispose old player
+    final oldPlayer = player;
+    player = null;
+    videoCtrl = null;
     web = null;
     failed = false;
     setState(() {});
-    await old?.dispose();
+    oldPlayer?.dispose();
+
     final ch = channels[index];
     // Try every source in order; the viewer never knows which one plays.
     for (var s = k; s < ch.sources.length; s++) {
@@ -75,36 +83,83 @@ class _ZapperPageState extends State<ZapperPage> {
       final src = ch.sources[s];
       if (src.isYoutube) {
         final ytUrl = src.url.startsWith('UC')
-            ? 'https://www.youtube.com/embed/live_stream?channel=${src.url}&autoplay=1'
-            : 'https://www.youtube.com/embed/${src.url}?autoplay=1';
+            ? 'https://www.youtube.com/embed/live_stream?channel=${src.url}&autoplay=1&playsinline=1'
+            : 'https://www.youtube.com/embed/${src.url}?autoplay=1&playsinline=1';
         final w = WebViewController()
           ..setJavaScriptMode(JavaScriptMode.unrestricted)
-          ..loadRequest(Uri.parse(ytUrl));
+          ..setBackgroundColor(Colors.black)
+          ..setUserAgent('Mozilla/5.0 (Linux; Android 11; TV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36');
+        final platform = w.platform;
+        if (platform is AndroidWebViewController) {
+          await platform.setMediaPlaybackRequiresUserGesture(false);
+        }
+        await w.loadRequest(
+          Uri.parse(ytUrl),
+          headers: const {'Referer': 'https://www.youtube.com/'},
+        );
         if (my != token) return;
         setState(() => web = w);
         return;
       }
-      final c = VideoPlayerController.networkUrl(Uri.parse(src.url), httpHeaders: {
-        'User-Agent': 'Mozilla/5.0',
-        if (src.referrer.isNotEmpty) 'Referer': src.referrer,
-      });
+
+      // HLS / direct stream via media_kit (libmpv/ffmpeg)
+      final p = Player();
+      final vc = VideoController(p);
       try {
-        await c.initialize().timeout(const Duration(seconds: 7));
-        if (my != token) {
-          await c.dispose();
-          return;
-        }
-        c.addListener(() {
-          // Mid-stream failure: move on to the next source.
-          if (c.value.hasError && my == token && video == c) {
-            _play(index, s + 1, zapDir: zapDir, skipsLeft: skipsLeft);
+        final completer = Completer<bool>();
+        // Listen for errors
+        late StreamSubscription errSub;
+        errSub = p.stream.error.listen((error) {
+          if (!completer.isCompleted) completer.complete(false);
+          errSub.cancel();
+        });
+        // Listen for first video frame or playing state
+        late StreamSubscription playSub;
+        playSub = p.stream.playing.listen((playing) {
+          if (playing && !completer.isCompleted) {
+            completer.complete(true);
+            playSub.cancel();
+            errSub.cancel();
           }
         });
-        await c.play();
-        setState(() => video = c);
-        return;
+
+        await p.open(
+          Media(src.url, httpHeaders: {
+            'User-Agent': 'Mozilla/5.0',
+            if (src.referrer.isNotEmpty) 'Referer': src.referrer,
+          }),
+          play: true,
+        );
+
+        final ok = await completer.future.timeout(
+          const Duration(seconds: 10),
+          onTimeout: () => p.state.playing,
+        );
+        await errSub.cancel();
+        await playSub.cancel();
+
+        if (my != token) {
+          p.dispose();
+          return;
+        }
+
+        if (ok || p.state.playing) {
+          // Listen for mid-stream failure
+          p.stream.error.listen((error) {
+            if (my == token && player == p) {
+              _play(index, s + 1, zapDir: zapDir, skipsLeft: skipsLeft);
+            }
+          });
+          setState(() {
+            player = p;
+            videoCtrl = vc;
+          });
+          return;
+        } else {
+          p.dispose();
+        }
       } catch (_) {
-        await c.dispose();
+        p.dispose();
       }
     }
     if (my != token) return;
@@ -228,7 +283,7 @@ class _ZapperPageState extends State<ZapperPage> {
     typeTimer?.cancel();
     exitTimer?.cancel();
     skipTimer?.cancel();
-    video?.dispose();
+    player?.dispose();
     focus.dispose();
     scroll.dispose();
     super.dispose();
@@ -250,7 +305,7 @@ class _ZapperPageState extends State<ZapperPage> {
         child: Scaffold(
           backgroundColor: Colors.black,
           body: Stack(fit: StackFit.expand, children: [
-            if (video != null) Center(child: AspectRatio(aspectRatio: video!.value.aspectRatio, child: VideoPlayer(video!))),
+            if (videoCtrl != null) Video(controller: videoCtrl!, fill: Colors.black),
             // IgnorePointer so the remote keys stay with our own key handler.
             if (web != null) IgnorePointer(child: WebViewWidget(controller: web!)),
             if (failed)
