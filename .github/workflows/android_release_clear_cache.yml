@@ -1,0 +1,168 @@
+name: Professional Flutter Android Release (Clear Cache)
+
+# This workflow is identical to the main release but FORCES a clean build by ignoring caches.
+# Use this when you have weird compiler errors or after refactoring sensitive services like AdsService.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'Version name (e.g. 1.0.0)'
+        required: true
+        default: '1.0.0'
+      version_code:
+        description: 'Version code (e.g. 1)'
+        required: true
+        default: '1'
+      build_type:
+        description: 'Target Build Format'
+        required: true
+        default: 'apk'
+        type: choice
+        options:
+          - aab
+          - apk
+          - both
+      send_telegram:
+        description: '📱 Send apk to Telegram'
+        required: false
+        default: true
+        type: boolean
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    name: Build Android (Clean)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      APP_NAME: ${{ github.event.repository.name }}
+      GRADLE_OPTS: >-
+        -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g"
+        -Dorg.gradle.daemon=false
+        -Dorg.gradle.vfs.watch=false
+        -Dorg.gradle.parallel=true
+        -Dorg.gradle.caching=false
+      JAVA_OPTS: "-Xmx3g"
+      FLUTTER_NO_INTERACTIVE: true
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # NO CACHE STEP HERE - Forcing a fresh start
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: false
+
+      - name: Accept Android Licenses
+        run: yes | flutter doctor --android-licenses || true
+
+      - name: Prepare Android Signing
+        run: |
+          echo "storePassword=${{ secrets.KEYSTORE_STORE_PASSWORD }}" > android/key.properties
+          echo "keyPassword=${{ secrets.KEYSTORE_KEY_PASSWORD }}" >> android/key.properties
+          echo "keyAlias=${{ secrets.KEYSTORE_KEY_ALIAS }}" >> android/key.properties
+          echo "storeFile=upload-key.jks" >> android/key.properties
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/upload-key.jks
+          sed -i '/org.gradle.java.home/d' android/gradle.properties || true
+
+      - name: Update Version Numbers
+        run: |
+          sed -i "s/^version: .*/version: ${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }}/" pubspec.yaml
+          echo "✅ Build Version: ${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }}"
+
+      - name: Install Dependencies
+        run: |
+          flutter clean
+          flutter pub get
+          # Patch third-party packages still using deprecated proguard-android.txt under AGP 9
+          find ~/.pub-cache/hosted/pub.dev/ -name "build.gradle" -exec sed -i "s/proguard-android\.txt/proguard-android-optimize\.txt/g" {} + || true
+
+      # --- Build Bundle (AAB) ---
+      - name: Build Release AAB
+        if: ${{ github.event.inputs.build_type == 'aab' || github.event.inputs.build_type == 'both' }}
+        run: flutter build appbundle --release --android-skip-build-dependency-validation
+
+
+      # --- Build APKs ---
+      - name: Build Release APK
+        if: ${{ github.event.inputs.build_type == 'apk' || github.event.inputs.build_type == 'both' }}
+        run: flutter build apk --release --split-per-abi --android-skip-build-dependency-validation
+
+
+      # --- Create GitHub Release ---
+      - name: Publish GitHub Release
+        if: ${{ success() }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: "v${{ github.event.inputs.version_name }}-clean-${{ github.event.inputs.version_code }}"
+          name: "Clean Release v${{ github.event.inputs.version_name }}"
+          files: |
+             build/app/outputs/bundle/release/*.aab
+             build/app/outputs/apk/release/*.apk
+          fail_on_unmatched_files: false
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # --- Send APK to Telegram (user account / MTProto, up to 2GB) ---
+      - name: Set up Python
+        if: ${{ success() && github.event.inputs.send_telegram == 'true' && (github.event.inputs.build_type == 'apk' || github.event.inputs.build_type == 'both') }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Send APK to Telegram
+        if: ${{ success() && github.event.inputs.send_telegram == 'true' && (github.event.inputs.build_type == 'apk' || github.event.inputs.build_type == 'both') }}
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          pip install --quiet telethon
+          APK_PATH="build/app/outputs/apk/release/app-arm64-v8a-release.apk"
+          if [ ! -f "$APK_PATH" ]; then
+            echo "❌ APK not found: $APK_PATH"
+            exit 1
+          fi
+          python .github/scripts/send_to_telegram.py "$APK_PATH" \
+            "🚀 ${{ github.event.repository.name }} v${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }}"
+
+      # --- Notify on build FAILURE (short message, no logs) ---
+      - name: Set up Python (on failure)
+        if: ${{ failure() }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Notify Telegram on failure
+        if: ${{ failure() }}
+        continue-on-error: true
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          pip install --quiet telethon
+          python .github/scripts/notify_telegram.py \
+            "❌ Build FAILED\n📦 ${{ github.event.repository.name }}\n🏷️  v${{ github.event.inputs.version_name }}+${{ github.event.inputs.version_code }}\n⚙️  ${{ github.event.inputs.build_type }}\n🔗 ${RUN_URL}"
