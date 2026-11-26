@@ -30,7 +30,7 @@ class ZapperPage extends StatefulWidget {
   State<ZapperPage> createState() => _ZapperPageState();
 }
 
-class _ZapperPageState extends State<ZapperPage> {
+class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
   List<Channel> channels = [];
   int index = 0;
   int sourceIndex = 0;
@@ -44,6 +44,7 @@ class _ZapperPageState extends State<ZapperPage> {
   int listIndex = 0;
   String typed = '';
   Timer? bannerTimer, typeTimer, exitTimer, skipTimer;
+  bool _pausedByLifecycle = false;
   final focus = FocusNode();
   final scroll = ScrollController();
   static const rowH = 68.0;
@@ -63,7 +64,33 @@ class _ZapperPageState extends State<ZapperPage> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _start();
+  }
+
+  /// The audio sidecar (mpv) keeps playing when the app goes to the
+  /// background — unlike ExoPlayer it does not follow the activity
+  /// lifecycle. Pause everything on background; re-tune on return so live
+  /// streams (and the sidecar's A/V sync) start fresh instead of drifting.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) {
+      _pausedByLifecycle = true;
+      video?.pause();
+      unawaited(audioPlayer?.pause());
+      final w = web;
+      if (w != null) {
+        unawaited(() async {
+          try {
+            await w.runJavaScript(
+                'document.querySelectorAll("video").forEach(v => v.pause())');
+          } catch (_) {}
+        }());
+      }
+    } else if (state == AppLifecycleState.resumed && _pausedByLifecycle) {
+      _pausedByLifecycle = false;
+      if (mounted && channels.isNotEmpty) _play(index, sourceIndex);
+    }
   }
 
   Future<void> _start() async {
@@ -408,6 +435,7 @@ class _ZapperPageState extends State<ZapperPage> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     bannerTimer?.cancel();
     typeTimer?.cancel();
     exitTimer?.cancel();
