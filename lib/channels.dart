@@ -22,7 +22,11 @@ class Channel {
   final String logo;
   final String group;
   final List<Source> sources;
-  Channel(this.name, this.logo, this.group, this.sources);
+  /// Collapsible category in the channel list (from channels.json "cat").
+  /// Consecutive channels sharing the same non-empty cat are shown under one
+  /// expandable header row — folded by default.
+  final String cat;
+  Channel(this.name, this.logo, this.group, this.sources, {this.cat = ''});
 }
 
 List<Channel>? _parse(String body) {
@@ -39,7 +43,7 @@ List<Channel>? _parse(String body) {
           srcs.add(Source(false, '${s['url']}', '${s['ref'] ?? ''}', mpv: s['mpv'] == true));
         }
       }
-      if (srcs.isNotEmpty) out.add(Channel('${c['name']}', '${c['logo'] ?? ''}', '${c['group'] ?? ''}', srcs));
+      if (srcs.isNotEmpty) out.add(Channel('${c['name']}', '${c['logo'] ?? ''}', '${c['group'] ?? ''}', srcs, cat: '${c['cat'] ?? ''}'));
     }
     return out.isEmpty ? null : out;
   } catch (_) {

@@ -50,6 +50,12 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
   static const rowH = 68.0;
   static const maxAutoSkips = 3;
 
+  // Collapsible categories: [rows] is what the list panel actually shows —
+  // channel indexes (int) and category headers (_CatHead); only the members
+  // of expanded categories appear. Rebuilt whenever a category folds.
+  final Set<String> openCats = {};
+  List<Object> rows = [];
+
   // Audio-only media_kit sidecar (created lazily, reused for every MP2 source).
   Player? audioPlayer;
   StreamSubscription? audioErrSub;
@@ -100,6 +106,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       setState(() => failed = true);
       return;
     }
+    _rebuildRows();
     await _play((prefs.getInt('last') ?? 0).clamp(0, channels.length - 1), 0);
   }
 
@@ -344,9 +351,53 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
   }
 
   void _openList() {
-    listIndex = index;
+    // Show the playing channel: expand its category when it is folded.
+    final cat = channels.isEmpty ? '' : channels[index].cat;
+    if (cat.isNotEmpty && !openCats.contains(cat)) openCats.add(cat);
+    _rebuildRows();
+    listIndex = _rowOfChannel(index);
     setState(() => showList = true);
     WidgetsBinding.instance.addPostFrameCallback((_) => _scrollTo());
+  }
+
+  /// Channel index -> visible row index (top of the list when hidden).
+  int _rowOfChannel(int ch) {
+    final r = rows.indexOf(ch);
+    return r < 0 ? 0 : r;
+  }
+
+  /// Folds/unfolds a category; the cursor stays on its header row.
+  void _toggleCat(String cat) {
+    if (!openCats.remove(cat)) openCats.add(cat);
+    _rebuildRows();
+    setState(() => listIndex = rows.indexWhere((r) => r is _CatHead && r.cat == cat));
+    _scrollTo();
+  }
+
+  /// Groups consecutive channels with the same non-empty cat under one
+  /// header (emitted before its members); channels without a cat stay flat.
+  void _rebuildRows() {
+    final out = <Object>[];
+    var i = 0;
+    while (i < channels.length) {
+      final cat = channels[i].cat;
+      if (cat.isEmpty) {
+        out.add(i++);
+        continue;
+      }
+      var j = i;
+      while (j < channels.length && channels[j].cat == cat) {
+        j++;
+      }
+      out.add(_CatHead(cat, j - i, openCats.contains(cat)));
+      if (openCats.contains(cat)) {
+        for (var k = i; k < j; k++) {
+          out.add(k);
+        }
+      }
+      i = j;
+    }
+    rows = out;
   }
 
   void _scrollTo() {
@@ -388,16 +439,22 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
     }
     if (showList) {
       if (k == LogicalKeyboardKey.arrowUp) {
-        listIndex = (listIndex - 1).clamp(0, channels.length - 1);
+        listIndex = (listIndex - 1).clamp(0, rows.length - 1);
         setState(() {});
         _scrollTo();
       } else if (k == LogicalKeyboardKey.arrowDown) {
-        listIndex = (listIndex + 1).clamp(0, channels.length - 1);
+        listIndex = (listIndex + 1).clamp(0, rows.length - 1);
         setState(() {});
         _scrollTo();
       } else if (_isSelectKey(k)) {
-        // Keep the channel list open after selecting a channel; close only with Exit/Back.
-        _play(listIndex, 0);
+        // OK on a category header folds/unfolds it, on a channel it tunes it.
+        // The list stays open either way; close only with Exit/Back.
+        final r = rows.isEmpty ? null : rows[listIndex];
+        if (r is _CatHead) {
+          _toggleCat(r.cat);
+        } else if (r is int) {
+          _play(r, 0);
+        }
       }
       return KeyEventResult.handled;
     }
@@ -612,7 +669,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      '${channels.length} قناة  •  OK للتشغيل  •  رجوع للإغلاق',
+                      '${channels.length} قناة  •  OK للتشغيل أو فتح تصنيف  •  رجوع للإغلاق',
                       style: const TextStyle(color: Color(0xFF8FA0B4), fontSize: 13),
                     ),
                   ]),
@@ -626,7 +683,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
                 controller: scroll,
                 itemExtent: rowH,
                 padding: const EdgeInsets.symmetric(vertical: 8),
-                itemCount: channels.length,
+                itemCount: rows.length,
                 itemBuilder: (_, i) => _listRow(i),
               ),
             ),
@@ -637,15 +694,18 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
   }
 
   Widget _listRow(int i) {
-    final ch = channels[i];
+    final row = rows[i];
+    if (row is _CatHead) return _catRow(i, row);
+    final chIdx = row as int;
+    final ch = channels[chIdx];
     final selected = i == listIndex; // cursor
-    final playing = i == index; // channel currently on screen
+    final playing = chIdx == index; // channel currently on screen
     return GestureDetector(
       // Touch: tapping a row tunes it (same as OK on the remote).
       behavior: HitTestBehavior.opaque,
       onTap: () {
         listIndex = i;
-        _play(i, 0);
+        _play(chIdx, 0);
       },
       child: Container(
       margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
@@ -662,7 +722,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         SizedBox(
           width: 46,
           child: Text(
-            '${i + 1}',
+            '${chIdx + 1}',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: selected ? Colors.white : const Color(0xFF9AA7B8),
@@ -708,6 +768,66 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
     );
   }
 
+  /// A collapsible category header: OK/tap folds or unfolds the group below.
+  Widget _catRow(int i, _CatHead h) {
+    final selected = i == listIndex;
+    final playing = channels.isEmpty ? false : channels[index].cat == h.cat;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () {
+        listIndex = i;
+        _toggleCat(h.cat);
+      },
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+        height: rowH - 8,
+        decoration: BoxDecoration(
+          color: selected ? const Color(0xFF2E5E9E) : const Color(0xFF182434),
+          borderRadius: BorderRadius.circular(13),
+          border: selected ? Border.all(color: const Color(0xFF6FA8FF)) : Border.all(color: const Color(0x1FFFFFFF)),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        child: Row(textDirection: TextDirection.rtl, children: [
+          Icon(
+            h.open ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+            color: selected ? Colors.white : const Color(0xFF8FA0B4),
+            size: 30,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  h.cat,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textDirection: TextDirection.rtl,
+                  style: TextStyle(
+                    color: selected ? Colors.white : const Color(0xFFE8EDF4),
+                    fontSize: selected ? 22 : 20,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                Text(
+                  'تصنيف  •  ${h.count} قناة',
+                  textDirection: TextDirection.rtl,
+                  style: const TextStyle(color: Color(0xFF8FA0B4), fontSize: 12.5),
+                ),
+              ],
+            ),
+          ),
+          if (playing)
+            const Padding(
+              padding: EdgeInsets.only(left: 4, right: 6),
+              child: Icon(Icons.play_circle_fill, color: Color(0xFFFFB300), size: 22),
+            ),
+        ]),
+      ),
+    );
+  }
+
   Widget _logo(Channel ch) {
     return Container(
       width: 46,
@@ -727,6 +847,14 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       style: const TextStyle(color: Color(0xFFBFD3EC), fontSize: 20, fontWeight: FontWeight.w700),
     ),
   );
+}
+
+/// One collapsible-category header row in the channel list.
+class _CatHead {
+  final String cat; // display name, from channels.json
+  final int count; // channels in the category
+  final bool open; // expanded now?
+  const _CatHead(this.cat, this.count, this.open);
 }
 
 /// Robust logo loader: hard 6 s timeout + negative cache, so a blocked or
