@@ -73,6 +73,32 @@
   ]
  },
  {
+  "name": "Bab Al Hara",
+  "logo": "http://wh736718.ispot.cc/logos/8a6e4e5cdf9b.png",
+  "group": "Series",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://shd-amg-fast.edgenextcdn.net/tx010/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ]
+ },
+ {
+  "name": "Maraya",
+  "logo": "http://wh736718.ispot.cc/logos/d593f684a514.png",
+  "group": "Series",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://shd-amg-fast.edgenextcdn.net/tx008/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ]
+ },
+ {
   "name": "MBC 1",
   "logo": "http://wh736718.ispot.cc/logos/ffd53ef94bfe.png",
   "group": "General",
@@ -2104,19 +2130,6 @@
   ]
  },
  {
-  "name": "Bab Al Hara",
-  "logo": "http://wh736718.ispot.cc/logos/8a6e4e5cdf9b.png",
-  "group": "Series",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://shd-amg-fast.edgenextcdn.net/tx010/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
   "name": "Bahrain International",
   "logo": "http://wh736718.ispot.cc/logos/7fb4bbe07d83.png",
   "group": "General",
@@ -2674,19 +2687,6 @@
     "url": "https://vmi747311.contaboserver.net/hls/livetv.m3u8",
     "ref": "",
     "q": 0
-   }
-  ]
- },
- {
-  "name": "Maraya",
-  "logo": "http://wh736718.ispot.cc/logos/d593f684a514.png",
-  "group": "Series",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://shd-amg-fast.edgenextcdn.net/tx008/playlist.m3u8",
-    "ref": "",
-    "q": 1080
    }
   ]
  },
