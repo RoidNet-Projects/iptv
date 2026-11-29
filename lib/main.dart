@@ -5,8 +5,6 @@ import 'package:http/http.dart' as http;
 import 'package:media_kit/media_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:video_player/video_player.dart';
-import 'package:webview_flutter/webview_flutter.dart';
-import 'package:webview_flutter_android/webview_flutter_android.dart';
 import 'audioprobe.dart';
 import 'channels.dart';
 
@@ -36,7 +34,6 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
   int sourceIndex = 0;
   int token = 0; // Invalidates stale async work when the channel changes
   VideoPlayerController? video;
-  WebViewController? web;
   bool failed = false;
   bool showBanner = false, showList = false;
   bool showExitHint = false;
@@ -84,15 +81,6 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       _pausedByLifecycle = true;
       video?.pause();
       unawaited(audioPlayer?.pause());
-      final w = web;
-      if (w != null) {
-        unawaited(() async {
-          try {
-            await w.runJavaScript(
-                'document.querySelectorAll("video").forEach(v => v.pause())');
-          } catch (_) {}
-        }());
-      }
     } else if (state == AppLifecycleState.resumed && _pausedByLifecycle) {
       _pausedByLifecycle = false;
       if (mounted && channels.isNotEmpty) _play(index, sourceIndex);
@@ -145,7 +133,6 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
 
     final old = video;
     video = null;
-    web = null;
     failed = false;
     setState(() {});
     audioErrSub?.cancel();
@@ -161,36 +148,6 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       if (my != token) return;
       sourceIndex = s;
       final src = ch.sources[s];
-      if (src.isYoutube) {
-        final ytUrl = src.url.startsWith('UC')
-            ? 'https://www.youtube.com/embed/live_stream?channel=${src.url}&autoplay=1&playsinline=1'
-            : 'https://www.youtube.com/embed/${src.url}?autoplay=1&playsinline=1';
-        // No custom user-agent: an old TV WebView advertising a new Chrome gets
-        // YouTube's modern player JS, which the old engine cannot run —
-        // the honest engine version gets a compatible player.
-        final w = WebViewController()
-          ..setJavaScriptMode(JavaScriptMode.unrestricted)
-          ..setBackgroundColor(Colors.black)
-          ..setNavigationDelegate(NavigationDelegate(
-            onWebResourceError: (e) {
-              if (e.isForMainFrame == true && mounted && my == token) {
-                setState(() => failed = true);
-              }
-            },
-          ));
-        final platform = w.platform;
-        if (platform is AndroidWebViewController) {
-          await platform.setMediaPlaybackRequiresUserGesture(false);
-          await platform.setTextZoom(100); // TV boxes ship odd system font scales
-        }
-        await w.loadRequest(
-          Uri.parse(ytUrl),
-          headers: const {'Referer': 'https://www.youtube.com/'},
-        );
-        if (my != token) return;
-        setState(() => web = w);
-        return;
-      }
 
       final c = VideoPlayerController.networkUrl(Uri.parse(src.url), httpHeaders: {
         'User-Agent': 'Mozilla/5.0',
@@ -549,8 +506,6 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
             // itself, e.g. when the 4s banner hides while it is open).
             Stack(fit: StackFit.expand, children: [
             if (video != null) Center(child: AspectRatio(aspectRatio: video!.value.aspectRatio, child: VideoPlayer(video!))),
-            // IgnorePointer so the remote keys stay with our own key handler.
-            if (web != null) IgnorePointer(child: WebViewWidget(controller: web!)),
             if (failed)
               Center(
                 child: Text(
@@ -568,7 +523,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
                   color: Colors.black54,
                   child: Text(
                     ch.sources.length > 1
-                        ? '${index + 1}   ${ch.name}   (مصدر ${sourceIndex + 1}/${ch.sources.length} - ${ch.sources[sourceIndex].isYoutube ? "YouTube" : "HLS"})'
+                        ? '${index + 1}   ${ch.name}   (مصدر ${sourceIndex + 1}/${ch.sources.length})'
                         : '${index + 1}   ${ch.name}',
                     textDirection: TextDirection.rtl,
                     style: const TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.bold),

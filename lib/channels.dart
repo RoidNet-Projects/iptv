@@ -4,17 +4,16 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'config.dart';
 
-/// One playable source of a channel. The viewer never sees the type.
+/// One playable source of a channel: a direct HLS stream url.
 class Source {
-  final bool isYoutube;
-  final String url; // stream url, or YouTube channel id
+  final String url; // stream url
   final String referrer;
   /// Route this source's audio through the media_kit sidecar (audio codec
   /// ExoPlayer can't decode, e.g. MP2). Set in channels.json as "mpv": true;
   /// detected automatically at runtime otherwise (see AudioProbe).
   /// Video always plays on ExoPlayer — this flag only affects the sound.
   final bool mpv;
-  Source(this.isYoutube, this.url, this.referrer, {this.mpv = false});
+  Source(this.url, this.referrer, {this.mpv = false});
 }
 
 class Channel {
@@ -37,11 +36,10 @@ List<Channel>? _parse(String body) {
     for (final c in data) {
       final srcs = <Source>[];
       for (final s in (c['sources'] as List)) {
-        if (s['type'] == 'yt') {
-          srcs.add(Source(true, '${s['id']}', ''));
-        } else {
-          srcs.add(Source(false, '${s['url']}', '${s['ref'] ?? ''}', mpv: s['mpv'] == true));
-        }
+        // "yt" sources are skipped: the target TV's old WebView can't run
+        // YouTube's player at all, so they never worked there.
+        if (s['type'] == 'yt') continue;
+        srcs.add(Source('${s['url']}', '${s['ref'] ?? ''}', mpv: s['mpv'] == true));
       }
       if (srcs.isNotEmpty) out.add(Channel('${c['name']}', '${c['logo'] ?? ''}', '${c['group'] ?? ''}', srcs, cat: '${c['cat'] ?? ''}'));
     }

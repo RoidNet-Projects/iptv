@@ -10,10 +10,6 @@
     "ref": "",
     "q": 1080,
     "mpv": true
-   },
-   {
-    "type": "yt",
-    "id": "93RiCjjE-yA"
    }
   ]
  },
@@ -40,10 +36,6 @@
     "url": "http://halabtoday-live.lg.mncdn.com/halabtoday/livestream/playlist.m3u8",
     "ref": "",
     "q": 1080
-   },
-   {
-    "type": "yt",
-    "id": "FzDNSEgUQ-g"
    }
   ]
  },
@@ -335,10 +327,6 @@
     "url": "http://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8",
     "ref": "",
     "q": 1080
-   },
-   {
-    "type": "yt",
-    "id": "UCH4UNKBHSNwstan99YDoCVg"
    }
   ]
  },
@@ -352,10 +340,6 @@
     "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-hadath/2ff87ec4c2f3ede35295a20637d9f8fd/index.m3u8",
     "ref": "",
     "q": 1080
-   },
-   {
-    "type": "yt",
-    "id": "UCrj5BGAhtWxDfqbza9T9hqA"
    }
   ]
  },
@@ -434,10 +418,6 @@
     "url": "http://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8",
     "ref": "",
     "q": 1080
-   },
-   {
-    "type": "yt",
-    "id": "UCahpxixMCwoANAftn6IxkTg"
    }
   ]
  },
@@ -464,10 +444,6 @@
     "url": "http://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8",
     "ref": "",
     "q": 1080
-   },
-   {
-    "type": "yt",
-    "id": "UC30ditU5JI16o5NbFsHde_Q"
    }
   ]
  },
@@ -481,10 +457,6 @@
     "url": "http://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8",
     "ref": "",
     "q": 1080
-   },
-   {
-    "type": "yt",
-    "id": "UCdTyuXgmJkG_O8_75eqej-w"
    }
   ]
  },
@@ -504,10 +476,6 @@
     "url": "http://stream.skynewsarabia.com/ott/ott.m3u8",
     "ref": "",
     "q": 1080
-   },
-   {
-    "type": "yt",
-    "id": "UCIJXOvggjKtCagMfxvcCzAA"
    }
   ]
  },
