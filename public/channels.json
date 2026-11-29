@@ -1,7 +1,7 @@
 [
  {
   "name": "Alikhbaria Syria",
-  "logo": "http://wh736718.ispot.cc/logos/d80537e85e5f.png",
+  "logo": "http://wh736718.ispot.cc/logos/8358f7ef7460.png",
   "group": "News",
   "sources": [
    {
@@ -11,11 +11,12 @@
     "q": 1080,
     "mpv": true
    }
-  ]
+  ],
+  "cat": "قنوات سورية"
  },
  {
   "name": "Al-Souriya TV",
-  "logo": "http://wh736718.ispot.cc/logos/07be7e54da90.png",
+  "logo": "http://wh736718.ispot.cc/logos/6c9d768150c1.png",
   "group": "Family",
   "sources": [
    {
@@ -24,7 +25,8 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات سورية"
  },
  {
   "name": "Halab Today TV",
@@ -37,11 +39,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات سورية"
  },
  {
   "name": "Syria TV",
-  "logo": "http://wh736718.ispot.cc/logos/889d98af7a34.png",
+  "logo": "http://wh736718.ispot.cc/logos/7ad676e21ea7.png",
   "group": "News",
   "sources": [
    {
@@ -62,11 +65,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات سورية"
  },
  {
   "name": "Bab Al Hara",
-  "logo": "http://wh736718.ispot.cc/logos/8a6e4e5cdf9b.png",
+  "logo": "http://wh736718.ispot.cc/logos/23f70d303f96.png",
   "group": "Series",
   "sources": [
    {
@@ -75,11 +79,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات سورية"
  },
  {
   "name": "Maraya",
-  "logo": "http://wh736718.ispot.cc/logos/d593f684a514.png",
+  "logo": "http://wh736718.ispot.cc/logos/863fb7983e7d.png",
   "group": "Series",
   "sources": [
    {
@@ -88,11 +93,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات سورية"
  },
  {
   "name": "MBC 1",
-  "logo": "http://wh736718.ispot.cc/logos/ffd53ef94bfe.png",
+  "logo": "http://wh736718.ispot.cc/logos/e6b2ff8a02d9.png",
   "group": "General",
   "sources": [
    {
@@ -101,11 +107,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات MBC"
  },
  {
   "name": "MBC 4",
-  "logo": "http://wh736718.ispot.cc/logos/9d5f06ac4425.png",
+  "logo": "http://wh736718.ispot.cc/logos/70d1b94dad0f.png",
   "group": "Entertainment",
   "sources": [
    {
@@ -114,11 +121,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات MBC"
  },
  {
   "name": "MBC 5",
-  "logo": "http://wh736718.ispot.cc/logos/da6a6873696e.png",
+  "logo": "http://wh736718.ispot.cc/logos/a2e118d2fa22.png",
   "group": "Family",
   "sources": [
    {
@@ -127,11 +135,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات MBC"
  },
  {
   "name": "MBC Drama",
-  "logo": "http://wh736718.ispot.cc/logos/16fdf3f26e78.png",
+  "logo": "http://wh736718.ispot.cc/logos/04886c39f1cf.png",
   "group": "Entertainment",
   "sources": [
    {
@@ -146,11 +155,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات MBC"
  },
  {
   "name": "MBC Masr",
-  "logo": "http://wh736718.ispot.cc/logos/25afc3cb4d79.png",
+  "logo": "http://wh736718.ispot.cc/logos/ae1f3efde0d5.png",
   "group": "General",
   "sources": [
    {
@@ -159,11 +169,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات MBC"
  },
  {
   "name": "MBC Masr 2",
-  "logo": "http://wh736718.ispot.cc/logos/cb474c8561af.png",
+  "logo": "http://wh736718.ispot.cc/logos/43232607778d.png",
   "group": "General",
   "sources": [
    {
@@ -172,11 +183,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات MBC"
  },
  {
   "name": "MBC 1 Egypt",
-  "logo": "http://wh736718.ispot.cc/logos/ffd53ef94bfe.png",
+  "logo": "http://wh736718.ispot.cc/logos/e6b2ff8a02d9.png",
   "group": "General",
   "sources": [
    {
@@ -185,11 +197,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات MBC"
  },
  {
   "name": "MBC 1 USA",
-  "logo": "http://wh736718.ispot.cc/logos/ffd53ef94bfe.png",
+  "logo": "http://wh736718.ispot.cc/logos/e6b2ff8a02d9.png",
   "group": "General",
   "sources": [
    {
@@ -198,11 +211,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات MBC"
  },
  {
   "name": "MBC 3 USA",
-  "logo": "http://wh736718.ispot.cc/logos/9c0d5773126f.png",
+  "logo": "http://wh736718.ispot.cc/logos/f2bfa15148b0.png",
   "group": "Kids",
   "sources": [
    {
@@ -211,11 +225,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات MBC"
  },
  {
   "name": "MBC Bollywood",
-  "logo": "http://wh736718.ispot.cc/logos/56eecd61c6b2.png",
+  "logo": "http://wh736718.ispot.cc/logos/fcd1ee820eb3.png",
   "group": "Movies",
   "sources": [
    {
@@ -224,11 +239,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات MBC"
  },
  {
   "name": "MBC Drama USA",
-  "logo": "http://wh736718.ispot.cc/logos/16fdf3f26e78.png",
+  "logo": "http://wh736718.ispot.cc/logos/04886c39f1cf.png",
   "group": "Series",
   "sources": [
    {
@@ -237,11 +253,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات MBC"
  },
  {
   "name": "MBC Iraq",
-  "logo": "http://wh736718.ispot.cc/logos/96a1f834c2f7.png",
+  "logo": "http://wh736718.ispot.cc/logos/67abec259318.png",
   "group": "General",
   "sources": [
    {
@@ -250,11 +267,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات MBC"
  },
  {
   "name": "MBC Masr Drama",
-  "logo": "http://wh736718.ispot.cc/logos/2b266034dc18.png",
+  "logo": "http://wh736718.ispot.cc/logos/4d476c094ce1.png",
   "group": "Series",
   "sources": [
    {
@@ -263,11 +281,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات MBC"
  },
  {
   "name": "MBC Masr USA",
-  "logo": "http://wh736718.ispot.cc/logos/25afc3cb4d79.png",
+  "logo": "http://wh736718.ispot.cc/logos/ae1f3efde0d5.png",
   "group": "General",
   "sources": [
    {
@@ -276,11 +295,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات MBC"
  },
  {
   "name": "MBC Mood",
-  "logo": "http://wh736718.ispot.cc/logos/e954bebec14e.png",
+  "logo": "http://wh736718.ispot.cc/logos/6054591456cc.png",
   "group": "Music",
   "sources": [
    {
@@ -289,1198 +309,270 @@
     "ref": "",
     "q": 1080
    }
+  ],
+  "cat": "قنوات MBC"
+ },
+ {
+  "name": "TRT 1",
+  "logo": "http://wh736718.ispot.cc/logos/aae868100ce1.png",
+  "group": "General",
+  "cat": "قنوات تركية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://tv-trt1.medya.trt.com.tr/master.m3u8",
+    "ref": "",
+    "q": 1440
+   }
   ]
  },
  {
-  "name": "Al Arabiya Business",
-  "logo": "http://wh736718.ispot.cc/logos/f11aa28ee7c0.png",
+  "name": "TRT 2",
+  "logo": "http://wh736718.ispot.cc/logos/fc0981fce9cd.png",
+  "group": "Culture",
+  "cat": "قنوات تركية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://tv-trt2.medya.trt.com.tr/master.m3u8",
+    "ref": "",
+    "q": 1440
+   }
+  ]
+ },
+ {
+  "name": "TRT Haber",
+  "logo": "http://wh736718.ispot.cc/logos/68d57d4876e8.png",
+  "group": "News",
+  "cat": "قنوات تركية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://tv-trthaber.medya.trt.com.tr/master.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ]
+ },
+ {
+  "name": "TRT World",
+  "logo": "http://wh736718.ispot.cc/logos/cc11568d40ba.png",
+  "group": "News",
+  "cat": "قنوات تركية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://tv-trtworld.medya.trt.com.tr/master.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ]
+ },
+ {
+  "name": "TRT Avaz",
+  "logo": "http://wh736718.ispot.cc/logos/c3ed25a726d1.png",
+  "group": "General",
+  "cat": "قنوات تركية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://tv-trtavaz.medya.trt.com.tr/master.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ]
+ },
+ {
+  "name": "TRT Müzik",
+  "logo": "http://wh736718.ispot.cc/logos/8970dd9404da.png",
+  "group": "Music",
+  "cat": "قنوات تركية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://tv-trtmuzik.medya.trt.com.tr/master.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ]
+ },
+ {
+  "name": "TRT Türk",
+  "logo": "http://wh736718.ispot.cc/logos/5b2784b0b150.png",
+  "group": "General",
+  "cat": "قنوات تركية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://tv-trtturk.medya.trt.com.tr/master.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ]
+ },
+ {
+  "name": "Show TV",
+  "logo": "http://wh736718.ispot.cc/logos/92cc2a805f50.png",
+  "group": "Series",
+  "cat": "قنوات تركية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://ciner.daioncdn.net/showtv/showtv.m3u8?app=showtv_web&ce=3",
+    "ref": "",
+    "q": 720
+   }
+  ]
+ },
+ {
+  "name": "Kanal D",
+  "logo": "http://wh736718.ispot.cc/logos/f94e5807e55f.png",
+  "group": "Series",
+  "cat": "قنوات تركية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://demiroren.daioncdn.net/kanald/kanald.m3u8?app=kanald_web&ce=3",
+    "ref": "",
+    "q": 1080
+   }
+  ]
+ },
+ {
+  "name": "Star TV",
+  "logo": "http://wh736718.ispot.cc/logos/0740549cef1a.png",
+  "group": "General",
+  "cat": "قنوات تركية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://dogus.daioncdn.net/startv/startv_720p.m3u8?app=a20ac41e-bdc3-4aa1-934d-26b484480ac9&ce=3&sid=8l4w3lst4",
+    "ref": "",
+    "q": 720
+   }
+  ]
+ },
+ {
+  "name": "NOW",
+  "logo": "http://wh736718.ispot.cc/logos/b0fc1eb0f7e9.png",
+  "group": "Series",
+  "cat": "قنوات تركية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://nowtv-live-ad.ercdn.net/nowtv/playlist.m3u8?st=uO8B0pKfJc7Yo_n4xaQ1uQ&e=1795944390",
+    "ref": "",
+    "q": 720
+   }
+  ]
+ },
+ {
+  "name": "TV8",
+  "logo": "http://wh736718.ispot.cc/logos/a2c69ec5e2ec.png",
+  "group": "Entertainment",
+  "cat": "قنوات تركية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://tv8.daioncdn.net/tv8/tv8.m3u8?app=7ddc255a-ef47-4e81-ab14-c0e5f2949788&ce=3",
+    "ref": "",
+    "q": 1080
+   }
+  ]
+ },
+ {
+  "name": "NTV",
+  "logo": "http://wh736718.ispot.cc/logos/8ccdcaef28d2.png",
+  "group": "News",
+  "cat": "قنوات تركية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://dogus.daioncdn.net/ntv/ntv.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ]
+ },
+ {
+  "name": "A Haber",
+  "logo": "http://wh736718.ispot.cc/logos/ccb670316052.png",
+  "group": "News",
+  "cat": "قنوات تركية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://trkvz-live.ercdn.net/ahaberhd/ahaberhd.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ]
+ },
+ {
+  "name": "Habertürk TV",
+  "logo": "http://wh736718.ispot.cc/logos/94cb726c1a25.png",
+  "group": "News",
+  "cat": "قنوات تركية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://tv.ensonhaber.com/haberturk/haberturk.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ]
+ },
+ {
+  "name": "24 TV",
+  "logo": "http://wh736718.ispot.cc/logos/f46115a537e7.png",
+  "group": "News",
+  "cat": "قنوات تركية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://turkmedya-live.ercdn.net/tv24/tv24.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ]
+ },
+ {
+  "name": "360",
+  "logo": "http://wh736718.ispot.cc/logos/2dad6f06edc9.png",
+  "group": "News",
+  "cat": "قنوات تركية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://turkmedya-live.ercdn.net/tv360/tv360.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ]
+ },
+ {
+  "name": "Ekotürk",
+  "logo": "http://wh736718.ispot.cc/logos/715692eeb5db.png",
   "group": "Business",
+  "cat": "قنوات تركية",
   "sources": [
    {
     "type": "hls",
-    "url": "http://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Al Arabiya Programs",
-  "logo": "http://wh736718.ispot.cc/logos/e852883522af.png",
-  "group": "Documentary;News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live.alarabiya.net/alarabiapublish/aaprograms.smil/playlist.m3u8",
-    "ref": "",
-    "q": 1280
-   }
-  ]
- },
- {
-  "name": "Al Ghad TV",
-  "logo": "http://wh736718.ispot.cc/logos/412ca40dddba.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Al Hadath",
-  "logo": "http://wh736718.ispot.cc/logos/e89ced58248f.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-hadath/2ff87ec4c2f3ede35295a20637d9f8fd/index.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Al Jazeera",
-  "logo": "http://wh736718.ispot.cc/logos/1ee990c7a4b4.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live-hls-apps-aja-fa.getaj.net/AJA/01.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Al Jazeera 2",
-  "logo": "http://wh736718.ispot.cc/logos/6af15993c267.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live-hls-web-aja2-gcp.thehlive.com/AJA2/index.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Al Jazeera Mubasher",
-  "logo": "http://wh736718.ispot.cc/logos/10082f9a6745.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Al Jazeera Mubasher 24",
-  "logo": "http://wh736718.ispot.cc/logos/4d5358bca1b1.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live-hls-apps-ajm24-fa.getaj.net/AJM24/index.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Al Jazeera Mubasher Broadcast 2",
-  "logo": "http://wh736718.ispot.cc/logos/01b5cabf6480.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live-hls-apps-ajm2-fa.getaj.net/AJM2/index.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Alarabiya",
-  "logo": "http://wh736718.ispot.cc/logos/bfcb2667cf62.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Asharq News",
-  "logo": "http://wh736718.ispot.cc/logos/331cfe0aac81.png",
-  "group": "Business;News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live-news.asharq.com/asharq.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "DW Arabic",
-  "logo": "http://wh736718.ispot.cc/logos/c5d896192f2c.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "France 24 Arabic",
-  "logo": "http://wh736718.ispot.cc/logos/0ce7f19f5be4.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Sky News Arabia",
-  "logo": "http://wh736718.ispot.cc/logos/96c4a9bc1d1f.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8",
-    "ref": "",
-    "q": 1080
-   },
-   {
-    "type": "hls",
-    "url": "http://stream.skynewsarabia.com/ott/ott.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Sky News Arabia Vertical",
-  "logo": "http://wh736718.ispot.cc/logos/e9f08d88a5c0.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://stream.skynewsarabia.com/vertical/vertical.m3u8",
-    "ref": "",
-    "q": 1280
-   },
-   {
-    "type": "hls",
-    "url": "http://live-stream.skynewsarabia.com/c-vertical-channel/vertical-stream/index.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Afghanistan International",
-  "logo": "http://wh736718.ispot.cc/logos/7d0916f35f04.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://hls.afintl.com/hls/stream.m3u8",
+    "url": "https://cdn.ekoturk.net/hls/master.m3u8",
     "ref": "",
     "q": 720
    }
   ]
  },
  {
-  "name": "Al Alam Al Yawm",
-  "logo": "http://wh736718.ispot.cc/logos/746e0de40cd2.png",
-  "group": "News",
+  "name": "Bloomberg HT",
+  "logo": "http://wh736718.ispot.cc/logos/3e74caede714.png",
+  "group": "Business",
+  "cat": "قنوات تركية",
   "sources": [
    {
     "type": "hls",
-    "url": "http://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/chunklist_b928000.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ]
- },
- {
-  "name": "Al Araby TV",
-  "logo": "http://wh736718.ispot.cc/logos/91eca517a83e.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Al Araby TV 2",
-  "logo": "http://wh736718.ispot.cc/logos/f99e655f3080.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live.kwikmotion.com/alaraby2live/alaraby2.smil/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Al Ekhbariya",
-  "logo": "http://wh736718.ispot.cc/logos/40ee432eb9aa.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Al Iraqia News",
-  "logo": "http://wh736718.ispot.cc/logos/9dd94b8c536b.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://imn-live.esite-lab.com/hls/iraqia-news.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "Al Masar TV",
-  "logo": "http://wh736718.ispot.cc/logos/9ad8f0211d14.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://starmenajo.com/hls/almasar/index.m3u8",
-    "ref": "",
-    "q": 576
-   }
-  ]
- },
- {
-  "name": "Al Mashhad",
-  "logo": "http://wh736718.ispot.cc/logos/eea3d7b5cc6d.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://amg30483-amg30483c23-amgplt0794.playout.now3.amagi.tv/ts-ap-s1-n1/playlist/amg30483-amg30483c23-amgplt0794/playlist.m3u8?ads.appname=[APP_NAME]&ads.appstoreurl=[APP_STOREURL]&ads.appversion=[APP_VERSION]&ads.bundleid=[APP_BUNDLE]&ads.coppa=0&ads.country=[COUNTRY]&ads.deviceid=[DEVICE_ID]&ads.devicemake=[DEVICE_MAKE]&ads.devicemodel=[DEVICE_MODEL]&ads.devicetype=[DEVICE_TYPE]&ads.donotsell=[DNS]&ads.fck=[FCK]&ads.gdpr=[GDPR]&ads.gdprconsent=[GDPR_CONSENT]&ads.givn=[NONCE]&ads.ic=[IC]&ads.ifa=[IFA]&ads.ifatype=[IFA_TYPE]&ads.ip=[IP]&ads.lat=[LMT]&ads.network_name=[networkname]&ads.targetad=[TARGETAD_ALLOWED]&ads.ua=[UA]&ads.usprivacy=[US_PRIVACY]&ads.viewsize=[VIEWSIZE]",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Al Masirah",
-  "logo": "http://wh736718.ispot.cc/logos/fbea64a0078a.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live.cdnbridge.tv/Almasirah/Almasirah_all/playlist.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "Al Masirah Mubacher",
-  "logo": "http://wh736718.ispot.cc/logos/33586e3537db.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://live2.cdnbridge.tv/AlmasirahMubasher/Mubasher_All/playlist.m3u8",
-    "ref": "",
-    "q": 642
-   }
-  ]
- },
- {
-  "name": "Al Mayadeen TV",
-  "logo": "http://wh736718.ispot.cc/logos/91c238a61114.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://mdnlv.cdn.octivid.com/almdn/smil:mpegts.stream.smil/playlist.m3u8",
-    "ref": "",
-    "q": 576
-   }
-  ]
- },
- {
-  "name": "Al Najah News",
-  "logo": "http://wh736718.ispot.cc/logos/66deef093373.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://streaming.najah.edu:8443/hls/AlNajah.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "Al Sharqiya News",
-  "logo": "http://wh736718.ispot.cc/logos/0afca525e4fa.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://indexforce.com/newshighres/mystream/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Al Yaum TV",
-  "logo": "http://wh736718.ispot.cc/logos/03b4cdc0d03f.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://hlspackager.akamaized.net/live/DB/ALYAUM_TV/HLS/ALYAUM_TV.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "AL24 News",
-  "logo": "http://wh736718.ispot.cc/logos/08962e5bd0c8.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ]
- },
- {
-  "name": "Alalam News Channel Syria",
-  "logo": "http://wh736718.ispot.cc/logos/0c1518600b2e.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live2.alalam.ir/alalam.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Alhaqeqa Aldawlia",
-  "logo": "",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://ghaasiflu.online/alhqeqa/index.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Almahriah TV",
-  "logo": "http://wh736718.ispot.cc/logos/87c346d808f4.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://starmenajo.com/hls/almahriah/index.m3u8",
-    "ref": "",
-    "q": 576
-   }
-  ]
- },
- {
-  "name": "Altaghier TV",
-  "logo": "http://wh736718.ispot.cc/logos/991b801d9449.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://jmc-live.ercdn.net/altaghier/altaghier.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "ALWifak News TV",
-  "logo": "http://wh736718.ispot.cc/logos/957362b6af11.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://alwifaklive.info:1935/live/myStream/playlist.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "Asharq Radio",
-  "logo": "http://wh736718.ispot.cc/logos/c894bbee6b64.png",
-  "group": "Business;News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://svs.itworkscdn.net/asharqradiovlive/asharqradiov/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "CGTN Arabic",
-  "logo": "http://wh736718.ispot.cc/logos/c8abb4adbdfa.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://arabic-liveali.cgtn.com/hls/LSveq57bErWLinBnxosqjisZ220802LSTefTAS9zc9mpU08y3np9TH220802cd/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Channel8",
-  "logo": "http://wh736718.ispot.cc/logos/97a31ad8c91d.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://live.channel8.com/Channel8-Kurdish/index.fmp4.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "Dabanga TV",
-  "logo": "http://wh736718.ispot.cc/logos/a6cc54f13616.png",
-  "group": "Education;News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://hls.dabangasudan.org/hls/stream.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Dijlah TV",
-  "logo": "http://wh736718.ispot.cc/logos/27cc04105a18.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://ghaasiflu.online/Dijlah/index.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Elyssa TV",
-  "logo": "http://wh736718.ispot.cc/logos/7884cb07a813.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://tv.elyssatv.com/live/master.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "I News",
-  "logo": "http://wh736718.ispot.cc/logos/1606e30dad06.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live.i-news.tv/hls/stream.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "i24NEWS Arabic",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/LOGO_i24NEWS.png/960px-LOGO_i24NEWS.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://hlspackager.akamaized.net/live/DB/i24_ARABIC/HLS/i24_ARABIC.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "KTV News",
-  "logo": "http://wh736718.ispot.cc/logos/8d5edb8d7595.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://kwtkbta.cdn.mangomolo.com/kb/smil:kb.stream.smil/chunklist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Kurdsat News",
-  "logo": "http://wh736718.ispot.cc/logos/676b03a8744e.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Ma'an TV",
-  "logo": "http://wh736718.ispot.cc/logos/8e2efa4f44aa.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://htvmada.mada.ps:4443/maannews/index.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "Makan 33",
-  "logo": "http://wh736718.ispot.cc/logos/ed67a0ce5bca.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/makan/live.livx/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Medi1TV Arabic",
-  "logo": "http://wh736718.ispot.cc/logos/d38853fd818d.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Medi1TV Maghreb",
-  "logo": "http://wh736718.ispot.cc/logos/25b2087b5471.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-maghreb_jnbspmg/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Mekameleen TV",
-  "logo": "http://wh736718.ispot.cc/logos/d986c9179907.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Miracle Channel",
-  "logo": "http://wh736718.ispot.cc/logos/3f92bd38e125.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live.miracleonline.org/hls/miracle1.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "News of the World Arabic",
-  "logo": "http://wh736718.ispot.cc/logos/2a4d492da432.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live.nowtelly.com/now_arabic/live/playlist.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "Oman TV Mubashir",
-  "logo": "http://wh736718.ispot.cc/logos/ee5499607cce.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://partwota.cdn.mgmlcdn.com/omlive/smil:omlive.stream.smil/chunklist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Palestine Al Yawm",
-  "logo": "http://wh736718.ispot.cc/logos/4a10356e6fbf.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://live.paltodaytv.com/paltv/live/playlist_sfm4s.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "Palestine Today",
-  "logo": "http://wh736718.ispot.cc/logos/ef7cee5902f0.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://live.paltodaytv.com/paltv/live/playlist.m3u8",
-    "ref": "",
-    "q": 480
-   }
-  ]
- },
- {
-  "name": "Red TV Lebanon",
-  "logo": "http://wh736718.ispot.cc/logos/3ee1c5a221d3.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live.kwikmotion.com/redtvlive/redtv.smil/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "RT Arabic",
-  "logo": "http://wh736718.ispot.cc/logos/6d160284a058.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://rt-arb.rttv.com/dvr/rtarab/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Sahara 24",
-  "logo": "http://wh736718.ispot.cc/logos/4b854cc90bc8.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://live.saharamedias.net:3317/live/shara24live.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Seraj TV",
-  "logo": "http://wh736718.ispot.cc/logos/335fc29e4ca7.png",
-  "group": "General;News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://43869de4e1a0d641.servers.dvcloud.tv/hls/al_aqsa_channel/6udfi7v8a3eof6nlps6e9ovfrs65c7l7.m3u8",
-    "ref": "https://www.alaqsanet.news/",
-    "q": 0
-   }
-  ]
- },
- {
-  "name": "Shams TV",
-  "logo": "http://wh736718.ispot.cc/logos/e80ea1847ba0.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://stream.shams.tv/hls/stream.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "TRT Arabi",
-  "logo": "http://wh736718.ispot.cc/logos/4a34743a8a5b.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://tv-trtarabi.medya.trt.com.tr/master.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "UNews",
-  "logo": "",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://cdn.catiacast.video/abr/9436b5ab3c1171ab04a59af11951292f/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Voice of Lebanon",
-  "logo": "http://wh736718.ispot.cc/logos/2f00e51eace5.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://svs.itworkscdn.net/vdltvlive/vdltv.smil/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Welat TV",
-  "logo": "http://wh736718.ispot.cc/logos/37ea204d12d5.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://stream.badinan.xyz/welat/tv/playlist.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ]
- },
- {
-  "name": "Al Quran Al Kareem TV",
-  "logo": "http://wh736718.ispot.cc/logos/81b20219715b.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://m.live.net.sa:1935/live/quran/gmswf.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "Al Sunnah Al Nabawiyah TV",
-  "logo": "http://wh736718.ispot.cc/logos/0a4200962c57.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://m.live.net.sa:1935/live/sunnah/gmswf.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "Alquran",
-  "logo": "http://wh736718.ispot.cc/logos/20cc16148920.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://ktvlive.online/stream/hls/ch1.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Bahrain Quran",
-  "logo": "http://wh736718.ispot.cc/logos/508571612a97.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainquran_all/playlist.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "Holy Quran Radio",
-  "logo": "http://wh736718.ispot.cc/logos/25051dc841f3.png",
-  "group": "General;Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Holy Quran Radio Nablus",
-  "logo": "http://wh736718.ispot.cc/logos/b8593bcbae77.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://streaming.zaytonatube.com:8080/holyquran/holyquran/video.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "Iqraa Africa & Europe",
-  "logo": "http://wh736718.ispot.cc/logos/6e6acc4d26a7.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv1/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Iqraa Arabic",
-  "logo": "http://wh736718.ispot.cc/logos/85b3615dc6f6.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Iqraa Quran",
-  "logo": "http://wh736718.ispot.cc/logos/85b3615dc6f6.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Makkah TV",
-  "logo": "http://wh736718.ispot.cc/logos/e9af4de0514f.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8",
-    "ref": "",
-    "q": 576
-   }
-  ]
- },
- {
-  "name": "Qatar TV The Holy Quran",
-  "logo": "http://wh736718.ispot.cc/logos/e97579aa7a2a.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://qatartv.akamaized.net/hls/live/20000612/qtvquran/master.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Sharjah Radio Quran",
-  "logo": "http://wh736718.ispot.cc/logos/4d6c876ed956.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live.kwikmotion.com/smcquranlive/quranradiolive/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Al-Sahat TV",
-  "logo": "http://wh736718.ispot.cc/logos/abcc63f1a3c5.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://assahat.b-cdn.net/Assahat/assahatobs/index.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "Alerth Alnabawi Channel",
-  "logo": "http://wh736718.ispot.cc/logos/16d506a54c27.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://82.212.74.2:8000/live/7307.m3u8",
-    "ref": "",
-    "q": 576
-   }
-  ]
- },
- {
-  "name": "Alistiqama TV",
-  "logo": "http://wh736718.ispot.cc/logos/4215ac2f6788.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://jmc-live.ercdn.net/alistiqama/alistiqama.m3u8",
-    "ref": "",
-    "q": 576
-   }
-  ]
- },
- {
-  "name": "Almagd TV Middle East",
-  "logo": "http://wh736718.ispot.cc/logos/2f0c9c38c47a.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Almagd TV North America",
-  "logo": "http://wh736718.ispot.cc/logos/2f0c9c38c47a.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "KTV Al Qurain",
-  "logo": "http://wh736718.ispot.cc/logos/b930f108d9ff.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://kwtktvaqta.cdn.mangomolo.com/ktvaq/smil:tktvaq.stream.smil/chunklist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "KTV Ethraa",
-  "logo": "http://wh736718.ispot.cc/logos/09c09a52cbca.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://kwtethta.cdn.mangomolo.com/eth/smil:eth.stream.smil/chunklist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "MTA1 World",
-  "logo": "http://wh736718.ispot.cc/logos/f578d8369454.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://chlivemta1.akamaized.net/hls/live/2008145/mta1/playlist.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "MTA2 Europe",
-  "logo": "http://wh736718.ispot.cc/logos/56626c5c087e.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://chlivemta1.akamaized.net/hls/live/2008145/mta2/playlist.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "MTA3 Al-Arabia",
-  "logo": "http://wh736718.ispot.cc/logos/550cedaadc7f.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://chlivemta1.akamaized.net/hls/live/2010556/mta3alarabia/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "MTA6 Asia",
-  "logo": "http://wh736718.ispot.cc/logos/781e512b57b6.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://livemtaasia.akamaized.net/hls/live/2039224/mta6asia/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "MTA7 Asia",
-  "logo": "http://wh736718.ispot.cc/logos/dd8b66b00e6f.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://livemtaasia.akamaized.net/hls/live/2039224/mtaasia2/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Muslim Network TV",
-  "logo": "",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://afghantv.app/hls2/muslimnetwork/index.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ]
- },
- {
-  "name": "Sharjah 2",
-  "logo": "http://wh736718.ispot.cc/logos/4438bf970591.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://svs.itworkscdn.net/smc2live/smc2tv.smil/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Sharjah TV",
-  "logo": "http://wh736718.ispot.cc/logos/500711f47536.png",
-  "group": "Religious",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live.kwikmotion.com/smc1live/smc1tv.smil/playlist.m3u8",
+    "url": "http://mumbai-edge.smartplaytv.in/BloombergHT/index.m3u8",
     "ref": "",
     "q": 1080
    }
@@ -1498,7 +590,8 @@
     "q": 0,
     "mpv": true
    }
-  ]
+  ],
+  "cat": "أطفال وكرتون"
  },
  {
   "name": "Spacetoon Arabic",
@@ -1511,11 +604,12 @@
     "ref": "https://spacetoon.com",
     "q": 576
    }
-  ]
+  ],
+  "cat": "أطفال وكرتون"
  },
  {
   "name": "Amou Yazid TV",
-  "logo": "http://wh736718.ispot.cc/logos/e9f56802dfa6.png",
+  "logo": "http://wh736718.ispot.cc/logos/1b4cddf3c896.png",
   "group": "Kids",
   "sources": [
    {
@@ -1524,11 +618,12 @@
     "ref": "",
     "q": 576
    }
-  ]
+  ],
+  "cat": "أطفال وكرتون"
  },
  {
   "name": "Atfal & Mawaheb TV",
-  "logo": "http://wh736718.ispot.cc/logos/ac89a4de4383.png",
+  "logo": "http://wh736718.ispot.cc/logos/7adc9ea3968f.png",
   "group": "Kids",
   "sources": [
    {
@@ -1537,11 +632,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "أطفال وكرتون"
  },
  {
   "name": "BabyFirst",
-  "logo": "http://wh736718.ispot.cc/logos/c6d4ec511d32.png",
+  "logo": "http://wh736718.ispot.cc/logos/220934db58ce.png",
   "group": "Kids",
   "sources": [
    {
@@ -1550,11 +646,12 @@
     "ref": "",
     "q": 720
    }
-  ]
+  ],
+  "cat": "أطفال وكرتون"
  },
  {
   "name": "Nickelodeon Arabia",
-  "logo": "http://wh736718.ispot.cc/logos/ff70136049b4.png",
+  "logo": "http://wh736718.ispot.cc/logos/196e06950bcf.png",
   "group": "Kids",
   "sources": [
    {
@@ -1563,11 +660,12 @@
     "ref": "",
     "q": 0
    }
-  ]
+  ],
+  "cat": "أطفال وكرتون"
  },
  {
   "name": "Taha TV",
-  "logo": "http://wh736718.ispot.cc/logos/2cf35d531d71.png",
+  "logo": "http://wh736718.ispot.cc/logos/6e8b7e0fe698.png",
   "group": "Kids",
   "sources": [
    {
@@ -1576,11 +674,2112 @@
     "ref": "",
     "q": 576
    }
+  ],
+  "cat": "أطفال وكرتون"
+ },
+ {
+  "name": "TRT Çocuk",
+  "logo": "http://wh736718.ispot.cc/logos/85eff18b9ee6.png",
+  "group": "Kids",
+  "cat": "أطفال وكرتون",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://tv-trtcocuk.medya.trt.com.tr/master.m3u8",
+    "ref": "",
+    "q": 1080
+   }
   ]
  },
  {
+  "name": "Minika Çocuk",
+  "logo": "http://wh736718.ispot.cc/logos/eb1d59a63319.png",
+  "group": "Kids",
+  "cat": "أطفال وكرتون",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago_cocuk/minikago_cocuk.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ]
+ },
+ {
+  "name": "Minika Go",
+  "logo": "http://wh736718.ispot.cc/logos/946432ecbb2d.png",
+  "group": "Kids",
+  "cat": "أطفال وكرتون",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://rnttwmjcin.turknet.ercdn.net/lcpmvefbyo/minikago/minikago.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ]
+ },
+ {
+  "name": "Al Iraqia Sport",
+  "logo": "http://wh736718.ispot.cc/logos/cb77c7811645.png",
+  "group": "Sports",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات رياضية"
+ },
+ {
+  "name": "Arryadia",
+  "logo": "http://wh736718.ispot.cc/logos/edb5246dc08b.png",
+  "group": "Sports",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://149.100.11.252:8000/play/a065/index.m3u8",
+    "ref": "",
+    "q": 720,
+    "mpv": true
+   }
+  ],
+  "cat": "قنوات رياضية"
+ },
+ {
+  "name": "Bahrain Sports 1",
+  "logo": "http://wh736718.ispot.cc/logos/4f3b9404ee27.png",
+  "group": "Sports",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات رياضية"
+ },
+ {
+  "name": "Bahrain Sports 2",
+  "logo": "http://wh736718.ispot.cc/logos/00191066d44a.png",
+  "group": "Sports",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات رياضية"
+ },
+ {
+  "name": "Jordan Sport",
+  "logo": "http://wh736718.ispot.cc/logos/d653cbdc5037.png",
+  "group": "Sports",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات رياضية"
+ },
+ {
+  "name": "KTV Sport",
+  "logo": "http://wh736718.ispot.cc/logos/baaef8017c69.png",
+  "group": "Sports",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات رياضية"
+ },
+ {
+  "name": "KTV Sport Plus",
+  "logo": "http://wh736718.ispot.cc/logos/ecec91605160.png",
+  "group": "Sports",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات رياضية"
+ },
+ {
+  "name": "Prime",
+  "logo": "http://wh736718.ispot.cc/logos/46b14b4ab9ee.png",
+  "group": "General;Sports",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://cdn.bestream.io/prime/prime.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات رياضية"
+ },
+ {
+  "name": "TRT Spor 2",
+  "logo": "http://wh736718.ispot.cc/logos/19e6f2ee732c.png",
+  "group": "Sports",
+  "cat": "قنوات رياضية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://tv-trtspor2.medya.trt.com.tr/master.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ]
+ },
+ {
+  "name": "A Spor",
+  "logo": "http://wh736718.ispot.cc/logos/d0996973a544.png",
+  "group": "Sports",
+  "cat": "قنوات رياضية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://trkvz-live.ercdn.net/asporhd/asporhd.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ]
+ },
+ {
+  "name": "Sharjah Sports",
+  "logo": "http://wh736718.ispot.cc/logos/751b13d0370d.png",
+  "group": "Sports",
+  "cat": "قنوات رياضية",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://svs.itworkscdn.net/smc4sportslive/smc4tv.smil/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ]
+ },
+ {
+  "name": "Al Arabiya Business",
+  "logo": "http://wh736718.ispot.cc/logos/f1a645f5b453.png",
+  "group": "Business",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Arabiya Programs",
+  "logo": "http://wh736718.ispot.cc/logos/94bd12586308.png",
+  "group": "Documentary;News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live.alarabiya.net/alarabiapublish/aaprograms.smil/playlist.m3u8",
+    "ref": "",
+    "q": 1280
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Ghad TV",
+  "logo": "http://wh736718.ispot.cc/logos/14284d36e1fb.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://eazyvwqssi.erbvr.com/alghadtv/alghadtv.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Hadath",
+  "logo": "http://wh736718.ispot.cc/logos/17d24a89459c.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-hadath/2ff87ec4c2f3ede35295a20637d9f8fd/index.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Jazeera",
+  "logo": "http://wh736718.ispot.cc/logos/ea8530106555.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live-hls-apps-aja-fa.getaj.net/AJA/01.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Jazeera 2",
+  "logo": "http://wh736718.ispot.cc/logos/679c73cad403.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live-hls-web-aja2-gcp.thehlive.com/AJA2/index.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Jazeera Mubasher",
+  "logo": "http://wh736718.ispot.cc/logos/7ecb960daee5.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live-hls-apps-ajm-fa.getaj.net/AJM/index.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Jazeera Mubasher 24",
+  "logo": "http://wh736718.ispot.cc/logos/0ff16cab41f0.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live-hls-apps-ajm24-fa.getaj.net/AJM24/index.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Jazeera Mubasher Broadcast 2",
+  "logo": "http://wh736718.ispot.cc/logos/a6aa9c9aee63.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live-hls-apps-ajm2-fa.getaj.net/AJM2/index.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Alarabiya",
+  "logo": "http://wh736718.ispot.cc/logos/69a5f3700abd.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live.alarabiya.net/alarabiapublish/alarabiya.smil/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Asharq News",
+  "logo": "http://wh736718.ispot.cc/logos/7b32c935a5c6.png",
+  "group": "Business;News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live-news.asharq.com/asharq.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "DW Arabic",
+  "logo": "http://wh736718.ispot.cc/logos/b32a1fdd55a2.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "France 24 Arabic",
+  "logo": "http://wh736718.ispot.cc/logos/558bce5ebdb3.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Sky News Arabia",
+  "logo": "http://wh736718.ispot.cc/logos/c9e042743975.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8",
+    "ref": "",
+    "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "http://stream.skynewsarabia.com/ott/ott.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Sky News Arabia Vertical",
+  "logo": "http://wh736718.ispot.cc/logos/2fece8bf99a4.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://stream.skynewsarabia.com/vertical/vertical.m3u8",
+    "ref": "",
+    "q": 1280
+   },
+   {
+    "type": "hls",
+    "url": "http://live-stream.skynewsarabia.com/c-vertical-channel/vertical-stream/index.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Afghanistan International",
+  "logo": "http://wh736718.ispot.cc/logos/23aab0ea6143.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://hls.afintl.com/hls/stream.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Alam Al Yawm",
+  "logo": "http://wh736718.ispot.cc/logos/ed2340a6cd10.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/chunklist_b928000.m3u8",
+    "ref": "",
+    "q": 0
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Araby TV",
+  "logo": "http://wh736718.ispot.cc/logos/95d42ed37322.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live.kwikmotion.com/alaraby1live/alaraby_abr/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Araby TV 2",
+  "logo": "http://wh736718.ispot.cc/logos/9a018f25306f.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live.kwikmotion.com/alaraby2live/alaraby2.smil/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Ekhbariya",
+  "logo": "http://wh736718.ispot.cc/logos/c786a1edde86.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Iraqia News",
+  "logo": "http://wh736718.ispot.cc/logos/7e5616595ec0.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://imn-live.esite-lab.com/hls/iraqia-news.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Masar TV",
+  "logo": "http://wh736718.ispot.cc/logos/891fdbd4bbdd.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://starmenajo.com/hls/almasar/index.m3u8",
+    "ref": "",
+    "q": 576
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Mashhad",
+  "logo": "http://wh736718.ispot.cc/logos/78fc80f26f00.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://amg30483-amg30483c23-amgplt0794.playout.now3.amagi.tv/ts-ap-s1-n1/playlist/amg30483-amg30483c23-amgplt0794/playlist.m3u8?ads.appname=[APP_NAME]&ads.appstoreurl=[APP_STOREURL]&ads.appversion=[APP_VERSION]&ads.bundleid=[APP_BUNDLE]&ads.coppa=0&ads.country=[COUNTRY]&ads.deviceid=[DEVICE_ID]&ads.devicemake=[DEVICE_MAKE]&ads.devicemodel=[DEVICE_MODEL]&ads.devicetype=[DEVICE_TYPE]&ads.donotsell=[DNS]&ads.fck=[FCK]&ads.gdpr=[GDPR]&ads.gdprconsent=[GDPR_CONSENT]&ads.givn=[NONCE]&ads.ic=[IC]&ads.ifa=[IFA]&ads.ifatype=[IFA_TYPE]&ads.ip=[IP]&ads.lat=[LMT]&ads.network_name=[networkname]&ads.targetad=[TARGETAD_ALLOWED]&ads.ua=[UA]&ads.usprivacy=[US_PRIVACY]&ads.viewsize=[VIEWSIZE]",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Masirah",
+  "logo": "http://wh736718.ispot.cc/logos/e7d606016ce8.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live.cdnbridge.tv/Almasirah/Almasirah_all/playlist.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Masirah Mubacher",
+  "logo": "http://wh736718.ispot.cc/logos/32da31ad45c8.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://live2.cdnbridge.tv/AlmasirahMubasher/Mubasher_All/playlist.m3u8",
+    "ref": "",
+    "q": 642
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Mayadeen TV",
+  "logo": "http://wh736718.ispot.cc/logos/cf595d7cd213.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://mdnlv.cdn.octivid.com/almdn/smil:mpegts.stream.smil/playlist.m3u8",
+    "ref": "",
+    "q": 576
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Najah News",
+  "logo": "http://wh736718.ispot.cc/logos/9e45eb72ab6f.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://streaming.najah.edu:8443/hls/AlNajah.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Sharqiya News",
+  "logo": "http://wh736718.ispot.cc/logos/9dbefb566bd4.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://indexforce.com/newshighres/mystream/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Yaum TV",
+  "logo": "http://wh736718.ispot.cc/logos/61fdb398eb42.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://hlspackager.akamaized.net/live/DB/ALYAUM_TV/HLS/ALYAUM_TV.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "AL24 News",
+  "logo": "http://wh736718.ispot.cc/logos/40b08bbcfc37.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8",
+    "ref": "",
+    "q": 0
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Alalam News Channel Syria",
+  "logo": "http://wh736718.ispot.cc/logos/2e431a53325c.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live2.alalam.ir/alalam.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Alhaqeqa Aldawlia",
+  "logo": "",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://ghaasiflu.online/alhqeqa/index.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Almahriah TV",
+  "logo": "http://wh736718.ispot.cc/logos/b484f69932cb.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://starmenajo.com/hls/almahriah/index.m3u8",
+    "ref": "",
+    "q": 576
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Altaghier TV",
+  "logo": "http://wh736718.ispot.cc/logos/2281d97ed532.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://jmc-live.ercdn.net/altaghier/altaghier.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "ALWifak News TV",
+  "logo": "http://wh736718.ispot.cc/logos/aa0150f01a35.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://alwifaklive.info:1935/live/myStream/playlist.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Asharq Radio",
+  "logo": "http://wh736718.ispot.cc/logos/7f9873a857f0.png",
+  "group": "Business;News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://svs.itworkscdn.net/asharqradiovlive/asharqradiov/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "CGTN Arabic",
+  "logo": "http://wh736718.ispot.cc/logos/08281f0fc9f1.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://arabic-liveali.cgtn.com/hls/LSveq57bErWLinBnxosqjisZ220802LSTefTAS9zc9mpU08y3np9TH220802cd/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Channel8",
+  "logo": "http://wh736718.ispot.cc/logos/c61ca2e043ff.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://live.channel8.com/Channel8-Kurdish/index.fmp4.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Dabanga TV",
+  "logo": "http://wh736718.ispot.cc/logos/db7a9ae46f91.png",
+  "group": "Education;News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://hls.dabangasudan.org/hls/stream.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Dijlah TV",
+  "logo": "http://wh736718.ispot.cc/logos/35f7ad0f238c.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://ghaasiflu.online/Dijlah/index.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Elyssa TV",
+  "logo": "http://wh736718.ispot.cc/logos/a45eceff31a2.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://tv.elyssatv.com/live/master.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "I News",
+  "logo": "http://wh736718.ispot.cc/logos/de71179ed3d3.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live.i-news.tv/hls/stream.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "i24NEWS Arabic",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/LOGO_i24NEWS.png/960px-LOGO_i24NEWS.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://hlspackager.akamaized.net/live/DB/i24_ARABIC/HLS/i24_ARABIC.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "KTV News",
+  "logo": "http://wh736718.ispot.cc/logos/45ff7a04b545.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://kwtkbta.cdn.mangomolo.com/kb/smil:kb.stream.smil/chunklist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Kurdsat News",
+  "logo": "http://wh736718.ispot.cc/logos/6b8ff8be9351.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Ma'an TV",
+  "logo": "http://wh736718.ispot.cc/logos/527bf1e3482f.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://htvmada.mada.ps:4443/maannews/index.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Makan 33",
+  "logo": "http://wh736718.ispot.cc/logos/0257dcdd6729.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://kancdn.medonecdn.net/livehls/oil/kancdn-live/live/makan/live.livx/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Medi1TV Arabic",
+  "logo": "http://wh736718.ispot.cc/logos/82e182d2fc20.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-arabic_g90v4ec/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Medi1TV Maghreb",
+  "logo": "http://wh736718.ispot.cc/logos/fad71d26b51e.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-maghreb_jnbspmg/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Mekameleen TV",
+  "logo": "http://wh736718.ispot.cc/logos/2d38805fc595.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://mn-nl.mncdn.com/mekameleen/smil:mekameleentv.smil/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Miracle Channel",
+  "logo": "http://wh736718.ispot.cc/logos/c2c17a6c20b3.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live.miracleonline.org/hls/miracle1.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "News of the World Arabic",
+  "logo": "http://wh736718.ispot.cc/logos/3db81c6336f6.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live.nowtelly.com/now_arabic/live/playlist.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Oman TV Mubashir",
+  "logo": "http://wh736718.ispot.cc/logos/db0606a23419.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://partwota.cdn.mgmlcdn.com/omlive/smil:omlive.stream.smil/chunklist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Palestine Al Yawm",
+  "logo": "http://wh736718.ispot.cc/logos/beec0c43bccf.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://live.paltodaytv.com/paltv/live/playlist_sfm4s.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Palestine Today",
+  "logo": "http://wh736718.ispot.cc/logos/f2ff67ed9072.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://live.paltodaytv.com/paltv/live/playlist.m3u8",
+    "ref": "",
+    "q": 480
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Red TV Lebanon",
+  "logo": "http://wh736718.ispot.cc/logos/706cd58a8c87.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live.kwikmotion.com/redtvlive/redtv.smil/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "RT Arabic",
+  "logo": "http://wh736718.ispot.cc/logos/0e16682a142e.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://rt-arb.rttv.com/dvr/rtarab/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Sahara 24",
+  "logo": "http://wh736718.ispot.cc/logos/4ecba3e352a6.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://live.saharamedias.net:3317/live/shara24live.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Seraj TV",
+  "logo": "http://wh736718.ispot.cc/logos/406721a98420.png",
+  "group": "General;News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://43869de4e1a0d641.servers.dvcloud.tv/hls/al_aqsa_channel/6udfi7v8a3eof6nlps6e9ovfrs65c7l7.m3u8",
+    "ref": "https://www.alaqsanet.news/",
+    "q": 0
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Shams TV",
+  "logo": "http://wh736718.ispot.cc/logos/d3b84bef3bdd.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://stream.shams.tv/hls/stream.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "TRT Arabi",
+  "logo": "http://wh736718.ispot.cc/logos/422c9a5b8b8d.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://tv-trtarabi.medya.trt.com.tr/master.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "UNews",
+  "logo": "",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://cdn.catiacast.video/abr/9436b5ab3c1171ab04a59af11951292f/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Voice of Lebanon",
+  "logo": "http://wh736718.ispot.cc/logos/c97f8ff13828.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://svs.itworkscdn.net/vdltvlive/vdltv.smil/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Welat TV",
+  "logo": "http://wh736718.ispot.cc/logos/9def9842f1dd.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://stream.badinan.xyz/welat/tv/playlist.m3u8",
+    "ref": "",
+    "q": 0
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "CNBC Arabiya",
+  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/CNBC_Arabia_2025.svg/960px-CNBC_Arabia_2025.svg.png",
+  "group": "Business",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://cnbc-live.akamaized.net/cnbc/master.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
+  "name": "Al Quran Al Kareem TV",
+  "logo": "http://wh736718.ispot.cc/logos/603adec2ba03.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://m.live.net.sa:1935/live/quran/gmswf.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Al Sunnah Al Nabawiyah TV",
+  "logo": "http://wh736718.ispot.cc/logos/9688b57daedd.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://m.live.net.sa:1935/live/sunnah/gmswf.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Alquran",
+  "logo": "http://wh736718.ispot.cc/logos/96abeb115921.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://ktvlive.online/stream/hls/ch1.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Bahrain Quran",
+  "logo": "http://wh736718.ispot.cc/logos/332dfe1754ee.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainquran_all/playlist.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Holy Quran Radio",
+  "logo": "http://wh736718.ispot.cc/logos/60e02b15e145.png",
+  "group": "General;Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live.kwikmotion.com/sbrksaquranradiolive/srpksaquranradio/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Holy Quran Radio Nablus",
+  "logo": "http://wh736718.ispot.cc/logos/f606521b9f94.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://streaming.zaytonatube.com:8080/holyquran/holyquran/video.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Iqraa Africa & Europe",
+  "logo": "http://wh736718.ispot.cc/logos/3745b95024c8.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv1/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Iqraa Arabic",
+  "logo": "http://wh736718.ispot.cc/logos/5deab22b9c5a.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv3/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Iqraa Quran",
+  "logo": "http://wh736718.ispot.cc/logos/5deab22b9c5a.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://playlist.fasttvcdn.com/pl/dlkqw1ftuvuuzkcb4pxdcg/Iqraafasttv2/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Makkah TV",
+  "logo": "http://wh736718.ispot.cc/logos/84fad57ce285.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://media2.streambrothers.com:1936/8122/8122/playlist.m3u8",
+    "ref": "",
+    "q": 576
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Qatar TV The Holy Quran",
+  "logo": "http://wh736718.ispot.cc/logos/2559ac943dd3.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://qatartv.akamaized.net/hls/live/20000612/qtvquran/master.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Sharjah Radio Quran",
+  "logo": "http://wh736718.ispot.cc/logos/a955aee65008.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live.kwikmotion.com/smcquranlive/quranradiolive/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Al-Sahat TV",
+  "logo": "http://wh736718.ispot.cc/logos/06e3f14e08e7.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://assahat.b-cdn.net/Assahat/assahatobs/index.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Alerth Alnabawi Channel",
+  "logo": "http://wh736718.ispot.cc/logos/be60e2da4e9d.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://82.212.74.2:8000/live/7307.m3u8",
+    "ref": "",
+    "q": 576
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Alistiqama TV",
+  "logo": "http://wh736718.ispot.cc/logos/6b17cc58f233.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://jmc-live.ercdn.net/alistiqama/alistiqama.m3u8",
+    "ref": "",
+    "q": 576
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Almagd TV Middle East",
+  "logo": "http://wh736718.ispot.cc/logos/b6a86d86c95a.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://597f64b67707a.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Almagd TV North America",
+  "logo": "http://wh736718.ispot.cc/logos/b6a86d86c95a.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://5aafcc5de91f1.streamlock.net/almagd.tv/almagd.smil/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "KTV Al Qurain",
+  "logo": "http://wh736718.ispot.cc/logos/526a6e373482.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://kwtktvaqta.cdn.mangomolo.com/ktvaq/smil:tktvaq.stream.smil/chunklist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "KTV Ethraa",
+  "logo": "http://wh736718.ispot.cc/logos/2cec0a776fcd.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://kwtethta.cdn.mangomolo.com/eth/smil:eth.stream.smil/chunklist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "MTA1 World",
+  "logo": "http://wh736718.ispot.cc/logos/31a50f5babec.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://chlivemta1.akamaized.net/hls/live/2008145/mta1/playlist.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "MTA2 Europe",
+  "logo": "http://wh736718.ispot.cc/logos/f3078e527a96.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://chlivemta1.akamaized.net/hls/live/2008145/mta2/playlist.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "MTA3 Al-Arabia",
+  "logo": "http://wh736718.ispot.cc/logos/d2f8d6f156bf.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://chlivemta1.akamaized.net/hls/live/2010556/mta3alarabia/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "MTA6 Asia",
+  "logo": "http://wh736718.ispot.cc/logos/0f6d6946a68d.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://livemtaasia.akamaized.net/hls/live/2039224/mta6asia/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "MTA7 Asia",
+  "logo": "http://wh736718.ispot.cc/logos/1d4ac7cfc060.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://livemtaasia.akamaized.net/hls/live/2039224/mtaasia2/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Muslim Network TV",
+  "logo": "",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://afghantv.app/hls2/muslimnetwork/index.m3u8",
+    "ref": "",
+    "q": 0
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Sharjah 2",
+  "logo": "http://wh736718.ispot.cc/logos/1ccec9988bcc.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://svs.itworkscdn.net/smc2live/smc2tv.smil/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Sharjah TV",
+  "logo": "http://wh736718.ispot.cc/logos/1fb354c7ac02.png",
+  "group": "Religious",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live.kwikmotion.com/smc1live/smc1tv.smil/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات دينية"
+ },
+ {
+  "name": "Aflam",
+  "logo": "http://wh736718.ispot.cc/logos/610f6ea321c6.png",
+  "group": "Movies",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://shd-amg-fast.edgenextcdn.net/tx001/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "أفلام ومسلسلات"
+ },
+ {
+  "name": "iFilm Arabic",
+  "logo": "http://wh736718.ispot.cc/logos/b68d98b797ca.png",
+  "group": "Movies",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live.presstv.co.uk/hls/ifilmar.m3u8",
+    "ref": "",
+    "q": 0
+   }
+  ],
+  "cat": "أفلام ومسلسلات"
+ },
+ {
+  "name": "Jordan Comedy",
+  "logo": "http://wh736718.ispot.cc/logos/61c1ae889de4.png",
+  "group": "Comedy",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Comedy/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "أفلام ومسلسلات"
+ },
+ {
+  "name": "Mix Hollywood",
+  "logo": "http://wh736718.ispot.cc/logos/011bc53c41c5.png",
+  "group": "Movies",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://ml-pull-hwc.myco.io/MixTV/hls/index.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "أفلام ومسلسلات"
+ },
+ {
+  "name": "Movies Action",
+  "logo": "http://wh736718.ispot.cc/logos/12841262a394.png",
+  "group": "Movies",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://shd-amg-fast.edgenextcdn.net/tx011/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "أفلام ومسلسلات"
+ },
+ {
+  "name": "Movies Thriller",
+  "logo": "http://wh736718.ispot.cc/logos/06ee6bb561e2.png",
+  "group": "Movies",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://shd-amg-fast.edgenextcdn.net/tx012/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "أفلام ومسلسلات"
+ },
+ {
+  "name": "Nile Drama",
+  "logo": "http://wh736718.ispot.cc/logos/9fba06d133b2.png",
+  "group": "Movies",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://185.9.2.18/chid_352/index.m3u8",
+    "ref": "https://entv.dz/",
+    "q": 576
+   }
+  ],
+  "cat": "أفلام ومسلسلات"
+ },
+ {
+  "name": "Rotana Cinema KSA",
+  "logo": "http://wh736718.ispot.cc/logos/13036bc4ca38.png",
+  "group": "Movies",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_cinema/live.livx/playlist.m3u8",
+    "ref": "",
+    "q": 540
+   }
+  ],
+  "cat": "أفلام ومسلسلات"
+ },
+ {
+  "name": "Rotana Classic",
+  "logo": "http://wh736718.ispot.cc/logos/fd0c88d88219.png",
+  "group": "Classic",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_classic/live.livx/playlist.m3u8",
+    "ref": "",
+    "q": 540
+   }
+  ],
+  "cat": "أفلام ومسلسلات"
+ },
+ {
+  "name": "Thikrayat TV",
+  "logo": "http://wh736718.ispot.cc/logos/3ca0faa7f098.png",
+  "group": "Classic",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-thikrayat/8cfa8fe0c96275735745b89c683b27e3/index.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "أفلام ومسلسلات"
+ },
+ {
+  "name": "Abdulmajeed Abdullah",
+  "logo": "https://assets.mbcmood.com/channels/1720184087Abdullah%20Majeed%20Abdullah%20banner.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://d2hng5r56zpsbw.cloudfront.net/out/v1/9c4c990f44bb4767bb46271f326dd574/index.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "Aghani Aghani TV",
+  "logo": "http://wh736718.ispot.cc/logos/aeb305d8e949.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://cdn.streamlane.tv/hls/aghanitv/index.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "Arabica TV",
+  "logo": "http://wh736718.ispot.cc/logos/94a58ba49589.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://istream.binarywaves.com:8081/hls/arabica/playlist.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "El Radio 9090 FM",
+  "logo": "http://wh736718.ispot.cc/logos/c50f218bd983.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://9090video.mobtada.com/hls/stream.m3u8",
+    "ref": "",
+    "q": 480
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "Fairuz",
+  "logo": "http://wh736718.ispot.cc/logos/91896cc99ba6.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://shd-amg-fast.edgenextcdn.net/tx029/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "Falastini TV",
+  "logo": "http://wh736718.ispot.cc/logos/cd713efd572e.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://rp.tactivemedia.com/palestiniantv_source/live/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "Jeddah Radio",
+  "logo": "http://wh736718.ispot.cc/logos/7435c434c7d8.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live.kwikmotion.com/sbrksajeddahradiolive/srpksajeddahradio/chunks.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "Jordan Songs",
+  "logo": "http://wh736718.ispot.cc/logos/82382cf20b2a.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Song/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "Majid Al Mohandis",
+  "logo": "http://wh736718.ispot.cc/logos/11567b8e74e4.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://shd-amg-fast.edgenextcdn.net/tx019/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "Mazzika",
+  "logo": "http://wh736718.ispot.cc/logos/835557505f80.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://149.100.11.235:8080/Mazzika/index.m3u8",
+    "ref": "",
+    "q": 576,
+    "mpv": true
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "Melody FM",
+  "logo": "http://wh736718.ispot.cc/logos/494376358f5a.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://cdn3.wowza.com/1/OVRrOWxXUEswS2Yv/eGVxSWZy/hls/live/playlist.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "mfm",
+  "logo": "https://www.mtv.com.lb/images/header/mfm-logo.svg",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://hms.pfs.gdn/hms/v1/broadcast/hlmvmp2hfriode891/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "Mohammed Abdo",
+  "logo": "https://assets.mbcmood.com/channels/1720184012Mohammed%20Abdo%20banner.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://d2ow8h651gs7dx.cloudfront.net/out/v1/371fb663da604e659a2fb99bf89d92d4/index.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "Mosaique FM",
+  "logo": "http://wh736718.ispot.cc/logos/fc1f33911222.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://webcam.mosaiquefm.net/mosatv/_definst_/studio/playlist.m3u8?DVR",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "Nidae AlIslam Radio",
+  "logo": "http://wh736718.ispot.cc/logos/207ff9808e11.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live.kwikmotion.com/sbrksanedaradiolive/srpksanedaradio/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "NogoumFMTV",
+  "logo": "http://wh736718.ispot.cc/logos/1f9465892a14.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://nogoumtv.nrpstream.com/hls/stream.m3u8",
+    "ref": "",
+    "q": 672
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "One TV",
+  "logo": "http://wh736718.ispot.cc/logos/174c40862d8d.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://hms.pfs.gdn/v1/broadcast/one/playlist.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "OneFM",
+  "logo": "http://wh736718.ispot.cc/logos/67cd961c1109.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://hms.pfs.gdn/v1/broadcast/onefm/playlist.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "Panorama FM",
+  "logo": "http://wh736718.ispot.cc/logos/bf2fbbea3157.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://d6izdil55uftn.cloudfront.net/out/v1/0a06d1d6377c47edbd48721ed724bd08/index.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "Rabeh Saqer",
+  "logo": "http://wh736718.ispot.cc/logos/e954e0decde0.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://shd-amg-fast.edgenextcdn.net/tx004/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "Rashid AlMajed",
+  "logo": "https://assets.mbcmood.com/channels/1720177618Rashid%20AlMajed.webp",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://dphwv2ufgnfsq.cloudfront.net/out/v1/59cd80dfe93a479eb8b4d79bc6f225ca/index.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "Rotana Music",
+  "logo": "http://wh736718.ispot.cc/logos/bc7b5c50c05c.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_music/live.livx/playlist.m3u8",
+    "ref": "",
+    "q": 0
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "Tarab",
+  "logo": "https://assets.mbcmood.com/channels/1738059679TARAB_Logo.png",
+  "group": "Music",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://shd-amg-fast.edgenextcdn.net/tx002/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات موسيقية"
+ },
+ {
+  "name": "Al Alamiya 2",
+  "logo": "http://wh736718.ispot.cc/logos/d41874cf289b.png",
+  "group": "Education",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://82.212.74.98:8000/live/7815.m3u8",
+    "ref": "",
+    "q": 0
+   }
+  ],
+  "cat": "ثقافة ووثائقيات"
+ },
+ {
+  "name": "Al Hiwar TV",
+  "logo": "http://wh736718.ispot.cc/logos/7615170a05d1.png",
+  "group": "Education",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://mn-nl.mncdn.com/alhiwar_live/smil:alhiwar.smil/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "ثقافة ووثائقيات"
+ },
+ {
+  "name": "Asharq Discovery",
+  "logo": "http://wh736718.ispot.cc/logos/433625714578.png",
+  "group": "Documentary;Education",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "ثقافة ووثائقيات"
+ },
+ {
+  "name": "Asharq Documentary",
+  "logo": "http://wh736718.ispot.cc/logos/2aed8f0b65a1.png",
+  "group": "Documentary",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "ثقافة ووثائقيات"
+ },
+ {
+  "name": "Jordan Kitchen",
+  "logo": "http://wh736718.ispot.cc/logos/7d84d9da0a5d.png",
+  "group": "Cooking",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/cooking/playlist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "ثقافة ووثائقيات"
+ },
+ {
+  "name": "KTV Arabe",
+  "logo": "http://wh736718.ispot.cc/logos/2d5f023ac66b.png",
+  "group": "Culture",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://kwtktvata.cdn.mangomolo.com/ktva/smil:tktva.stream.smil/chunklist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "ثقافة ووثائقيات"
+ },
+ {
+  "name": "Master Chefs Academy TV",
+  "logo": "http://wh736718.ispot.cc/logos/1115d764ded4.png",
+  "group": "Cooking;Education",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://platform-iuoamc.uk/iptv/mca-tv/index.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "ثقافة ووثائقيات"
+ },
+ {
+  "name": "Oman TV Cultural",
+  "logo": "http://wh736718.ispot.cc/logos/a65d24160029.png",
+  "group": "Culture",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "https://partwota.cdn.mgmlcdn.com/omcultural/smil:omcultural.stream.smil/chunklist.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "ثقافة ووثائقيات"
+ },
+ {
+  "name": "Saudi Thaqafiya TV",
+  "logo": "http://wh736718.ispot.cc/logos/d80530436ae4.png",
+  "group": "Culture",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-thaqafeyyah/28c0d2a20dbf1dc049ce15d3973f494b/index.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "ثقافة ووثائقيات"
+ },
+ {
+  "name": "StoryChannel TV",
+  "logo": "http://wh736718.ispot.cc/logos/80f22f566e31.png",
+  "group": "Culture",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://136044159.r.cdnsun.net/storychannel.m3u8",
+    "ref": "",
+    "q": 720
+   }
+  ],
+  "cat": "ثقافة ووثائقيات"
+ },
+ {
   "name": "2M",
-  "logo": "http://wh736718.ispot.cc/logos/1a265586d813.png",
+  "logo": "http://wh736718.ispot.cc/logos/6ebb6d33dbb8.png",
   "group": "General",
   "sources": [
    {
@@ -1590,11 +2789,12 @@
     "q": 576,
     "mpv": true
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "2M Monde",
-  "logo": "http://wh736718.ispot.cc/logos/6cc0c1ddc99e.png",
+  "logo": "http://wh736718.ispot.cc/logos/04c51bf1f0e9.png",
   "group": "General",
   "sources": [
    {
@@ -1609,11 +2809,12 @@
     "ref": "",
     "q": 0
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "2M Monde +1",
-  "logo": "http://wh736718.ispot.cc/logos/6cc0c1ddc99e.png",
+  "logo": "http://wh736718.ispot.cc/logos/04c51bf1f0e9.png",
   "group": "General",
   "sources": [
    {
@@ -1622,11 +2823,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "3.16 Channel",
-  "logo": "http://wh736718.ispot.cc/logos/c2a8025f59f9.png",
+  "logo": "http://wh736718.ispot.cc/logos/5ce09b2d5943.png",
   "group": "General",
   "sources": [
    {
@@ -1635,50 +2837,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
- },
- {
-  "name": "Abdulmajeed Abdullah",
-  "logo": "https://assets.mbcmood.com/channels/1720184087Abdullah%20Majeed%20Abdullah%20banner.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://d2hng5r56zpsbw.cloudfront.net/out/v1/9c4c990f44bb4767bb46271f326dd574/index.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Aflam",
-  "logo": "http://wh736718.ispot.cc/logos/702d7eebcde7.png",
-  "group": "Movies",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://shd-amg-fast.edgenextcdn.net/tx001/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Aghani Aghani TV",
-  "logo": "http://wh736718.ispot.cc/logos/80b6edc5a81a.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://cdn.streamlane.tv/hls/aghanitv/index.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Ajman TV",
-  "logo": "http://wh736718.ispot.cc/logos/589553ffa52d.png",
+  "logo": "http://wh736718.ispot.cc/logos/c1783da3446f.png",
   "group": "General",
   "sources": [
    {
@@ -1687,11 +2851,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Ajyal TV",
-  "logo": "http://wh736718.ispot.cc/logos/b94be28efcdb.png",
+  "logo": "http://wh736718.ispot.cc/logos/3cb9a0de540f.png",
   "group": "General",
   "sources": [
    {
@@ -1700,37 +2865,12 @@
     "ref": "",
     "q": 720
    }
-  ]
- },
- {
-  "name": "Al Alamiya 2",
-  "logo": "http://wh736718.ispot.cc/logos/44cfe9b5f35b.png",
-  "group": "Education",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://82.212.74.98:8000/live/7815.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ]
- },
- {
-  "name": "Al Hiwar TV",
-  "logo": "http://wh736718.ispot.cc/logos/d17e734f7fac.png",
-  "group": "Education",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://mn-nl.mncdn.com/alhiwar_live/smil:alhiwar.smil/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Al Iraqia",
-  "logo": "http://wh736718.ispot.cc/logos/ab5d73edc259.png",
+  "logo": "http://wh736718.ispot.cc/logos/035e43f79f67.png",
   "group": "General",
   "sources": [
    {
@@ -1739,24 +2879,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
- },
- {
-  "name": "Al Iraqia Sport",
-  "logo": "http://wh736718.ispot.cc/logos/505e55d8bda0.png",
-  "group": "Sports",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Al Ittihad TV",
-  "logo": "http://wh736718.ispot.cc/logos/c908fecf8c81.png",
+  "logo": "http://wh736718.ispot.cc/logos/909cf7315b5e.png",
   "group": "General",
   "sources": [
    {
@@ -1765,11 +2893,12 @@
     "ref": "",
     "q": 552
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Al Jadeed",
-  "logo": "http://wh736718.ispot.cc/logos/abc05dab230a.png",
+  "logo": "http://wh736718.ispot.cc/logos/e0f477beb85c.png",
   "group": "General",
   "sources": [
    {
@@ -1779,11 +2908,12 @@
     "q": 1080,
     "mpv": true
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Al Madina",
-  "logo": "http://wh736718.ispot.cc/logos/7565cc8aa456.png",
+  "logo": "http://wh736718.ispot.cc/logos/b085d6e63a6a.png",
   "group": "Undefined",
   "sources": [
    {
@@ -1792,11 +2922,12 @@
     "ref": "",
     "q": 720
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Al Maghribia",
-  "logo": "http://wh736718.ispot.cc/logos/56675bb22a04.png",
+  "logo": "http://wh736718.ispot.cc/logos/c28189736c82.png",
   "group": "General",
   "sources": [
    {
@@ -1806,11 +2937,12 @@
     "q": 1080,
     "mpv": true
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Al Masriyah",
-  "logo": "http://wh736718.ispot.cc/logos/d32e10d94d52.png",
+  "logo": "http://wh736718.ispot.cc/logos/ba8ec917b32d.png",
   "group": "General",
   "sources": [
    {
@@ -1820,11 +2952,12 @@
     "q": 1080,
     "mpv": true
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Al Qamar TV",
-  "logo": "http://wh736718.ispot.cc/logos/06d83461c611.png",
+  "logo": "http://wh736718.ispot.cc/logos/9379a56aad25.png",
   "group": "Undefined",
   "sources": [
    {
@@ -1833,11 +2966,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Al Rasheed TV",
-  "logo": "http://wh736718.ispot.cc/logos/3865daab8a39.png",
+  "logo": "http://wh736718.ispot.cc/logos/f14a50efaa3f.png",
   "group": "General",
   "sources": [
    {
@@ -1846,11 +2980,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Al Rayyan Old TV",
-  "logo": "http://wh736718.ispot.cc/logos/2c185f491522.png",
+  "logo": "http://wh736718.ispot.cc/logos/353051ed10e8.png",
   "group": "General",
   "sources": [
    {
@@ -1859,11 +2994,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Al Rayyan TV",
-  "logo": "http://wh736718.ispot.cc/logos/ff2bcd54a4e3.png",
+  "logo": "http://wh736718.ispot.cc/logos/25a42b0ccb8a.png",
   "group": "General",
   "sources": [
    {
@@ -1872,11 +3008,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Al Riyadh Radio",
-  "logo": "http://wh736718.ispot.cc/logos/2acd4c355417.png",
+  "logo": "http://wh736718.ispot.cc/logos/173ab4aa953c.png",
   "group": "Undefined",
   "sources": [
    {
@@ -1885,11 +3022,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Al Saudiya",
-  "logo": "http://wh736718.ispot.cc/logos/9b2466940d3d.png",
+  "logo": "http://wh736718.ispot.cc/logos/f5492b899c56.png",
   "group": "General",
   "sources": [
    {
@@ -1898,11 +3036,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Al Saudiya Alaan",
-  "logo": "http://wh736718.ispot.cc/logos/54de5a403f29.png",
+  "logo": "http://wh736718.ispot.cc/logos/2d76196e76e0.png",
   "group": "Undefined",
   "sources": [
    {
@@ -1911,11 +3050,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Al Shallal TV",
-  "logo": "http://wh736718.ispot.cc/logos/86e6e64911b1.png",
+  "logo": "http://wh736718.ispot.cc/logos/691a3af5efd3.png",
   "group": "General",
   "sources": [
    {
@@ -1924,11 +3064,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Al Sharqiya",
-  "logo": "http://wh736718.ispot.cc/logos/0f1d8ca930fa.png",
+  "logo": "http://wh736718.ispot.cc/logos/6a7b884666be.png",
   "group": "General",
   "sources": [
    {
@@ -1938,11 +3079,12 @@
     "q": 1080,
     "mpv": true
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Al Sharqiya Min Kabla",
-  "logo": "http://wh736718.ispot.cc/logos/adf6d5273f25.png",
+  "logo": "http://wh736718.ispot.cc/logos/e6c84af9266d.png",
   "group": "General",
   "sources": [
    {
@@ -1951,11 +3093,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Al Wousta TV",
-  "logo": "http://wh736718.ispot.cc/logos/ad4bdd212f11.png",
+  "logo": "http://wh736718.ispot.cc/logos/2657e13fab6e.png",
   "group": "General",
   "sources": [
    {
@@ -1964,11 +3107,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Alawla TV",
-  "logo": "http://wh736718.ispot.cc/logos/3a92cb4335de.png",
+  "logo": "http://wh736718.ispot.cc/logos/77e12c79d2a2.png",
   "group": "General",
   "sources": [
    {
@@ -1977,11 +3121,12 @@
     "ref": "",
     "q": 720
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Alkhuzama Radio",
-  "logo": "http://wh736718.ispot.cc/logos/156eac46308a.png",
+  "logo": "http://wh736718.ispot.cc/logos/5fe058960bba.png",
   "group": "Undefined",
   "sources": [
    {
@@ -1990,7 +3135,8 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Althania",
@@ -2003,11 +3149,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Alwesam TV",
-  "logo": "http://wh736718.ispot.cc/logos/ce4e54b5f671.png",
+  "logo": "http://wh736718.ispot.cc/logos/f17dd34d4dc2.png",
   "group": "Undefined",
   "sources": [
    {
@@ -2016,11 +3163,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Amman TV",
-  "logo": "http://wh736718.ispot.cc/logos/2bb3781d403b.png",
+  "logo": "http://wh736718.ispot.cc/logos/182c3fbbc22a.png",
   "group": "General",
   "sources": [
    {
@@ -2029,64 +3177,12 @@
     "ref": "",
     "q": 720
    }
-  ]
- },
- {
-  "name": "Arabica TV",
-  "logo": "http://wh736718.ispot.cc/logos/05466df0893e.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://istream.binarywaves.com:8081/hls/arabica/playlist.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "Arryadia",
-  "logo": "http://wh736718.ispot.cc/logos/a3f7f06ba00b.png",
-  "group": "Sports",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://149.100.11.252:8000/play/a065/index.m3u8",
-    "ref": "",
-    "q": 720,
-    "mpv": true
-   }
-  ]
- },
- {
-  "name": "Asharq Discovery",
-  "logo": "http://wh736718.ispot.cc/logos/ef18883f3453.png",
-  "group": "Documentary;Education",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://svs.itworkscdn.net/asharqdiscoverylive/asharqd.smil/playlist_dvr.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Asharq Documentary",
-  "logo": "http://wh736718.ispot.cc/logos/e7849bc56244.png",
-  "group": "Documentary",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Asil TV",
-  "logo": "http://wh736718.ispot.cc/logos/6f216d9912c8.png",
+  "logo": "http://wh736718.ispot.cc/logos/e4de4c939e9c.png",
   "group": "Undefined",
   "sources": [
    {
@@ -2095,11 +3191,12 @@
     "ref": "",
     "q": 576
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Bahrain International",
-  "logo": "http://wh736718.ispot.cc/logos/7fb4bbe07d83.png",
+  "logo": "http://wh736718.ispot.cc/logos/674b4db2166c.png",
   "group": "General",
   "sources": [
    {
@@ -2108,37 +3205,12 @@
     "ref": "",
     "q": 720
    }
-  ]
- },
- {
-  "name": "Bahrain Sports 1",
-  "logo": "http://wh736718.ispot.cc/logos/48e793597072.png",
-  "group": "Sports",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://5c7b683162943.streamlock.net/live/ngrp:sportsone_all/playlist.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "Bahrain Sports 2",
-  "logo": "http://wh736718.ispot.cc/logos/997c2f81e5a5.png",
-  "group": "Sports",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://5c7b683162943.streamlock.net/live/ngrp:bahrainsportstwo_all/playlist.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Bahrain TV",
-  "logo": "http://wh736718.ispot.cc/logos/f5c6871bff04.png",
+  "logo": "http://wh736718.ispot.cc/logos/f867b3f12014.png",
   "group": "General",
   "sources": [
    {
@@ -2147,11 +3219,12 @@
     "ref": "",
     "q": 720
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Big Time Plus",
-  "logo": "http://wh736718.ispot.cc/logos/88825fab397e.png",
+  "logo": "http://wh736718.ispot.cc/logos/7d2b94d1f33f.png",
   "group": "Undefined",
   "sources": [
    {
@@ -2160,11 +3233,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Chada TV",
-  "logo": "http://wh736718.ispot.cc/logos/9f3d07f32828.png",
+  "logo": "http://wh736718.ispot.cc/logos/3d2cf6f1c15c.png",
   "group": "General",
   "sources": [
    {
@@ -2173,37 +3247,12 @@
     "ref": "",
     "q": 720
    }
-  ]
- },
- {
-  "name": "CNBC Arabiya",
-  "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/CNBC_Arabia_2025.svg/960px-CNBC_Arabia_2025.svg.png",
-  "group": "Business",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://cnbc-live.akamaized.net/cnbc/master.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "El Radio 9090 FM",
-  "logo": "http://wh736718.ispot.cc/logos/f80b02d0c092.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://9090video.mobtada.com/hls/stream.m3u8",
-    "ref": "",
-    "q": 480
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "El Watania 1",
-  "logo": "http://wh736718.ispot.cc/logos/24d347134710.png",
+  "logo": "http://wh736718.ispot.cc/logos/9858e91f224f.png",
   "group": "General",
   "sources": [
    {
@@ -2212,11 +3261,12 @@
     "ref": "",
     "q": 0
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "El Watania 2",
-  "logo": "http://wh736718.ispot.cc/logos/547a38aef53b.png",
+  "logo": "http://wh736718.ispot.cc/logos/b07b95bb40a0.png",
   "group": "General",
   "sources": [
    {
@@ -2225,11 +3275,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Elsharq TV",
-  "logo": "http://wh736718.ispot.cc/logos/0e334935bf0e.png",
+  "logo": "http://wh736718.ispot.cc/logos/3001ae522caf.png",
   "group": "General",
   "sources": [
    {
@@ -2238,11 +3289,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "ERi-TV 1",
-  "logo": "http://wh736718.ispot.cc/logos/5ebb301474ea.png",
+  "logo": "http://wh736718.ispot.cc/logos/102a4d1874c5.png",
   "group": "General",
   "sources": [
    {
@@ -2251,24 +3303,12 @@
     "ref": "",
     "q": 576
    }
-  ]
- },
- {
-  "name": "Fairuz",
-  "logo": "http://wh736718.ispot.cc/logos/216765463db5.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://shd-amg-fast.edgenextcdn.net/tx029/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Fajer TV 1",
-  "logo": "http://wh736718.ispot.cc/logos/09cd488b51ad.png",
+  "logo": "http://wh736718.ispot.cc/logos/1d47ee079fab.png",
   "group": "General",
   "sources": [
    {
@@ -2277,24 +3317,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
- },
- {
-  "name": "Falastini TV",
-  "logo": "http://wh736718.ispot.cc/logos/19e777777aac.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://rp.tactivemedia.com/palestiniantv_source/live/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Future TV",
-  "logo": "http://wh736718.ispot.cc/logos/0b57b6b9989a.png",
+  "logo": "http://wh736718.ispot.cc/logos/23ae3d9f5e80.png",
   "group": "General",
   "sources": [
    {
@@ -2303,11 +3331,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Hala London",
-  "logo": "http://wh736718.ispot.cc/logos/1d0cc971fc2d.png",
+  "logo": "http://wh736718.ispot.cc/logos/18b610d9a4e3.png",
   "group": "General",
   "sources": [
    {
@@ -2316,11 +3345,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Hala TV",
-  "logo": "http://wh736718.ispot.cc/logos/db69f103c0f0.png",
+  "logo": "http://wh736718.ispot.cc/logos/0cd8603f5418.png",
   "group": "General",
   "sources": [
    {
@@ -2329,11 +3359,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Hya TV",
-  "logo": "http://wh736718.ispot.cc/logos/6fa05a55a6b3.png",
+  "logo": "http://wh736718.ispot.cc/logos/d366bf2be6d7.png",
   "group": "Entertainment",
   "sources": [
    {
@@ -2342,24 +3373,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
- },
- {
-  "name": "iFilm Arabic",
-  "logo": "http://wh736718.ispot.cc/logos/ea86cc49eab2.png",
-  "group": "Movies",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live.presstv.co.uk/hls/ifilmar.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Iraq Future",
-  "logo": "http://wh736718.ispot.cc/logos/6aaef5629885.png",
+  "logo": "http://wh736718.ispot.cc/logos/8219fea49bde.png",
   "group": "General",
   "sources": [
    {
@@ -2368,24 +3387,12 @@
     "ref": "",
     "q": 480
    }
-  ]
- },
- {
-  "name": "Jeddah Radio",
-  "logo": "http://wh736718.ispot.cc/logos/30a25bb06545.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live.kwikmotion.com/sbrksajeddahradiolive/srpksajeddahradio/chunks.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Jordan Archive",
-  "logo": "http://wh736718.ispot.cc/logos/a7906a7aa75e.png",
+  "logo": "http://wh736718.ispot.cc/logos/693c22e0f2cc.png",
   "group": "Undefined",
   "sources": [
    {
@@ -2394,24 +3401,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
- },
- {
-  "name": "Jordan Comedy",
-  "logo": "http://wh736718.ispot.cc/logos/652ab17d7186.png",
-  "group": "Comedy",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Comedy/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Jordan Drama",
-  "logo": "http://wh736718.ispot.cc/logos/7368c1dd3c4e.png",
+  "logo": "http://wh736718.ispot.cc/logos/ae1f03bf725f.png",
   "group": "Undefined",
   "sources": [
    {
@@ -2420,50 +3415,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
- },
- {
-  "name": "Jordan Kitchen",
-  "logo": "http://wh736718.ispot.cc/logos/b80fca4e9125.png",
-  "group": "Cooking",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/cooking/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Jordan Songs",
-  "logo": "http://wh736718.ispot.cc/logos/dd4637b9ca91.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Song/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Jordan Sport",
-  "logo": "http://wh736718.ispot.cc/logos/938aed598829.png",
-  "group": "Sports",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://jrtv-live.ercdn.net/jordansporthd/jordansporthd.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Jordan Tourism",
-  "logo": "http://wh736718.ispot.cc/logos/c4046d9a3f95.png",
+  "logo": "http://wh736718.ispot.cc/logos/5c424a9ca8da.png",
   "group": "Undefined",
   "sources": [
    {
@@ -2472,11 +3429,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Jordan TV",
-  "logo": "http://wh736718.ispot.cc/logos/3336e1895081.png",
+  "logo": "http://wh736718.ispot.cc/logos/4f8d5cb9c504.png",
   "group": "General",
   "sources": [
    {
@@ -2485,11 +3443,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Kaifa TV",
-  "logo": "http://wh736718.ispot.cc/logos/4ae8ac1a8c54.png",
+  "logo": "http://wh736718.ispot.cc/logos/11cc1c7c75d7.png",
   "group": "General",
   "sources": [
    {
@@ -2498,11 +3457,12 @@
     "ref": "",
     "q": 576
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "KTV 1",
-  "logo": "http://wh736718.ispot.cc/logos/0eeb18cbc896.png",
+  "logo": "http://wh736718.ispot.cc/logos/a8734ea90023.png",
   "group": "General",
   "sources": [
    {
@@ -2511,50 +3471,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
- },
- {
-  "name": "KTV Arabe",
-  "logo": "http://wh736718.ispot.cc/logos/aeb1b300417d.png",
-  "group": "Culture",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://kwtktvata.cdn.mangomolo.com/ktva/smil:tktva.stream.smil/chunklist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "KTV Sport",
-  "logo": "http://wh736718.ispot.cc/logos/5ee93f8ac06b.png",
-  "group": "Sports",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "KTV Sport Plus",
-  "logo": "http://wh736718.ispot.cc/logos/1407d9c44119.png",
-  "group": "Sports",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Kurdistan TV",
-  "logo": "http://wh736718.ispot.cc/logos/1de65afd942c.png",
+  "logo": "http://wh736718.ispot.cc/logos/5d6c6cce6c49.png",
   "group": "General",
   "sources": [
    {
@@ -2563,11 +3485,12 @@
     "ref": "",
     "q": 720
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Kurdsat",
-  "logo": "http://wh736718.ispot.cc/logos/bf765fe0e976.png",
+  "logo": "http://wh736718.ispot.cc/logos/d5d605056c15.png",
   "group": "Entertainment",
   "sources": [
    {
@@ -2576,11 +3499,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Lana TV",
-  "logo": "http://wh736718.ispot.cc/logos/b31628c0e7da.png",
+  "logo": "http://wh736718.ispot.cc/logos/997d508b923b.png",
   "group": "General",
   "sources": [
    {
@@ -2589,11 +3513,12 @@
     "ref": "",
     "q": 576
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "LBC",
-  "logo": "http://wh736718.ispot.cc/logos/e25660256892.png",
+  "logo": "http://wh736718.ispot.cc/logos/5e3c91eec03f.png",
   "group": "General",
   "sources": [
    {
@@ -2603,11 +3528,12 @@
     "q": 576,
     "mpv": true
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "LBC International",
-  "logo": "http://wh736718.ispot.cc/logos/a34070e5291e.png",
+  "logo": "http://wh736718.ispot.cc/logos/902ce3969007.png",
   "group": "General",
   "sources": [
    {
@@ -2617,11 +3543,12 @@
     "q": 1080,
     "mpv": true
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Libya Al Wataniya",
-  "logo": "http://wh736718.ispot.cc/logos/e50bf8c87677.png",
+  "logo": "http://wh736718.ispot.cc/logos/fc8f1f4f45ef.png",
   "group": "General",
   "sources": [
    {
@@ -2630,24 +3557,12 @@
     "ref": "",
     "q": 360
    }
-  ]
- },
- {
-  "name": "Majid Al Mohandis",
-  "logo": "http://wh736718.ispot.cc/logos/61f080369149.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://shd-amg-fast.edgenextcdn.net/tx019/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Manu Chat",
-  "logo": "http://wh736718.ispot.cc/logos/e1f6d9adfbca.png",
+  "logo": "http://wh736718.ispot.cc/logos/9399c289af28.png",
   "group": "Undefined",
   "sources": [
    {
@@ -2656,129 +3571,12 @@
     "ref": "",
     "q": 0
    }
-  ]
- },
- {
-  "name": "Master Chefs Academy TV",
-  "logo": "http://wh736718.ispot.cc/logos/e954ebb26e5b.png",
-  "group": "Cooking;Education",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://platform-iuoamc.uk/iptv/mca-tv/index.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "Mazzika",
-  "logo": "http://wh736718.ispot.cc/logos/d3719023d6dd.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://149.100.11.235:8080/Mazzika/index.m3u8",
-    "ref": "",
-    "q": 576,
-    "mpv": true
-   }
-  ]
- },
- {
-  "name": "Melody FM",
-  "logo": "http://wh736718.ispot.cc/logos/0ed8c85974ac.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://cdn3.wowza.com/1/OVRrOWxXUEswS2Yv/eGVxSWZy/hls/live/playlist.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "mfm",
-  "logo": "https://www.mtv.com.lb/images/header/mfm-logo.svg",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://hms.pfs.gdn/hms/v1/broadcast/hlmvmp2hfriode891/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Mix Hollywood",
-  "logo": "http://wh736718.ispot.cc/logos/cc463d5db688.png",
-  "group": "Movies",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://ml-pull-hwc.myco.io/MixTV/hls/index.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Mohammed Abdo",
-  "logo": "https://assets.mbcmood.com/channels/1720184012Mohammed%20Abdo%20banner.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://d2ow8h651gs7dx.cloudfront.net/out/v1/371fb663da604e659a2fb99bf89d92d4/index.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Mosaique FM",
-  "logo": "http://wh736718.ispot.cc/logos/baad47bfef48.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://webcam.mosaiquefm.net/mosatv/_definst_/studio/playlist.m3u8?DVR",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Movies Action",
-  "logo": "http://wh736718.ispot.cc/logos/6c7588f1b529.png",
-  "group": "Movies",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://shd-amg-fast.edgenextcdn.net/tx011/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Movies Thriller",
-  "logo": "http://wh736718.ispot.cc/logos/0e82655c1818.png",
-  "group": "Movies",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://shd-amg-fast.edgenextcdn.net/tx012/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "MTV Lebanon",
-  "logo": "http://wh736718.ispot.cc/logos/6087a36b7b6e.png",
+  "logo": "http://wh736718.ispot.cc/logos/4f82765e0df9.png",
   "group": "General",
   "sources": [
    {
@@ -2787,50 +3585,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
- },
- {
-  "name": "Nidae AlIslam Radio",
-  "logo": "http://wh736718.ispot.cc/logos/585f050119a5.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live.kwikmotion.com/sbrksanedaradiolive/srpksanedaradio/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Nile Drama",
-  "logo": "http://wh736718.ispot.cc/logos/8f434d4fe589.png",
-  "group": "Movies",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://185.9.2.18/chid_352/index.m3u8",
-    "ref": "https://entv.dz/",
-    "q": 576
-   }
-  ]
- },
- {
-  "name": "NogoumFMTV",
-  "logo": "http://wh736718.ispot.cc/logos/f1107dcb98b6.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://nogoumtv.nrpstream.com/hls/stream.m3u8",
-    "ref": "",
-    "q": 672
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Oman TV",
-  "logo": "http://wh736718.ispot.cc/logos/c898432a81d8.png",
+  "logo": "http://wh736718.ispot.cc/logos/21769f4a47e7.png",
   "group": "General",
   "sources": [
    {
@@ -2839,50 +3599,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
- },
- {
-  "name": "Oman TV Cultural",
-  "logo": "http://wh736718.ispot.cc/logos/e4601fd925f6.png",
-  "group": "Culture",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://partwota.cdn.mgmlcdn.com/omcultural/smil:omcultural.stream.smil/chunklist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "One TV",
-  "logo": "http://wh736718.ispot.cc/logos/3a85c3d9f685.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://hms.pfs.gdn/v1/broadcast/one/playlist.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
- },
- {
-  "name": "OneFM",
-  "logo": "http://wh736718.ispot.cc/logos/ff5f5cc1dbc3.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://hms.pfs.gdn/v1/broadcast/onefm/playlist.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "OTV",
-  "logo": "http://wh736718.ispot.cc/logos/1c1c2469f67b.png",
+  "logo": "http://wh736718.ispot.cc/logos/64a1a1306d93.png",
   "group": "General",
   "sources": [
    {
@@ -2891,11 +3613,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Palestinetv",
-  "logo": "http://wh736718.ispot.cc/logos/c4aba8ba2a88.png",
+  "logo": "http://wh736718.ispot.cc/logos/0cd533e752a2.png",
   "group": "General",
   "sources": [
    {
@@ -2904,37 +3627,12 @@
     "ref": "",
     "q": 720
    }
-  ]
- },
- {
-  "name": "Panorama FM",
-  "logo": "http://wh736718.ispot.cc/logos/66b73d32726d.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://d6izdil55uftn.cloudfront.net/out/v1/0a06d1d6377c47edbd48721ed724bd08/index.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
- },
- {
-  "name": "Prime",
-  "logo": "http://wh736718.ispot.cc/logos/8552cd469aa6.png",
-  "group": "General;Sports",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://cdn.bestream.io/prime/prime.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Pulse95 Radio",
-  "logo": "http://wh736718.ispot.cc/logos/6a29930a8475.png",
+  "logo": "http://wh736718.ispot.cc/logos/990c385eec1e.png",
   "group": "Undefined",
   "sources": [
    {
@@ -2943,11 +3641,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Qatar Television",
-  "logo": "http://wh736718.ispot.cc/logos/4452fd06c2d8.png",
+  "logo": "http://wh736718.ispot.cc/logos/197c44cb632c.png",
   "group": "General",
   "sources": [
    {
@@ -2956,11 +3655,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Qatar Television 2",
-  "logo": "http://wh736718.ispot.cc/logos/32f41f279946.png",
+  "logo": "http://wh736718.ispot.cc/logos/49b3c0cee48c.png",
   "group": "General",
   "sources": [
    {
@@ -2969,24 +3669,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
- },
- {
-  "name": "Rabeh Saqer",
-  "logo": "http://wh736718.ispot.cc/logos/144a1fc77f93.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://shd-amg-fast.edgenextcdn.net/tx004/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Radio Albalad TV",
-  "logo": "http://wh736718.ispot.cc/logos/7e5efa76e0a7.png",
+  "logo": "http://wh736718.ispot.cc/logos/fd52b0fdb255.png",
   "group": "General",
   "sources": [
    {
@@ -2995,11 +3683,12 @@
     "ref": "",
     "q": 720
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Radio Fann Jordan Studio",
-  "logo": "http://wh736718.ispot.cc/logos/d0e6da9c4058.png",
+  "logo": "http://wh736718.ispot.cc/logos/dbb6c825c9b3.png",
   "group": "Undefined",
   "sources": [
    {
@@ -3008,11 +3697,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Radio Yaqeen Jordan City View",
-  "logo": "http://wh736718.ispot.cc/logos/4332206892d5.png",
+  "logo": "http://wh736718.ispot.cc/logos/1c1aca2b44fe.png",
   "group": "Undefined",
   "sources": [
    {
@@ -3021,11 +3711,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Rajeen TV",
-  "logo": "http://wh736718.ispot.cc/logos/57497370c1fa.png",
+  "logo": "http://wh736718.ispot.cc/logos/6e5442d109d1.png",
   "group": "Undefined",
   "sources": [
    {
@@ -3034,11 +3725,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "RASD TV",
-  "logo": "http://wh736718.ispot.cc/logos/0387815953a0.png",
+  "logo": "http://wh736718.ispot.cc/logos/c815254bf887.png",
   "group": "General",
   "sources": [
    {
@@ -3047,24 +3739,12 @@
     "ref": "",
     "q": 0
    }
-  ]
- },
- {
-  "name": "Rashid AlMajed",
-  "logo": "https://assets.mbcmood.com/channels/1720177618Rashid%20AlMajed.webp",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://dphwv2ufgnfsq.cloudfront.net/out/v1/59cd80dfe93a479eb8b4d79bc6f225ca/index.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Rojava TV",
-  "logo": "http://wh736718.ispot.cc/logos/82a0ee3f6304.png",
+  "logo": "http://wh736718.ispot.cc/logos/1ffaae3807a4.png",
   "group": "General",
   "sources": [
    {
@@ -3073,11 +3753,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Ronahi TV",
-  "logo": "http://wh736718.ispot.cc/logos/2ac9611eec66.png",
+  "logo": "http://wh736718.ispot.cc/logos/ceaae47504e3.png",
   "group": "Undefined",
   "sources": [
    {
@@ -3086,37 +3767,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
- },
- {
-  "name": "Rotana Cinema KSA",
-  "logo": "http://wh736718.ispot.cc/logos/888a8371dd49.png",
-  "group": "Movies",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_cinema/live.livx/playlist.m3u8",
-    "ref": "",
-    "q": 540
-   }
-  ]
- },
- {
-  "name": "Rotana Classic",
-  "logo": "http://wh736718.ispot.cc/logos/785a7f81ba55.png",
-  "group": "Classic",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_classic/live.livx/playlist.m3u8",
-    "ref": "",
-    "q": 540
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Rotana Clip",
-  "logo": "http://wh736718.ispot.cc/logos/5a7ba48b891d.png",
+  "logo": "http://wh736718.ispot.cc/logos/c15979b405c1.png",
   "group": "Undefined",
   "sources": [
    {
@@ -3125,24 +3781,12 @@
     "ref": "",
     "q": 540
    }
-  ]
- },
- {
-  "name": "Rotana Music",
-  "logo": "http://wh736718.ispot.cc/logos/29e6df0ab30a.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://r.eu.cdn-redge.media/livehls/oeu/mt/live/rotana_music/live.livx/playlist.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Rotana Radio Jordan Studio",
-  "logo": "http://wh736718.ispot.cc/logos/30b3d072dc07.png",
+  "logo": "http://wh736718.ispot.cc/logos/7d2b28e22ff2.png",
   "group": "Undefined",
   "sources": [
    {
@@ -3151,11 +3795,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Rotana Tarab Jordan City View",
-  "logo": "http://wh736718.ispot.cc/logos/a2b244bf1708.png",
+  "logo": "http://wh736718.ispot.cc/logos/d17eec967d8b.png",
   "group": "Undefined",
   "sources": [
    {
@@ -3164,11 +3809,12 @@
     "ref": "",
     "q": 720
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Samarra TV",
-  "logo": "http://wh736718.ispot.cc/logos/f57a8258f1cc.png",
+  "logo": "http://wh736718.ispot.cc/logos/0ba13c18310b.png",
   "group": "Undefined",
   "sources": [
    {
@@ -3177,24 +3823,12 @@
     "ref": "",
     "q": 720
    }
-  ]
- },
- {
-  "name": "Saudi Thaqafiya TV",
-  "logo": "http://wh736718.ispot.cc/logos/86b77a788196.png",
-  "group": "Culture",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-thaqafeyyah/28c0d2a20dbf1dc049ce15d3973f494b/index.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Saudia Radio",
-  "logo": "http://wh736718.ispot.cc/logos/86130b8ee863.png",
+  "logo": "http://wh736718.ispot.cc/logos/c31de2cc02c5.png",
   "group": "Undefined",
   "sources": [
    {
@@ -3203,11 +3837,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "SBC",
-  "logo": "http://wh736718.ispot.cc/logos/4593fc471351.png",
+  "logo": "http://wh736718.ispot.cc/logos/ee4ec520606a.png",
   "group": "General",
   "sources": [
    {
@@ -3216,11 +3851,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Senses TV",
-  "logo": "http://wh736718.ispot.cc/logos/73f9be910fc2.png",
+  "logo": "http://wh736718.ispot.cc/logos/d411542a8ed8.png",
   "group": "Undefined",
   "sources": [
    {
@@ -3229,11 +3865,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Shabab FM",
-  "logo": "http://wh736718.ispot.cc/logos/f6a38cc4df42.png",
+  "logo": "http://wh736718.ispot.cc/logos/eba1d8ae6866.png",
   "group": "Undefined",
   "sources": [
    {
@@ -3242,11 +3879,12 @@
     "ref": "",
     "q": 720
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Sharjah Radio",
-  "logo": "http://wh736718.ispot.cc/logos/cf61510142d2.png",
+  "logo": "http://wh736718.ispot.cc/logos/08273022553b.png",
   "group": "General",
   "sources": [
    {
@@ -3255,24 +3893,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
- },
- {
-  "name": "StoryChannel TV",
-  "logo": "http://wh736718.ispot.cc/logos/5f5818884d4e.png",
-  "group": "Culture",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://136044159.r.cdnsun.net/storychannel.m3u8",
-    "ref": "",
-    "q": 720
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Sudan TV",
-  "logo": "http://wh736718.ispot.cc/logos/4abcd647d693.png",
+  "logo": "http://wh736718.ispot.cc/logos/78aef37a380c.png",
   "group": "Undefined",
   "sources": [
    {
@@ -3281,11 +3907,12 @@
     "ref": "",
     "q": 360
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Takbeer TV",
-  "logo": "http://wh736718.ispot.cc/logos/cbe1df4998c1.png",
+  "logo": "http://wh736718.ispot.cc/logos/ae09d38b3513.png",
   "group": "Undefined",
   "sources": [
    {
@@ -3294,11 +3921,12 @@
     "ref": "",
     "q": 720
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Tanasuh TV",
-  "logo": "http://wh736718.ispot.cc/logos/76a152e8e81d.png",
+  "logo": "http://wh736718.ispot.cc/logos/b43158f6527b.png",
   "group": "General",
   "sources": [
    {
@@ -3307,24 +3935,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
- },
- {
-  "name": "Tarab",
-  "logo": "https://assets.mbcmood.com/channels/1738059679TARAB_Logo.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://shd-amg-fast.edgenextcdn.net/tx002/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Tele Tchad",
-  "logo": "http://wh736718.ispot.cc/logos/da72619ae2b3.png",
+  "logo": "http://wh736718.ispot.cc/logos/4eff313676d0.png",
   "group": "General",
   "sources": [
    {
@@ -3333,24 +3949,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
- },
- {
-  "name": "Thikrayat TV",
-  "logo": "http://wh736718.ispot.cc/logos/7d8c5af67729.png",
-  "group": "Classic",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-thikrayat/8cfa8fe0c96275735745b89c683b27e3/index.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Turkmenistan",
-  "logo": "http://wh736718.ispot.cc/logos/1774581f3e7b.png",
+  "logo": "http://wh736718.ispot.cc/logos/03ef80be5419.png",
   "group": "General",
   "sources": [
    {
@@ -3359,11 +3963,12 @@
     "ref": "",
     "q": 406
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "TV2",
-  "logo": "http://wh736718.ispot.cc/logos/2c5709435799.png",
+  "logo": "http://wh736718.ispot.cc/logos/e2dafe1cdd2f.png",
   "group": "General",
   "sources": [
    {
@@ -3373,11 +3978,12 @@
     "q": 1080,
     "mpv": true
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "UTV",
-  "logo": "http://wh736718.ispot.cc/logos/090a3f2f2c16.png",
+  "logo": "http://wh736718.ispot.cc/logos/7e5e065ef14e.png",
   "group": "Undefined",
   "sources": [
    {
@@ -3386,11 +3992,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Wasat TV",
-  "logo": "http://wh736718.ispot.cc/logos/54c6e0252302.png",
+  "logo": "http://wh736718.ispot.cc/logos/2f12145e5252.png",
   "group": "General",
   "sources": [
    {
@@ -3399,11 +4006,12 @@
     "ref": "https://alwasat.ly/",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Watan TV",
-  "logo": "http://wh736718.ispot.cc/logos/bd5ebc836159.png",
+  "logo": "http://wh736718.ispot.cc/logos/d787158e4f28.png",
   "group": "General",
   "sources": [
    {
@@ -3412,11 +4020,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Watar Radio",
-  "logo": "http://wh736718.ispot.cc/logos/b90a0ae773bf.png",
+  "logo": "http://wh736718.ispot.cc/logos/5b726d2f6971.png",
   "group": "Undefined",
   "sources": [
    {
@@ -3425,11 +4034,12 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Watar TV",
-  "logo": "http://wh736718.ispot.cc/logos/ef5f59cd516e.png",
+  "logo": "http://wh736718.ispot.cc/logos/3cb4f7e13e03.png",
   "group": "General",
   "sources": [
    {
@@ -3438,11 +4048,12 @@
     "ref": "",
     "q": 720
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Wattan TV",
-  "logo": "http://wh736718.ispot.cc/logos/baac593765c4.png",
+  "logo": "http://wh736718.ispot.cc/logos/5deeebdb9917.png",
   "group": "Undefined",
   "sources": [
    {
@@ -3451,11 +4062,12 @@
     "ref": "",
     "q": 720
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Yemen Today TV",
-  "logo": "http://wh736718.ispot.cc/logos/028984be4d3d.png",
+  "logo": "http://wh736718.ispot.cc/logos/3c9266e5176d.png",
   "group": "Undefined",
   "sources": [
    {
@@ -3464,11 +4076,12 @@
     "ref": "",
     "q": 480
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  },
  {
   "name": "Zagros TV",
-  "logo": "http://wh736718.ispot.cc/logos/dd0fe12826f7.png",
+  "logo": "http://wh736718.ispot.cc/logos/89eb20af2e94.png",
   "group": "General",
   "sources": [
    {
@@ -3477,6 +4090,7 @@
     "ref": "",
     "q": 1080
    }
-  ]
+  ],
+  "cat": "قنوات عامة"
  }
 ]
