@@ -28,3 +28,30 @@ Future<bool> resumeBufferedAudio({
   await play();
   return current();
 }
+
+// Audio and video use separate connections to the same multiplexed HLS.
+// During the calibrated pause, avoid fetching several extra video segments
+// just to buffer their audio. Restore mpv's own value when playback starts.
+class StartupCache {
+  String? _original;
+
+  Future<void> configure({
+    required bool limit,
+    required bool Function() current,
+    required Future<String> Function() read,
+    required Future<void> Function(String) write,
+  }) async {
+    if (!current()) return;
+    if (limit && _original == null) {
+      final value = await read();
+      final seconds = double.tryParse(value);
+      if (!current() || seconds == null || !seconds.isFinite || seconds <= 4)
+        return;
+      _original = value;
+    }
+    final original = _original;
+    if (original == null) return;
+    await write(limit ? '4' : original);
+    if (!limit && current()) _original = null;
+  }
+}

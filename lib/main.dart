@@ -60,6 +60,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
 
   // Audio-only media_kit sidecar (created lazily, reused for every MP2 source).
   Player? audioPlayer;
+  final _startupCache = StartupCache();
   StreamSubscription? audioErrSub;
   bool audioActive = false; // sidecar currently owns the sound
   int audioRetries = 0;
@@ -286,6 +287,21 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         if (my != token) return;
       }
       final hold = audioHold(channels[index].name, src.audioDelaySeconds);
+      Future<void> configureCache(bool limit) async {
+        if (np is! NativePlayer) return;
+        try {
+          await _startupCache.configure(
+            limit: limit,
+            current: () => mounted && my == token,
+            read: () => np.getProperty('cache-secs'),
+            write: (value) => np.setProperty('cache-secs', value),
+          );
+        } catch (_) {
+          // Cache tuning is optional on older native players.
+        }
+      }
+      await configureCache(hold != Duration.zero);
+      if (my != token || _pausedByLifecycle) return;
       final ready = Completer<void>();
       final done = Completer<bool>();
       String? firstErr;
@@ -328,6 +344,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
           onTimeout: () => p.state.playing,
         );
       } finally {
+        if (hold != Duration.zero && my == token) await configureCache(false);
         await params?.cancel();
         await ps.cancel();
         await es.cancel();

@@ -1,0 +1,145 @@
+name: IPTV playback verification and APK 2.0.3
+on:
+  push:
+    branches: ['release/iptv-2.0.3-13']
+permissions:
+  contents: write
+jobs:
+  measure:
+    if: github.run_number == 1
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Compare paused HLS audio prefetch on a local fixture
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y mpv ffmpeg
+          ffmpeg -loglevel error -f lavfi -i testsrc2=size=640x360:rate=25 -f lavfi -i sine=sample_rate=48000 -t 24 -c:v libx264 -preset ultrafast -g 150 -sc_threshold 0 -c:a mp2 -b:a 128k -hls_time 6 -hls_list_size 4 -hls_flags omit_endlist live.m3u8
+          python3 - <<'PY'
+          import http.server, threading, time, subprocess
+          class Handler(http.server.SimpleHTTPRequestHandler):
+              def do_GET(self):
+                  if self.path.endswith('.ts'): segments.add(self.path)
+                  super().do_GET()
+          server=http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          def measure(args):
+              global segments
+              segments=set()
+              p=subprocess.Popen(['mpv','--no-config','--no-video','--ao=null','--pause','--cache=yes','--cache-on-disk=yes','--demuxer-max-bytes=1048576','--demuxer-lavf-o=live_start_index=0',*args,'http://127.0.0.1:%d/live.m3u8'%server.server_port])
+              try:
+                  time.sleep(4.5)
+                  assert p.poll() is None and segments
+                  return len(segments)
+              finally:
+                  p.terminate()
+                  p.wait(timeout=10)
+          before=measure([])
+          after=measure(['--cache-secs=4'])
+          print(f'Prefetch segments before={before} after={after}')
+          assert after < before
+          PY
+  build-android:
+    needs: measure
+    name: Test and build signed APKs
+    if: github.run_number == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      APP_NAME: ${{ github.event.repository.name }}
+      GRADLE_OPTS: >-
+        -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g"
+        -Dorg.gradle.daemon=false
+        -Dorg.gradle.vfs.watch=false
+        -Dorg.gradle.parallel=true
+        -Dorg.gradle.caching=true
+      JAVA_OPTS: "-Xmx3g"
+      FLUTTER_NO_INTERACTIVE: true
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Cache Build Artifacts (Gradle & Pub)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.pub-cache
+          key: ${{ runner.os }}-build-v3-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'pubspec.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-build-v3-
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Accept Android Licenses
+        run: yes | flutter doctor --android-licenses || true
+
+      - name: Generate Android Host Project
+        run: bash scripts/setup.sh
+
+      - name: Prepare Android Signing
+        run: |
+          # Create key.properties dynamically
+          echo "storePassword=${{ secrets.KEYSTORE_STORE_PASSWORD }}" > android/key.properties
+          echo "keyPassword=${{ secrets.KEYSTORE_KEY_PASSWORD }}" >> android/key.properties
+          echo "keyAlias=${{ secrets.KEYSTORE_KEY_ALIAS }}" >> android/key.properties
+          echo "storeFile=upload-key.jks" >> android/key.properties
+          
+          # Decode Keystore from Secrets
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/upload-key.jks
+          
+          # Fix common environment issues (Windows Java paths)
+          sed -i '/org.gradle.java.home/d' android/gradle.properties || true
+
+      - name: Update Version Numbers
+        run: |
+          sed -i "s/^version: .*/version: 2.0.3+13/" pubspec.yaml
+          echo "✅ Build Version: 2.0.3+13"
+
+      - name: Debug - Inspect build.gradle.kts
+        run: |
+          echo "📂 Inspecting: android/app/build.gradle.kts"
+          cat android/app/build.gradle.kts
+          echo "✅ Inspection Complete"
+
+      - name: Install Dependencies
+        run: |
+          flutter clean
+          flutter pub get
+          # Patch third-party packages still using deprecated proguard-android.txt under AGP 9
+          find ~/.pub-cache/hosted/pub.dev/ -name "build.gradle" -exec sed -i "s/proguard-android\.txt/proguard-android-optimize\.txt/g" {} + || true
+
+      - name: Verify playback behavior
+        run: flutter test --no-pub
+      - name: Build signed APKs
+        run: flutter build apk --release --split-per-abi --no-pub --android-skip-build-dependency-validation
+      - name: Verify signatures
+        run: |
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          for apk in build/app/outputs/flutter-apk/*-release.apk; do
+            "$signer" verify "$apk"
+            sha256sum "$apk"
+          done
+      - name: Save installable packages in this private repository
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.3-13
+          name: RoidNet TV 2.0.3 (13)
+          files: build/app/outputs/flutter-apk/*-release.apk
+          fail_on_unmatched_files: true
+          prerelease: true

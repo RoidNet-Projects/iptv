@@ -38,4 +38,44 @@ void main() {
       expect(calls, valid ? 1 : 0);
     });
   }
+  test('startup limits only the audio prefetch and restores the native setting',
+      () async {
+    final cache = StartupCache();
+    String value = '3600';
+    final writes = <String>[];
+    Future<void> apply(bool limit) => cache.configure(
+          limit: limit,
+          current: () => true,
+          read: () async => value,
+          write: (v) async {
+            value = v;
+            writes.add(v);
+          },
+        );
+    await apply(false);
+    expect(writes, isEmpty);
+    await apply(true);
+    expect(value, '4');
+    await apply(true);
+    await apply(false);
+    await apply(false);
+    expect(writes, ['4', '4', '3600']);
+    for (value in ['', '0', '2', '4', 'unknown']) {
+      await apply(true);
+      await apply(false);
+    }
+    expect(writes.length, 3);
+  });
+  test('stale cache requests cannot modify another channel', () async {
+    var active = true;
+    await StartupCache().configure(
+      limit: true,
+      current: () => active,
+      read: () async {
+        active = false;
+        return '30';
+      },
+      write: (_) async => fail('stale write'),
+    );
+  });
 }
