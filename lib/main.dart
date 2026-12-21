@@ -157,9 +157,21 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
     unawaited(audioPlayer?.stop());
     await old?.dispose();
 
+    if (my != token) return;
     final ch = channels[index];
+    // This single-source feed can take longer than 10s to load its first segment.
+    final news = ch.name == 'Alikhbaria Syria' && ch.sources.length == 1;
+    final attempts = ch.sources.length + (news && k == 0 ? 1 : 0);
     // Try every source in order; the viewer never knows which one plays.
-    for (var s = k; s < ch.sources.length; s++) {
+    for (var attempt = k; attempt < attempts; attempt++) {
+      final retry = attempt >= ch.sources.length;
+      final s = retry ? 0 : attempt;
+      if (retry) {
+        if (my != token || _pausedByLifecycle) return;
+        _showSkipHint('إعادة الاتصال بالإخبارية…');
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+        if (_pausedByLifecycle) return;
+      }
       if (my != token) return;
       sourceIndex = s;
       final src = ch.sources[s];
@@ -169,9 +181,8 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         if (src.referrer.isNotEmpty) 'Referer': src.referrer,
       });
       try {
-        // 10 s: weak boxes + slow CDNs legitimately need a while; a longer
-        // fuse means far fewer wrong "dead channel" auto-skips.
-        await c.initialize().timeout(const Duration(seconds: 10));
+        final timeout = Duration(seconds: news && !retry ? 18 : 10);
+        await c.initialize().timeout(timeout);
         if (my != token) {
           await c.dispose();
           return;
@@ -183,6 +194,11 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
           }
         });
         await c.play();
+        if (my != token) {
+          await c.dispose();
+          return;
+        }
+        if (c.value.hasError) throw StateError('Playback failed during startup');
         setState(() => video = c);
         // Known MP2 source: bring the sound in right away.
         if (src.mpv) {
@@ -489,6 +505,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
 
   @override
   void dispose() {
+    ++token; // Invalidate in-flight starts and delayed retries.
     WidgetsBinding.instance.removeObserver(this);
     bannerTimer?.cancel();
     typeTimer?.cancel();

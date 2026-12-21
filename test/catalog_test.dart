@@ -63,8 +63,23 @@ void main() {
           ]
         }
     ]))!;
-    expect(list.map((c) => c.sources.single.audioDelaySeconds), [2.3, 0.75, null]);
+    expect(list.map((c) => c.sources.single.audioDelaySeconds), [3.3, 0.75, null]);
     expect(list.every((c) => c.sources.single.mpv), isTrue);
+  });
+
+  test('news upgrades 2.3s once and respects future manual tuning', () {
+    for (final delay in [2.3, 3.3, 3.7]) {
+      final input = [
+        {
+          'name': 'Alikhbaria Syria',
+          'sources': [
+            {'url': 'https://test.tv/live', 'audio_delay_seconds': delay}
+          ]
+        }
+      ];
+      final stream = organize(organize(input)).single['sources'].single;
+      expect(stream['audio_delay_seconds'], delay == 2.3 ? 3.3 : delay);
+    }
   });
 
   test('replacement streams survive stale links and duplicates', () {

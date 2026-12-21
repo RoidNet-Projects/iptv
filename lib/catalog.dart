@@ -210,7 +210,7 @@ List<Entry> organize(List<dynamic> input) {
     if (name == 'Alikhbaria Syria') {
       for (final s in sources) {
         final delay = double.tryParse('${s['audio_delay_seconds']}');
-        if (delay == null || delay == 2) s['audio_delay_seconds'] = 2.3;
+        if (delay == null || delay == 2 || delay == 2.3) s['audio_delay_seconds'] = 3.3;
         s['mpv'] = true;
       }
     }
