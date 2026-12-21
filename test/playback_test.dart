@@ -117,6 +117,50 @@ void main() {
     expect(b.streams.keys, [1]);
     await close(t);
   });
+  Future<void> tuneSouriya(WidgetTester t) async {
+    final list = jsonDecode((await t.runAsync(() => rootBundle.loadString('assets/channels.json')))!) as List;
+    final station = list.singleWhere((c) => c['name'] == 'Al-Souriya TV');
+    SharedPreferences.setMockInitialValues({'cache': jsonEncode([
+      station,
+      {'name': 'Other', 'sources': [{'url': 'https://test.tv/Other'}]}
+    ]), 'lastName': 'Other'});
+    await open(t);
+    for (final s in station['sources']) {
+      b.pending.add(Uri.parse(s['url']).path);
+    }
+    await up(t);
+  }
+
+  testWidgets('Souriya can initialize at 19 seconds after zapping', (t) async {
+    await tuneSouriya(t);
+    await t.pump(const Duration(seconds: 19));
+    expect(b.streams.keys, [2]);
+    b.start(2);
+    await t.pump();
+    await t.pump(const Duration(seconds: 10));
+    expect(b.urls.length, 2);
+    await close(t);
+  });
+  testWidgets('Souriya timeout advances to its second feed', (t) async {
+    await tuneSouriya(t);
+    await t.pump(const Duration(seconds: 25));
+    await t.pump();
+    expect(b.streams.keys, [3]);
+    expect(b.urls.last, contains('/v1/master/'));
+    await t.pump(const Duration(seconds: 19));
+    b.start(3);
+    await t.pump();
+    expect(b.urls.length, 3);
+    await close(t);
+  });
+  testWidgets('changing channel cancels a slow Souriya tune', (t) async {
+    await tuneSouriya(t);
+    await up(t);
+    await t.pump(const Duration(seconds: 26));
+    expect(b.urls.last, '/Other');
+    expect(b.streams.keys, [3]);
+    await close(t);
+  });
   testWidgets('all alternatives before one skip and never a second skip', (t) async {
     b.broken.addAll(['/B', '/B2', '/C']);
     await open(t);

@@ -212,13 +212,20 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       sourceIndex = s;
       final src = ch.sources[s];
 
-      final c = VideoPlayerController.networkUrl(Uri.parse(src.url), httpHeaders: {
+      final uri = Uri.parse(src.url);
+      // These two HLS masters advertise AAC in a separate playlist. Both
+      // audio and video must initialize before the native player is ready.
+      final souriyaAac = ch.name == 'Al-Souriya TV' &&
+          (uri.host == 'shd-gcp-live.edgenextcdn.net' ||
+              uri.host == 'c78b2b245115439fa65004296fd1d93d.mediatailor.eu-west-1.amazonaws.com') &&
+          uri.path.endsWith('/bitmovin-al-souriya-tv/e3150760fa5fd62776225433b8c3d406/index.m3u8');
+      final c = VideoPlayerController.networkUrl(uri, httpHeaders: {
         'User-Agent': 'Mozilla/5.0',
         if (src.referrer.isNotEmpty) 'Referer': src.referrer,
       });
       try {
         _opening = c;
-        final timeout = Duration(seconds: _hasPlayed ? 15 : 25);
+        final timeout = Duration(seconds: _hasPlayed && !souriyaAac ? 15 : 25);
         await c.initialize().timeout(timeout);
         if (my != token) {
           await c.dispose();
@@ -249,7 +256,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         // Known MP2 source: bring the sound in right away.
         if (src.mpv) {
           unawaited(_startMpvAudio(src, my));
-        } else {
+        } else if (!souriyaAac) {
           // Unknown source: check the audio codec quietly in the background.
           // ExoPlayer silently drops audio it cannot decode (e.g. MP2) — the
           // sidecar then joins without interrupting the video. Cached per URL.
