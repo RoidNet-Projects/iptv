@@ -1,0 +1,135 @@
+name: IPTV playback verification and APK 2.0.5
+on:
+  push:
+    branches: ['release/iptv-2.0.5-15']
+permissions:
+  contents: write
+jobs:
+  build-android:
+    name: Test and build signed APKs
+    if: github.run_number == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      APP_NAME: ${{ github.event.repository.name }}
+      GRADLE_OPTS: >-
+        -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g"
+        -Dorg.gradle.daemon=false
+        -Dorg.gradle.vfs.watch=false
+        -Dorg.gradle.parallel=true
+        -Dorg.gradle.caching=true
+      JAVA_OPTS: "-Xmx3g"
+      FLUTTER_NO_INTERACTIVE: true
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Cache Build Artifacts (Gradle & Pub)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.pub-cache
+          key: ${{ runner.os }}-build-v3-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'pubspec.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-build-v3-
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Accept Android Licenses
+        run: yes | flutter doctor --android-licenses || true
+
+      - name: Generate Android Host Project
+        run: bash scripts/setup.sh
+
+      - name: Prepare Android Signing
+        run: |
+          # Create key.properties dynamically
+          echo "storePassword=${{ secrets.KEYSTORE_STORE_PASSWORD }}" > android/key.properties
+          echo "keyPassword=${{ secrets.KEYSTORE_KEY_PASSWORD }}" >> android/key.properties
+          echo "keyAlias=${{ secrets.KEYSTORE_KEY_ALIAS }}" >> android/key.properties
+          echo "storeFile=upload-key.jks" >> android/key.properties
+          
+          # Decode Keystore from Secrets
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/upload-key.jks
+          
+          # Fix common environment issues (Windows Java paths)
+          sed -i '/org.gradle.java.home/d' android/gradle.properties || true
+
+      - name: Update Version Numbers
+        run: |
+          sed -i "s/^version: .*/version: 2.0.5+15/" pubspec.yaml
+          echo "✅ Build Version: 2.0.5+15"
+
+      - name: Debug - Inspect build.gradle.kts
+        run: |
+          echo "📂 Inspecting: android/app/build.gradle.kts"
+          cat android/app/build.gradle.kts
+          echo "✅ Inspection Complete"
+
+      - name: Install Dependencies
+        run: |
+          flutter clean
+          flutter pub get
+          # Patch third-party packages still using deprecated proguard-android.txt under AGP 9
+          find ~/.pub-cache/hosted/pub.dev/ -name "build.gradle" -exec sed -i "s/proguard-android\.txt/proguard-android-optimize\.txt/g" {} + || true
+
+      - name: Verify playback behavior
+        run: flutter test --no-pub
+      - name: Build signed APKs
+        run: flutter build apk --release --split-per-abi --no-pub --android-skip-build-dependency-validation
+      - name: Verify signatures
+        run: |
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          for apk in build/app/outputs/flutter-apk/*-release.apk; do
+            "$signer" verify "$apk"
+            sha256sum "$apk"
+          done
+      - name: Save installable packages in this private repository
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.5-15
+          name: RoidNet TV 2.0.5 (15)
+          files: build/app/outputs/flutter-apk/*-release.apk
+          fail_on_unmatched_files: true
+          prerelease: true
+
+      - name: Set up Python
+
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - run: pip install --quiet telethon
+      - name: Send APK to Telegram
+
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -e
+          for ABI in armeabi-v7a arm64-v8a; do
+            APK_PATH="build/app/outputs/flutter-apk/app-${ABI}-release.apk"
+            if [ ! -f "$APK_PATH" ]; then
+              echo "❌ APK not found: $APK_PATH"
+              exit 1
+            fi
+            python -u .github/scripts/send_to_telegram.py "$APK_PATH" \
+              "🚀 ${{ github.event.repository.name }} (${ABI}) v2.0.5+15"
+          done
+

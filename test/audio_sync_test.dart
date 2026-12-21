@@ -3,6 +3,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:roidnet_tv/audio_sync.dart';
 
 void main() {
+  test('unified TV playback is limited to the calibrated Alikhbaria feed', () {
+    expect(useUnifiedTV(true, 'Alikhbaria Syria', 3.3, true), isTrue);
+    expect(useUnifiedTV(false, 'Alikhbaria Syria', 3.3, true), isFalse);
+    expect(useUnifiedTV(true, 'Alikhbaria Syria', 3.3, false), isFalse);
+    expect(useUnifiedTV(true, 'Alikhbaria Syria', 3.7, true), isFalse);
+    expect(useUnifiedTV(true, 'Al-Souriya TV', 3.3, true), isFalse);
+    expect(useUnifiedTV(true, 'Other', null, true), isFalse);
+  });
   final hold = audioHold('Alikhbaria Syria', 3.3);
   test('only calibrated station and preset are affected', () {
     expect(hold.inMilliseconds, 3930);

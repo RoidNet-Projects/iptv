@@ -55,3 +55,7 @@ class StartupCache {
     if (!limit && current()) _original = null;
   }
 }
+
+// Only the calibrated TV feed should bypass the dual-player workaround.
+bool useUnifiedTV(bool tv, String channel, double? delay, bool sidecar) =>
+    tv && sidecar && audioHold(channel, delay) != Duration.zero;

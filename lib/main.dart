@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'package:media_kit_video/media_kit_video.dart' as mk;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
@@ -86,6 +87,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
     if (state == AppLifecycleState.paused) {
       _pausedByLifecycle = true;
       video?.pause();
+      unawaited(_tvPlayer?.pause());
       unawaited(audioPlayer?.pause());
     } else if (state == AppLifecycleState.resumed && _pausedByLifecycle) {
       _pausedByLifecycle = false;
@@ -94,6 +96,14 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
   }
 
   Future<void> _start() async {
+    try {
+      _isTV = await const MethodChannel('roidnet/device').invokeMethod<bool>('isTV') ?? false;
+    } on PlatformException {
+      _isTV = false;
+    } on MissingPluginException {
+      _isTV = false;
+    }
+    if (!mounted) return;
     final prefs = await SharedPreferences.getInstance();
     // Resolve old numeric favourites against the pre-upgrade cached order.
     var lastName = prefs.getString('lastName');
@@ -141,13 +151,13 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
   // Keep the cursor, decoder and source index stable during a refresh.
   void _applyRefresh() {
     final list = _refreshed;
-    if (list == null || showList || _opening != null || channels.isEmpty || (video == null && !failed))
+    if (list == null || showList || _opening != null || channels.isEmpty || (video == null && !_tvReady && !failed))
       return;
     final old = channels[index];
     final next = list.indexWhere((c) => c.name == old.name);
     if (next < 0) return;
     final sources = list[next].sources;
-    if (video != null &&
+    if ((video != null || _tvReady) &&
         (sources.length != old.sources.length ||
             sources.asMap().entries.any((e) => e.value.url != old.sources[e.key].url))) return;
     setState(() {
@@ -182,8 +192,70 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
     return p;
   }
 
+  bool _isTV = false;
+  Player? _tvPlayer;
+  mk.VideoController? _tvVideo;
+  StreamSubscription<bool>? _tvEnded;
+  bool _tvReady = false;
+
+  Future<void> _closeTV() async {
+    final old = _tvPlayer;
+    final ended = _tvEnded;
+    _tvPlayer = null;
+    _tvVideo = null;
+    _tvEnded = null;
+    _tvReady = false;
+    await ended?.cancel();
+    await old?.dispose();
+  }
+
+  Future<bool> _openTV(Source src, int my, int source) async {
+    try {
+      final p = Player(configuration: PlayerConfiguration(bufferSize: 8 * 1024 * 1024));
+      _tvPlayer = p;
+      final controller = mk.VideoController(p);
+      setState(() => _tvVideo = controller);
+      final ended = Completer<void>();
+      _tvEnded = p.stream.completed.listen((done) {
+        if (!done || my != token || _tvPlayer != p || _pausedByLifecycle) return;
+        if (!_tvReady) {
+          if (!ended.isCompleted) ended.complete();
+        } else {
+          unawaited(_play(index, source, legacy: true));
+        }
+      });
+      // Let a single decoder synchronize both tracks by their stream timestamps.
+      // No sidecar, manual delay or audio probe on this path.
+      final prepared = Future.wait<void>([
+        controller.waitUntilFirstFrameRendered,
+        p.stream.audioParams.firstWhere((params) => (params.sampleRate ?? 0) > 0).then<void>((_) {}),
+        p.open(Media(src.url, httpHeaders: {
+          'User-Agent': 'Mozilla/5.0',
+          if (src.referrer.isNotEmpty) 'Referer': src.referrer,
+        })),
+      ], eagerError: true);
+      await Future.any<void>([prepared.then<void>((_) {}), ended.future])
+          .timeout(const Duration(seconds: 15));
+      if (my != token || !mounted || _tvPlayer != p) return true;
+      if (ended.isCompleted) throw StateError('TV stream ended during startup');
+      if (_pausedByLifecycle) {
+        await p.pause();
+        return true;
+      }
+      _hasPlayed = true;
+      setState(() => _tvReady = true);
+      _applyRefresh();
+      return true;
+    } catch (_) {
+      if (my != token || !mounted) return true;
+      setState(() => _tvVideo = null);
+      await _closeTV();
+      return my != token || _pausedByLifecycle;
+    }
+  }
+
   /// Only an explicit zap can skip once, and only before playback starts.
-  Future<void> _play(int n, int k, {int zapDir = 0, bool reconnect = true}) async {
+  Future<void> _play(int n, int k, {int zapDir = 0, bool reconnect = true, bool legacy = false}) async {
     final my = ++token;
     index = (n + channels.length) % channels.length;
     sourceIndex = k < channels[index].sources.length ? k : 0;
@@ -191,6 +263,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
     SharedPreferences.getInstance().then((p) => p.setString('lastName', name));
     _banner();
 
+    final closingTV = _tvPlayer == null ? null : _closeTV();
     final pending = _opening;
     _opening = null;
     final old = video;
@@ -202,6 +275,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
     audioActive = false;
     audioRetries = 0;
     unawaited(audioPlayer?.stop());
+    await closingTV;
     await pending?.dispose();
     await old?.dispose();
 
@@ -212,6 +286,11 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       sourceIndex = s;
       final src = ch.sources[s];
 
+      if (!legacy && useUnifiedTV(_isTV, ch.name, src.audioDelaySeconds, src.mpv)) {
+        if (await _openTV(src, my, s)) return;
+        if (my != token || _pausedByLifecycle) return;
+        legacy = true;
+      }
       final uri = Uri.parse(src.url);
       // These two HLS masters advertise AAC in a separate playlist. Both
       // audio and video must initialize before the native player is ready.
@@ -610,6 +689,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
     exitTimer?.cancel();
     skipTimer?.cancel();
     audioHintTimer?.cancel();
+    unawaited(_closeTV());
     _opening?.dispose();
     video?.dispose();
     audioErrSub?.cancel();
@@ -661,10 +741,17 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
               // cursor stays put (the list "jumping back to the start" by
               // itself, e.g. when the 4s banner hides while it is open).
               Stack(fit: StackFit.expand, children: [
+                if (_tvVideo != null)
+                  IgnorePointer(child: mk.Video(
+                    key: ObjectKey(_tvVideo),
+                    controller: _tvVideo!,
+                    controls: null,
+                    pauseUponEnteringBackgroundMode: false,
+                  )),
                 if (video != null)
                   Center(
                       child: AspectRatio(aspectRatio: video!.value.aspectRatio, child: VideoPlayer(video!))),
-                if (!failed && video == null)
+                if (!failed && video == null && !_tvReady)
                   const Center(
                       child: Text('جارٍ فتح القناة…', style: TextStyle(color: Colors.white70, fontSize: 20))),
                 if (failed)
