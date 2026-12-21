@@ -1,10 +1,11 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:media_kit/media_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:video_player/video_player.dart';
+import 'package:video_player/video_player.dart' show VideoPlayer, VideoPlayerController;
 import 'audioprobe.dart';
 import 'channels.dart';
 
@@ -89,13 +90,24 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
 
   Future<void> _start() async {
     final prefs = await SharedPreferences.getInstance();
+    // Resolve old numeric favourites against the pre-upgrade cached order.
+    var lastName = prefs.getString('lastName');
+    final oldIndex = prefs.getInt('last');
+    if (lastName == null && oldIndex != null) {
+      try {
+        final oldList = jsonDecode(prefs.getString('cache') ?? '[]') as List;
+        if (oldIndex >= 0 && oldIndex < oldList.length) lastName = oldList[oldIndex]['name'] as String?;
+      } catch (_) {}
+    }
     channels = await loadChannels();
+    if (!mounted) return;
     if (channels.isEmpty) {
       setState(() => failed = true);
       return;
     }
     _rebuildRows();
-    await _play((prefs.getInt('last') ?? 0).clamp(0, channels.length - 1), 0);
+    final last = channels.indexWhere((c) => c.name == lastName);
+    await _play(last < 0 ? 0 : last, 0);
   }
 
   /// Lazily creates the audio-only sidecar player (once per app run).
@@ -128,7 +140,8 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
     final my = ++token;
     index = (n + channels.length) % channels.length;
     sourceIndex = k;
-    SharedPreferences.getInstance().then((p) => p.setInt('last', index));
+    final name = channels[index].name;
+    SharedPreferences.getInstance().then((p) => p.setString('lastName', name));
     _banner();
 
     final old = video;
@@ -200,6 +213,12 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       final p = _ensureAudio();
       if (my != token) return;
       audioErrSub?.cancel();
+      // The same mpv instance is reused across channels, including retries.
+      final np = p.platform;
+      if (np is NativePlayer) {
+        await np.setProperty('audio-delay', '${src.audioDelaySeconds ?? 0.0}');
+        if (my != token) return;
+      }
       final done = Completer<bool>();
       String? firstErr;
       late final StreamSubscription ps, es;
@@ -217,13 +236,6 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         }),
         play: true,
       );
-      // Apply audio delay if needed for the mpv sidecar
-      if (src.audioDelaySeconds != null) {
-        final np = p.platform;
-        if (np is NativePlayer) {
-          unawaited(np.setProperty('audio-delay', '${src.audioDelaySeconds}'));
-        }
-      }
       // Audio only: drop the video track entirely (no wasted CPU).
       await p.setVideoTrack(VideoTrack.no());
       var ok = false;
@@ -335,7 +347,19 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
     if (!openCats.remove(cat)) openCats.add(cat);
     _rebuildRows();
     setState(() => listIndex = rows.indexWhere((r) => r is _CatHead && r.cat == cat));
-    _scrollTo();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _scrollTo());
+  }
+
+  // Count channels, skipping header rows and opening a folded destination.
+  void _page(int step) {
+    final row = rows[listIndex];
+    final current = row is _CatHead ? row.first : row as int;
+    final target = (current + step).clamp(0, channels.length - 1);
+    setState(() {
+      if (openCats.add(channels[target].cat)) _rebuildRows();
+      listIndex = _rowOfChannel(target);
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) => _scrollTo());
   }
 
   /// Groups consecutive channels with the same non-empty cat under one
@@ -353,7 +377,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       while (j < channels.length && channels[j].cat == cat) {
         j++;
       }
-      out.add(_CatHead(cat, j - i, openCats.contains(cat)));
+      out.add(_CatHead(cat, i, j - i, openCats.contains(cat)));
       if (openCats.contains(cat)) {
         for (var k = i; k < j; k++) {
           out.add(k);
@@ -365,8 +389,9 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
   }
 
   void _scrollTo() {
-    if (!scroll.hasClients) return;
-    final t = (listIndex * rowH - 200).clamp(0.0, scroll.position.maxScrollExtent);
+    if (!mounted || !scroll.hasClients) return;
+    final t = ((listIndex + 0.5) * rowH + 8 - scroll.position.viewportDimension / 2)
+        .clamp(0.0, scroll.position.maxScrollExtent);
     scroll.jumpTo(t);
   }
 
@@ -387,12 +412,9 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
   }
 
   bool _isSelectKey(LogicalKeyboardKey k) =>
-      k == LogicalKeyboardKey.select ||
-      k == LogicalKeyboardKey.enter ||
-      k == LogicalKeyboardKey.numpadEnter;
+      k == LogicalKeyboardKey.select || k == LogicalKeyboardKey.enter || k == LogicalKeyboardKey.numpadEnter;
 
-  bool _isBackKey(LogicalKeyboardKey k) =>
-      k == LogicalKeyboardKey.goBack || k == LogicalKeyboardKey.escape;
+  bool _isBackKey(LogicalKeyboardKey k) => k == LogicalKeyboardKey.goBack || k == LogicalKeyboardKey.escape;
 
   KeyEventResult _onKey(FocusNode _, KeyEvent e) {
     if (e is KeyUpEvent) return KeyEventResult.ignored;
@@ -402,7 +424,12 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       return KeyEventResult.handled;
     }
     if (showList) {
-      if (k == LogicalKeyboardKey.arrowUp) {
+      if (rows.isEmpty) return KeyEventResult.handled;
+      if (k == LogicalKeyboardKey.arrowRight || k == LogicalKeyboardKey.pageDown) {
+        _page(10);
+      } else if (k == LogicalKeyboardKey.arrowLeft || k == LogicalKeyboardKey.pageUp) {
+        _page(-10);
+      } else if (k == LogicalKeyboardKey.arrowUp) {
         listIndex = (listIndex - 1).clamp(0, rows.length - 1);
         setState(() {});
         _scrollTo();
@@ -423,9 +450,13 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       return KeyEventResult.handled;
     }
     if (channels.isEmpty) return KeyEventResult.ignored;
-    if (k == LogicalKeyboardKey.arrowUp || k == LogicalKeyboardKey.channelUp || k == LogicalKeyboardKey.pageUp) {
+    if (k == LogicalKeyboardKey.arrowUp ||
+        k == LogicalKeyboardKey.channelUp ||
+        k == LogicalKeyboardKey.pageUp) {
       _play(index + 1, 0, zapDir: 1, skipsLeft: maxAutoSkips);
-    } else if (k == LogicalKeyboardKey.arrowDown || k == LogicalKeyboardKey.channelDown || k == LogicalKeyboardKey.pageDown) {
+    } else if (k == LogicalKeyboardKey.arrowDown ||
+        k == LogicalKeyboardKey.channelDown ||
+        k == LogicalKeyboardKey.pageDown) {
       _play(index - 1, 0, zapDir: -1, skipsLeft: maxAutoSkips);
     } else if (k == LogicalKeyboardKey.arrowRight || k == LogicalKeyboardKey.arrowLeft) {
       final srcs = channels[index].sources;
@@ -502,93 +533,100 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
             if (v >= 250) _play(index - 1, 0, zapDir: -1, skipsLeft: maxAutoSkips);
           },
           child: Scaffold(
-          backgroundColor: Colors.black,
-          body: Stack(fit: StackFit.expand, children: [
-            // Inner stack: the video and the transient overlays (banner,
-            // hints, typed digits...) toggle on and off freely. If they
-            // toggled as siblings of the channel-list panel, the panel's
-            // slot in the children list would shift and Flutter would
-            // REMOUNT it — resetting the list scroll to the top while the
-            // cursor stays put (the list "jumping back to the start" by
-            // itself, e.g. when the 4s banner hides while it is open).
-            Stack(fit: StackFit.expand, children: [
-            if (video != null) Center(child: AspectRatio(aspectRatio: video!.value.aspectRatio, child: VideoPlayer(video!))),
-            if (failed)
-              Center(
-                child: Text(
-                  channels.isEmpty ? 'تعذر تحميل قائمة القنوات' : 'القناة لا تعمل الآن',
-                  style: const TextStyle(color: Colors.white, fontSize: 28),
-                ),
-              ),
-            if (showBanner && ch != null)
-              Positioned(
-                top: 24,
-                left: 24,
-                right: 24,
-                child: Container(
-                  padding: const EdgeInsets.all(14),
-                  color: Colors.black54,
-                  child: Text(
-                    ch.sources.length > 1
-                        ? '${index + 1}   ${ch.name}   (مصدر ${sourceIndex + 1}/${ch.sources.length})'
-                        : '${index + 1}   ${ch.name}',
-                    textDirection: TextDirection.rtl,
-                    style: const TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.bold),
-                  ),
-                ),
-              ),
-            if (skipHint != null)
-              Positioned(
-                bottom: 84,
-                left: 24,
-                right: 24,
-                child: Center(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-                    color: Colors.black87,
+            backgroundColor: Colors.black,
+            body: Stack(fit: StackFit.expand, children: [
+              // Inner stack: the video and the transient overlays (banner,
+              // hints, typed digits...) toggle on and off freely. If they
+              // toggled as siblings of the channel-list panel, the panel's
+              // slot in the children list would shift and Flutter would
+              // REMOUNT it — resetting the list scroll to the top while the
+              // cursor stays put (the list "jumping back to the start" by
+              // itself, e.g. when the 4s banner hides while it is open).
+              Stack(fit: StackFit.expand, children: [
+                if (video != null)
+                  Center(
+                      child: AspectRatio(aspectRatio: video!.value.aspectRatio, child: VideoPlayer(video!))),
+                if (failed)
+                  Center(
                     child: Text(
-                      skipHint!,
-                      textDirection: TextDirection.rtl,
-                      style: const TextStyle(color: Colors.amber, fontSize: 22),
+                      channels.isEmpty ? 'تعذر تحميل قائمة القنوات' : 'القناة لا تعمل الآن',
+                      style: const TextStyle(color: Colors.white, fontSize: 28),
                     ),
                   ),
-                ),
-              ),
-            if (showExitHint)
-              Positioned(
-                bottom: 28,
-                left: 24,
-                right: 24,
-                child: Center(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                    color: Colors.black87,
-                    child: const Text(
-                      'اضغط رجوع مرة أخرى للخروج',
-                      textDirection: TextDirection.rtl,
-                      style: TextStyle(color: Colors.white, fontSize: 22),
+                if (showBanner && ch != null)
+                  Positioned(
+                    top: 24,
+                    left: 24,
+                    right: 24,
+                    child: Container(
+                      padding: const EdgeInsets.all(14),
+                      color: Colors.black54,
+                      child: Text(
+                        ch.sources.length > 1
+                            ? '${index + 1}   ${ch.name}   (مصدر ${sourceIndex + 1}/${ch.sources.length})'
+                            : '${index + 1}   ${ch.name}',
+                        textDirection: TextDirection.rtl,
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.bold),
+                      ),
                     ),
                   ),
-                ),
-              ),
-            if (typed.isNotEmpty) Positioned(top: 24, right: 24, child: Text(typed, style: const TextStyle(color: Colors.white, fontSize: 56))),
-            if (audioHint != null)
-              Positioned(
-                bottom: 120,
-                left: 24,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                  color: Colors.black87,
-                  child: Text(
-                    audioHint!,
-                    style: const TextStyle(color: Colors.amberAccent, fontSize: 17),
+                if (skipHint != null)
+                  Positioned(
+                    bottom: 84,
+                    left: 24,
+                    right: 24,
+                    child: Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+                        color: Colors.black87,
+                        child: Text(
+                          skipHint!,
+                          textDirection: TextDirection.rtl,
+                          style: const TextStyle(color: Colors.amber, fontSize: 22),
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              ),
+                if (showExitHint)
+                  Positioned(
+                    bottom: 28,
+                    left: 24,
+                    right: 24,
+                    child: Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+                        color: Colors.black87,
+                        child: const Text(
+                          'اضغط رجوع مرة أخرى للخروج',
+                          textDirection: TextDirection.rtl,
+                          style: TextStyle(color: Colors.white, fontSize: 22),
+                        ),
+                      ),
+                    ),
+                  ),
+                if (typed.isNotEmpty)
+                  Positioned(
+                      top: 24,
+                      right: 24,
+                      child: Text(typed, style: const TextStyle(color: Colors.white, fontSize: 56))),
+                if (audioHint != null)
+                  Positioned(
+                    bottom: 120,
+                    left: 24,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                      color: Colors.black87,
+                      child: Text(
+                        audioHint!,
+                        style: const TextStyle(color: Colors.amberAccent, fontSize: 17),
+                      ),
+                    ),
+                  ),
+              ]),
+              if (showList) _channelListPanel(),
             ]),
-            if (showList) _channelListPanel(),
-          ]),
-        ),
+          ),
         ),
       ),
     );
@@ -601,7 +639,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       top: 16,
       bottom: 16,
       right: 16,
-      width: 506,
+      width: (MediaQuery.sizeOf(context).width - 32).clamp(0.0, 460.0),
       child: TweenAnimationBuilder<double>(
         tween: Tween(begin: 1, end: 0),
         duration: const Duration(milliseconds: 140),
@@ -623,20 +661,16 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
               child: Row(textDirection: TextDirection.rtl, children: [
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                    const Text(
-                      'القنوات',
-                      style: TextStyle(color: Colors.white, fontSize: 27, fontWeight: FontWeight.w800),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      '${channels.length} قناة  •  OK للتشغيل أو فتح تصنيف  •  رجوع للإغلاق',
-                      style: const TextStyle(color: Color(0xFF8FA0B4), fontSize: 13),
-                    ),
-                  ]),
-                ),
-                const Icon(Icons.close, color: Color(0xFF8FA0B4), size: 24),
+                const Expanded(
+                    child: Text('القنوات',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold))),
+                Text('${channels.length}', style: const TextStyle(color: Color(0xFFAFC3DB), fontSize: 18)),
+                GestureDetector(
+                    onTap: _handleBack,
+                    child: const Padding(
+                        padding: EdgeInsets.all(10),
+                        child: Icon(Icons.close, color: Colors.white70, size: 22))),
               ]),
             ),
             const Divider(color: Color(0x14FFFFFF), height: 1, indent: 16, endIndent: 16),
@@ -649,6 +683,14 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
                 itemBuilder: (_, i) => _listRow(i),
               ),
             ),
+            const Divider(height: 1, color: Colors.white12),
+            const Padding(
+                padding: EdgeInsets.all(14),
+                child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text('يمين +10    يسار −10     •     OK اختيار     •     رجوع للإغلاق',
+                        textDirection: TextDirection.rtl,
+                        style: TextStyle(color: Color(0xFFCEDBEA), fontSize: 16)))),
           ]),
         ),
       ),
@@ -670,63 +712,47 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         _play(chIdx, 0);
       },
       child: Container(
-      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-      height: rowH - 8,
-      decoration: BoxDecoration(
-        color: selected
-            ? const Color(0xFF2E5E9E)
-            : (playing ? const Color(0xFF1C2E42) : null),
-        borderRadius: BorderRadius.circular(13),
-        border: selected ? Border.all(color: const Color(0xFF6FA8FF)) : null,
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 14),
-      child: Row(textDirection: TextDirection.rtl, children: [
-        SizedBox(
-          width: 46,
-          child: Text(
-            '${chIdx + 1}',
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              color: selected ? Colors.white : const Color(0xFF9AA7B8),
-              fontSize: 20,
-              fontWeight: FontWeight.w600,
+        margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+        height: rowH - 8,
+        decoration: BoxDecoration(
+          color: selected ? const Color(0xFF2E5E9E) : (playing ? const Color(0xFF1C2E42) : null),
+          borderRadius: BorderRadius.circular(13),
+          border: selected ? Border.all(color: const Color(0xFF6FA8FF)) : null,
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        child: Row(textDirection: TextDirection.rtl, children: [
+          SizedBox(
+            width: 46,
+            child: Text(
+              '${chIdx + 1}',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                color: selected ? Colors.white : const Color(0xFF9AA7B8),
+                fontSize: 20,
+                fontWeight: FontWeight.w600,
+              ),
             ),
           ),
-        ),
-        const SizedBox(width: 10),
-        _logo(ch),
-        const SizedBox(width: 14),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                ch.name,
+          const SizedBox(width: 10),
+          _logo(ch),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Text(ch.name.contains('|') ? ch.name.split('|').last.trim() : ch.name,
+                textAlign: TextAlign.right,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
-                  color: selected ? Colors.white : const Color(0xFFE8EDF4),
-                  fontSize: selected ? 22 : 20,
-                  fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                ),
-              ),
-              Text(
-                ch.group,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Color(0xFF8FA0B4), fontSize: 12.5),
-              ),
-            ],
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: selected ? FontWeight.bold : FontWeight.w500)),
           ),
-        ),
-        if (playing)
-          const Padding(
-            padding: EdgeInsets.only(left: 4, right: 10),
-            child: Icon(Icons.play_circle_fill, color: Color(0xFFFFB300), size: 22),
-          ),
-      ]),
-    ),
+          if (playing)
+            const Padding(
+              padding: EdgeInsets.only(left: 4, right: 10),
+              child: Icon(Icons.play_circle_fill, color: Color(0xFFFFB300), size: 22),
+            ),
+        ]),
+      ),
     );
   }
 
@@ -746,7 +772,9 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         decoration: BoxDecoration(
           color: selected ? const Color(0xFF2E5E9E) : const Color(0xFF182434),
           borderRadius: BorderRadius.circular(13),
-          border: selected ? Border.all(color: const Color(0xFF6FA8FF)) : Border.all(color: const Color(0x1FFFFFFF)),
+          border: selected
+              ? Border.all(color: const Color(0xFF6FA8FF))
+              : Border.all(color: const Color(0x1FFFFFFF)),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 14),
         child: Row(textDirection: TextDirection.rtl, children: [
@@ -757,29 +785,13 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  h.cat,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  textDirection: TextDirection.rtl,
-                  style: TextStyle(
-                    color: selected ? Colors.white : const Color(0xFFE8EDF4),
-                    fontSize: selected ? 22 : 20,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                Text(
-                  'تصنيف  •  ${h.count} قناة',
-                  textDirection: TextDirection.rtl,
-                  style: const TextStyle(color: Color(0xFF8FA0B4), fontSize: 12.5),
-                ),
-              ],
-            ),
+            child: Text(h.cat,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                textDirection: TextDirection.rtl,
+                style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
           ),
+          Text('${h.count}', style: const TextStyle(color: Color(0xFFD0DDEB), fontSize: 17)),
           if (playing)
             const Padding(
               padding: EdgeInsets.only(left: 4, right: 6),
@@ -799,24 +811,27 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         borderRadius: BorderRadius.circular(10),
       ),
       clipBehavior: Clip.antiAlias,
-      child: ch.logo.isEmpty ? _logoFallback(ch) : _LogoImage(url: ch.logo, fallback: _logoFallback(ch)),
+      child: ch.logo.isEmpty
+          ? _logoFallback(ch)
+          : _LogoImage(key: ValueKey(ch.logo), url: ch.logo, fallback: _logoFallback(ch)),
     );
   }
 
   Widget _logoFallback(Channel ch) => Center(
-    child: Text(
-      ch.name.isNotEmpty ? ch.name.substring(0, 1) : '?',
-      style: const TextStyle(color: Color(0xFFBFD3EC), fontSize: 20, fontWeight: FontWeight.w700),
-    ),
-  );
+        child: Text(
+          ch.name.isNotEmpty ? ch.name.substring(0, 1) : '?',
+          style: const TextStyle(color: Color(0xFFBFD3EC), fontSize: 20, fontWeight: FontWeight.w700),
+        ),
+      );
 }
 
 /// One collapsible-category header row in the channel list.
 class _CatHead {
   final String cat; // display name, from channels.json
+  final int first;
   final int count; // channels in the category
   final bool open; // expanded now?
-  const _CatHead(this.cat, this.count, this.open);
+  const _CatHead(this.cat, this.first, this.count, this.open);
 }
 
 /// Robust logo loader: hard 6 s timeout + negative cache, so a blocked or
@@ -826,7 +841,7 @@ class _CatHead {
 class _LogoImage extends StatefulWidget {
   final String url;
   final Widget fallback;
-  const _LogoImage({required this.url, required this.fallback});
+  const _LogoImage({super.key, required this.url, required this.fallback});
 
   @override
   State<_LogoImage> createState() => _LogoImageState();
@@ -835,7 +850,6 @@ class _LogoImage extends StatefulWidget {
 class _LogoImageState extends State<_LogoImage> {
   static final Map<String, Uint8List?> _cache = {};
   Uint8List? _bytes;
-  bool _failed = false;
 
   @override
   void initState() {
@@ -850,25 +864,27 @@ class _LogoImageState extends State<_LogoImage> {
       return;
     }
     if (_cache.containsKey(widget.url)) {
-      _failed = true; // known-dead URL: don't hammer it again this run
       return;
     }
+    final url = widget.url;
     unawaited(() async {
       Uint8List? bytes;
       try {
         final r = await http
-            .get(Uri.parse(widget.url), headers: {'User-Agent': 'Mozilla/5.0'})
-            .timeout(const Duration(seconds: 6));
-        if (r.statusCode == 200 && r.bodyBytes.length > 64) bytes = r.bodyBytes;
+            .get(Uri.parse(url), headers: {'User-Agent': 'Mozilla/5.0'}).timeout(const Duration(seconds: 6));
+        if (r.statusCode == 200 &&
+            r.bodyBytes.length > 64 &&
+            !(r.headers['content-type'] ?? '').startsWith('text/')) {
+          bytes = r.bodyBytes;
+        }
       } catch (_) {}
       // 600 entries ≈ 5 MB worst case — comfortably above the channel count
       // (264) so a full scroll never wipes the cache and refetches every logo.
       if (bytes != null && _cache.length > 600) _cache.clear();
-      _cache[widget.url] = bytes;
+      _cache[url] = bytes;
       if (mounted) {
         setState(() {
           _bytes = bytes;
-          _failed = bytes == null;
         });
       }
     }());
@@ -877,14 +893,23 @@ class _LogoImageState extends State<_LogoImage> {
   @override
   Widget build(BuildContext context) {
     final b = _bytes;
-    if (b == null) return _failed ? widget.fallback : const SizedBox.shrink();
+    Widget fallback() {
+      final uri = Uri.tryParse(widget.url);
+      if (uri?.host != 'wh736718.ispot.cc' || !uri!.path.startsWith('/logos/')) {
+        return widget.fallback;
+      }
+      return Image.asset('public${uri.path}',
+          cacheWidth: 92, fit: BoxFit.contain, errorBuilder: (_, __, ___) => widget.fallback);
+    }
+
+    if (b == null) return fallback();
     return Image.memory(
       b,
       cacheWidth: 92,
       filterQuality: FilterQuality.low,
       gaplessPlayback: true,
       fit: BoxFit.contain,
-      errorBuilder: (_, __, ___) => widget.fallback,
+      errorBuilder: (_, __, ___) => fallback(),
     );
   }
 }

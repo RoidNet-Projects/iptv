@@ -16,3 +16,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/channels.json
+    - public/logos/
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

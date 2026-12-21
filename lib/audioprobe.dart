@@ -43,9 +43,9 @@ class AudioProbe {
         return false;
       }
       if (body.contains('#EXT-X-STREAM-INF')) {
-        return _probeMaster(body, url, referrer);
+        return await _probeMaster(body, url, referrer);
       }
-      return _probeMediaPlaylist(body, url, referrer);
+      return await _probeMediaPlaylist(body, url, referrer);
     } catch (_) {
       lastVerdict = 'probe-exception';
       return false;

@@ -1,0 +1,88 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:roidnet_tv/catalog.dart';
+import 'package:roidnet_tv/channels.dart';
+import 'package:roidnet_tv/main.dart';
+
+void main() {
+  test('published and fallback lists have the same unique category runs', () {
+    final body = File('assets/channels.json').readAsStringSync();
+    expect(body, File('public/channels.json').readAsStringSync());
+    final list = parseChannels(body)!;
+    expect(list.length, jsonDecode(body).length);
+    final cats = list.map((c) => c.cat).toList();
+    expect(cats.first, syrian);
+    expect(list.skipWhile((c) => c.cat == syrian).take(3).map((c) => c.name),
+        ['Maraya', 'Bab Al Hara', 'Shahid Alsham | شاهد الشام']);
+    expect(cats.toSet().expand((cat) => cats.where((c) => c == cat)), cats);
+  });
+
+  test('old online delay migrates without changing other mpv streams', () {
+    final list = parseChannels(jsonEncode([
+      for (final name in ['Alikhbaria Syria', 'Other', 'Third'])
+        {
+          'name': name,
+          'sources': [
+            {
+              'url': 'https://test.tv/$name',
+              'mpv': true,
+              if (name != 'Third') 'audio_delay_seconds': name == 'Other' ? 0.75 : 2
+            }
+          ]
+        }
+    ]))!;
+    expect(list.map((c) => c.sources.single.audioDelaySeconds), [2.3, 0.75, null]);
+    expect(list.every((c) => c.sources.single.mpv), isTrue);
+  });
+
+  test('replacement streams survive stale links and duplicates', () {
+    final list = parseChannels(jsonEncode([
+      for (final name in ['24 TV', 'Backup'])
+        {
+          'name': name,
+          'sources': [
+            {'url': 'http://turkmedya-live.ercdn.net/tv24/tv24.m3u8'},
+            {'url': 'https://test.tv/new'}
+          ]
+        }
+    ]))!;
+    expect(list.single.sources.single.url, 'https://test.tv/new');
+  });
+
+  testWidgets('remote skips headers, opens folded categories and clamps ends', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'cache': jsonEncode([
+        for (int i = 0; i < 16; i++)
+          {
+            'name': 'Channel $i',
+            'cat': i < 4 ? syrian : shahid,
+            'sources': [
+              {'url': 'https://test.tv/$i'}
+            ]
+          }
+      ])
+    });
+    await tester.pumpWidget(const MaterialApp(home: ZapperPage()));
+    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump();
+    final dynamic state = tester.state(find.byType(ZapperPage));
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    for (final pair in [
+      (LogicalKeyboardKey.arrowRight, 10),
+      (LogicalKeyboardKey.arrowRight, 15),
+      (LogicalKeyboardKey.arrowLeft, 5),
+      (LogicalKeyboardKey.arrowLeft, 0)
+    ]) {
+      await tester.sendKeyEvent(pair.$1);
+      await tester.pumpAndSettle();
+      expect(state.rows[state.listIndex], pair.$2);
+      expect(state.index, 0);
+      expect(find.text('Channel ${pair.$2}').hitTestable(), findsOneWidget);
+    }
+  });
+}
