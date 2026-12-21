@@ -7,6 +7,7 @@ import 'package:media_kit/media_kit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:video_player/video_player.dart' show VideoPlayer, VideoPlayerController;
 import 'audioprobe.dart';
+import 'audio_sync.dart';
 import 'channels.dart';
 import 'catalog.dart' show channelName;
 
@@ -284,6 +285,8 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         await np.setProperty('audio-delay', '${src.audioDelaySeconds ?? 0.0}');
         if (my != token) return;
       }
+      final hold = audioHold(channels[index].name, src.audioDelaySeconds);
+      final ready = Completer<void>();
       final done = Completer<bool>();
       String? firstErr;
       late final StreamSubscription ps, es;
@@ -294,6 +297,9 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         firstErr ??= '$e';
         if (!done.isCompleted) done.complete(false);
       });
+      final params = hold == Duration.zero ? null : p.stream.audioParams.listen((value) {
+        if (value.sampleRate != null && !ready.isCompleted) ready.complete();
+      });
       var ok = false;
       try {
         await p.open(
@@ -301,16 +307,28 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
             'User-Agent': 'Mozilla/5.0',
             if (src.referrer.isNotEmpty) 'Referer': src.referrer,
           }),
-          play: true,
+          play: hold == Duration.zero,
         );
         if (my != token) return;
         // Audio only: drop the video track entirely (no wasted CPU).
         await p.setVideoTrack(VideoTrack.no());
+        if (hold != Duration.zero) {
+          final resumed = await resumeBufferedAudio(
+            hold: hold,
+            ready: ready.future,
+            playbackResult: done.future,
+            failed: () => firstErr != null,
+            current: () => mounted && my == token && !_pausedByLifecycle && video != null,
+            play: () => p.play(),
+          );
+          if (!resumed && (my != token || _pausedByLifecycle || !mounted)) return;
+        }
         ok = await done.future.timeout(
           const Duration(seconds: 10),
           onTimeout: () => p.state.playing,
         );
       } finally {
+        await params?.cancel();
         await ps.cancel();
         await es.cancel();
       }
