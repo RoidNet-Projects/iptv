@@ -13,7 +13,9 @@ class Source {
   /// detected automatically at runtime otherwise (see AudioProbe).
   /// Video always plays on ExoPlayer — this flag only affects the sound.
   final bool mpv;
-  Source(this.url, this.referrer, {this.mpv = false});
+  /// Optional extra audio delay (seconds) applied by the mpv sidecar.
+  final int? audioDelaySeconds;
+  Source(this.url, this.referrer, {this.mpv = false, this.audioDelaySeconds});
 }
 
 class Channel {
@@ -39,7 +41,8 @@ List<Channel>? _parse(String body) {
         // "yt" sources are skipped: the target TV's old WebView can't run
         // YouTube's player at all, so they never worked there.
         if (s['type'] == 'yt') continue;
-        srcs.add(Source('${s['url']}', '${s['ref'] ?? ''}', mpv: s['mpv'] == true));
+        final audioDelay = s['audio_delay_seconds'] != null ? int.tryParse('${s['audio_delay_seconds']}') : null;
+        srcs.add(Source('${s['url']}', '${s['ref'] ?? ''}', mpv: s['mpv'] == true, audioDelaySeconds: audioDelay));
       }
       if (srcs.isNotEmpty) out.add(Channel('${c['name']}', '${c['logo'] ?? ''}', '${c['group'] ?? ''}', srcs, cat: '${c['cat'] ?? ''}'));
     }

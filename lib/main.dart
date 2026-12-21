@@ -217,6 +217,13 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         }),
         play: true,
       );
+      // Apply audio delay if needed for the mpv sidecar
+      if (src.audioDelaySeconds != null) {
+        final np = p.platform;
+        if (np is NativePlayer) {
+          unawaited(np.setProperty('audio-delay', '${src.audioDelaySeconds}'));
+        }
+      }
       // Audio only: drop the video track entirely (no wasted CPU).
       await p.setVideoTrack(VideoTrack.no());
       var ok = false;
