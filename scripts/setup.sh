@@ -7,6 +7,7 @@ rm -rf android
 cp -r build_tmp/android ./android
 rm -rf build_tmp
 cp tv/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+cp tv/MainActivity.kt android/app/src/main/kotlin/com/roidnet/iptv/MainActivity.kt
 cp -r tv/res/* android/app/src/main/res/
 
 python3 - <<'PY'
