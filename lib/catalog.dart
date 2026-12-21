@@ -1,6 +1,7 @@
 const syrian = 'قنوات سورية';
 const shahid = 'شاهد';
-const _featured = ['Maraya', 'Bab Al Hara', 'Shahid Alsham | شاهد الشام'];
+const _bab = 'باب الحارة (شاهد الشام)';
+const _featured = ['Maraya', _bab];
 const _categories = [
   syrian,
   shahid,
@@ -20,9 +21,9 @@ const _categories = [
 // Correct misplaced entries from the original online feed. New names keep
 // the publisher's category. Never add a channel missing from the live list.
 const _corrections = <String, String>{
-  "Alalam News Channel Syria": 'قنوات سورية',
+  "Alalam News Channel Syria": 'قنوات إخبارية',
   "Lana TV": 'قنوات سورية',
-  "Alsuria | السورية": 'قنوات سورية',
+  "Al-Souriya TV": syrian,
   "TRT Arabi": 'قنوات إخبارية',
   "Nabaa | نبأ": 'قنوات إخبارية',
   "Saudi news | الاخبارية السعودية": 'قنوات إخبارية',
@@ -104,22 +105,107 @@ const _retired = {
   r'https://sabatv.net/abr-v3/3/index.m3u8',
 };
 
+// Reviewed aliases only. In particular, Syria TV is not Al-Souriya TV.
+// Match the original label before the optional Arabic display suffix.
+const _aliases = <String, String>{
+  'Bab Al Hara': _bab,
+  'باب الحارة': _bab,
+  'شاهد الشام': _bab,
+  'Shahid Alsham': _bab,
+  'MBC 3 USA': 'MBC 3 | ام بي سي 3',
+  'Al Hawyah Channel': 'Seraj TV',
+  "Alsuria": "Al-Souriya TV",
+  "MBC Masr 1": "MBC Masr",
+  "MBC Drama Masr": "MBC Masr Drama",
+  "TRT Arabic": "TRT Arabi",
+  "Al Arabiya Al Hadath": "Al Hadath",
+  "Al Iraqiya News": "Al Iraqia News",
+  "Saudi news": "Al Ekhbariya",
+  "Channel 8": "Channel8",
+  "Red TV": "Red TV Lebanon",
+  "VDL TV": "Voice of Lebanon",
+  "Elsharq TV": "Alsharq | الشرق المصرية",
+  "Arryadia 3": "Arryadia",
+  "Al Iraqiya Sports": "Al Iraqia Sport",
+  "Aflam": "Shahid Aflam | شاهد افلام",
+  "Movies Action": "Shahid ACTION 1",
+  "Movies Thriller": "Shahid Thriller 1",
+  "Fairuz": "Shahid Fairoz | شاهد فيروز",
+  "ِAsharq Documentary": "Asharq Documentary",
+  "Story Channel": "StoryChannel TV",
+  "Qatar Quran": "Qatar TV The Holy Quran",
+  "Rotana Tarab": "Rotana Tarab Jordan City View",
+  "عبدالمجيد عبدالله": "Abdulmajeed Abdullah",
+  "Aghani TV": "Aghani Aghani TV",
+  "Jordan Song": "Jordan Songs",
+  "ماجد المهندس": "Majid Al Mohandis",
+  "محمد عبده": "Mohammed Abdo",
+  "Nogoum FM TV": "NogoumFMTV",
+  "رابح صقر": "Rabeh Saqer",
+  "راشد الماجد": "Rashid AlMajed",
+  "Radio Fann": "Radio Fann Jordan Studio",
+  "Radio Yaqeen": "Radio Yaqeen Jordan City View",
+  "Rotana Radio JR": "Rotana Radio Jordan Studio",
+  "El Radio 9090": "El Radio 9090 FM",
+  "Al Iraqiya": "Al Iraqia",
+  "KSA 1": "Al Saudiya",
+  "Al Sharqiya Min Kabla": "Sharqiya Kalba | الشرقية كلباء",
+  "Al Wusta TV": "Al Wousta TV",
+  "PANET 30 HALA هلا": "Hala TV",
+  "OTV Lebanon": "OTV",
+  "Qatar TV": "Qatar Television",
+  "Qatar TV 2": "Qatar Television 2",
+  "Al tanasuh tv": "Tanasuh TV",
+  "TV2": "Algeria 2 | الجزائر 2",
+  "UTV Iraq": "UTV",
+  'السورية': 'Al-Souriya TV',
+};
+
+String channelName(String name) {
+  final label = name.split('|').first.trim();
+  return _aliases[label] ?? name.trim();
+}
+
+const _lanaMaster = 'https://cdn.streamlane.tv/hls/ltv/master.m3u8';
+const _lanaMedia = 'https://cdn.streamlane.tv/hls/ltv/1_0/index.m3u8';
+
+void _appendSource(List<Entry> target, Entry source) {
+  final match = target.indexWhere((s) =>
+      s['url'] == source['url'] &&
+      (s['ref'] ?? '') == (source['ref'] ?? '') &&
+      (s['audio_delay_seconds'] == null ||
+          source['audio_delay_seconds'] == null ||
+          s['audio_delay_seconds'] == source['audio_delay_seconds']));
+  if (match == -1) {
+    target.add(source);
+  } else {
+    final prior = target[match];
+    if (source['mpv'] == true) prior['mpv'] = true;
+    if (source['audio_delay_seconds'] != null) prior['audio_delay_seconds'] ??= source['audio_delay_seconds'];
+    if (prior['q'] == 0 && source['q'] != null) prior['q'] = source['q'];
+  }
+}
+
 typedef Entry = Map<String, dynamic>;
 
 List<Entry> organize(List<dynamic> input) {
   final groups = {for (final cat in _categories) cat: <Entry>[]};
-  final seen = <String>{};
+  final byName = <String, Entry>{};
   for (final c in input.whereType<Entry>()) {
-    final name = c['name']?.toString().trim() ?? '';
+    final name = channelName(c['name']?.toString() ?? '');
     if (name.isEmpty || c['sources'] is! List) continue;
-    final sources = (c['sources'] as List).whereType<Entry>().where((s) {
-      final uri = Uri.tryParse('${s['url']}');
-      return !_retired.contains(s['url']) &&
-          s['type'] != 'yt' &&
-          uri != null &&
-          uri.host.isNotEmpty &&
-          (uri.scheme == 'https' || uri.scheme == 'http');
-    }).toList();
+    final sources = (c['sources'] as List)
+        .whereType<Entry>()
+        .where((s) {
+          final uri = Uri.tryParse('${s['url']}');
+          return !_retired.contains(s['url']) &&
+              s['type'] != 'yt' &&
+              uri != null &&
+              uri.host.isNotEmpty &&
+              (uri.scheme == 'https' || uri.scheme == 'http');
+        })
+        .map((s) => Entry.of(s))
+        .toList();
     if (sources.isEmpty) continue;
     if (name == 'Alikhbaria Syria') {
       for (final s in sources) {
@@ -128,15 +214,54 @@ List<Entry> organize(List<dynamic> input) {
         s['mpv'] = true;
       }
     }
-    // Only collapse identical single-stream entries. Preserve alternate
-    // referrers and sources with different audio processing.
+    final entry = byName.putIfAbsent(
+        name,
+        () => {
+              ...c,
+              'name': name,
+              'cat': categoryFor(name, c['cat']?.toString() ?? ''),
+              'sources': <Entry>[],
+            });
+    final target = entry['sources'] as List<Entry>;
+    for (final source in sources) {
+      // Use HTTPS directly. The media playlist also avoids the master
+      // manifest's inconsistent advertised resolution on some players.
+      if (name == 'Lana TV' &&
+          (source['url'] == 'http://cdn.streamlane.tv/hls/ltv/master.m3u8' || source['url'] == _lanaMaster)) {
+        _appendSource(target, {...source, 'url': _lanaMaster});
+        _appendSource(target, {...source, 'url': _lanaMedia});
+      } else {
+        _appendSource(target, source);
+      }
+    }
+  }
+  // A few legacy bundles included a regional or Plus feed that also
+  // has its own row. Move just that source, keeping both distinct feeds.
+  void route(String from, String to, String path) {
+    if (!byName.containsKey(from) || !byName.containsKey(to)) return;
+    final original = byName[from]!['sources'] as List<Entry>;
+    final destination = byName[to]!['sources'] as List<Entry>;
+    for (final source in original.toList()) {
+      if (!Uri.parse(source['url']).path.contains(path)) continue;
+      _appendSource(destination, source);
+      original.remove(source);
+    }
+  }
+
+  route('MBC Drama', 'MBC Drama Plus | ام بي سي دراما بلس', '/bitmovin-mbc-plus-drama/');
+  route('MBC Masr', 'MBC Masr USA', '/bitmovin-mbc-masr-usa/');
+
+  // Some legacy single-source aliases used exactly the same stream.
+  final seen = <String>{};
+  for (final entry in byName.values) {
+    final sources = entry['sources'] as List<Entry>;
+    if (sources.isEmpty) continue;
     if (sources.length == 1) {
       final s = sources.first;
       final key = [s['url'], s['ref'] ?? '', s['mpv'] == true, s['audio_delay_seconds']].join('\n');
       if (!seen.add(key)) continue;
     }
-    final cat = categoryFor(name, c['cat']?.toString() ?? '');
-    groups.putIfAbsent(cat, () => []).add({...c, 'cat': cat, 'sources': sources});
+    groups.putIfAbsent(entry['cat'] as String, () => []).add(entry);
   }
   final list = groups[shahid]!;
   return [

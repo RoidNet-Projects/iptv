@@ -16,9 +16,37 @@ void main() {
     expect(list.length, jsonDecode(body).length);
     final cats = list.map((c) => c.cat).toList();
     expect(cats.first, syrian);
-    expect(list.skipWhile((c) => c.cat == syrian).take(3).map((c) => c.name),
-        ['Maraya', 'Bab Al Hara', 'Shahid Alsham | شاهد الشام']);
+    expect(list.singleWhere((c) => c.name == 'Alalam News Channel Syria').cat, 'قنوات إخبارية');
+    expect(list.skipWhile((c) => c.cat == syrian).take(2).map((c) => c.name),
+        ['Maraya', 'باب الحارة (شاهد الشام)']);
     expect(cats.toSet().expand((cat) => cats.where((c) => c == cat)), cats);
+  });
+
+  test('online aliases share a row and preserve distinct sources and audio', () {
+    final raw = [
+      for (final pair in [
+        ('Al-Souriya TV', 1),
+        ('Alsuria | السورية', 2),
+        ('Syria TV', 3),
+        ('Bab Al Hara', 4),
+        ('Shahid Alsham | شاهد الشام', 5),
+        ('Bab Al Hara', 4)
+      ])
+        {
+          'name': pair.$1,
+          'sources': [
+            {'url': 'https://test.tv/${pair.$2}', if (pair.$2 == 2) 'mpv': true}
+          ]
+        }
+    ];
+    final merged = organize(raw);
+    expect(organize(merged), merged);
+    final list = parseChannels(jsonEncode(raw))!;
+    expect(list.length, 3);
+    expect(list.first.sources.length, 2);
+    expect(list.first.sources.last.mpv, isTrue);
+    expect(list[1].sources.length, 2);
+    expect(list.last.name, 'Syria TV');
   });
 
   test('old online delay migrates without changing other mpv streams', () {

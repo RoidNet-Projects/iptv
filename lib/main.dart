@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:video_player/video_player.dart' show VideoPlayer, VideoPlayerController;
 import 'audioprobe.dart';
 import 'channels.dart';
+import 'catalog.dart' show channelName;
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -106,7 +107,8 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       return;
     }
     _rebuildRows();
-    final last = channels.indexWhere((c) => c.name == lastName);
+    final savedName = channelName(lastName ?? '');
+    final last = channels.indexWhere((c) => c.name == savedName);
     await _play(last < 0 ? 0 : last, 0);
   }
 

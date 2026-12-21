@@ -25,6 +25,12 @@
     "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-souriya-tv/e3150760fa5fd62776225433b8c3d406/index.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://c78b2b245115439fa65004296fd1d93d.mediatailor.eu-west-1.amazonaws.com/v1/master/065e37dd36f6dc7043679a61592f17340f3617b6/bitmovin-prod-live-apps/live/bitmovin-al-souriya-tv/e3150760fa5fd62776225433b8c3d406/index.m3u8?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات سورية"
@@ -84,43 +90,21 @@
   "cat": "قنوات سورية"
  },
  {
-  "name": "Alalam News Channel Syria",
-  "logo": "http://wh736718.ispot.cc/logos/2e431a53325c.png",
-  "group": "News",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://live2.alalam.ir/alalam.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ],
-  "cat": "قنوات سورية"
- },
- {
   "name": "Lana TV",
   "logo": "http://wh736718.ispot.cc/logos/997d508b923b.png",
   "group": "General",
   "sources": [
    {
     "type": "hls",
-    "url": "http://cdn.streamlane.tv/hls/ltv/master.m3u8",
+    "url": "https://cdn.streamlane.tv/hls/ltv/master.m3u8",
     "ref": "",
     "q": 576
-   }
-  ],
-  "cat": "قنوات سورية"
- },
- {
-  "name": "Alsuria | السورية",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_panel_f09fffddf32a7988966fb69adb5bc5b9.webp?v=1790296320",
-  "group": "مسلسلات وأفلام",
-  "sources": [
+   },
    {
     "type": "hls",
-    "url": "https://c78b2b245115439fa65004296fd1d93d.mediatailor.eu-west-1.amazonaws.com/v1/master/065e37dd36f6dc7043679a61592f17340f3617b6/bitmovin-prod-live-apps/live/bitmovin-al-souriya-tv/e3150760fa5fd62776225433b8c3d406/index.m3u8?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264",
+    "url": "https://cdn.streamlane.tv/hls/ltv/1_0/index.m3u8",
     "ref": "",
-    "q": 0
+    "q": 576
    }
   ],
   "cat": "قنوات سورية"
@@ -140,7 +124,7 @@
   "cat": "شاهد"
  },
  {
-  "name": "Bab Al Hara",
+  "name": "باب الحارة (شاهد الشام)",
   "logo": "http://wh736718.ispot.cc/logos/23f70d303f96.png",
   "group": "Series",
   "sources": [
@@ -149,15 +133,7 @@
     "url": "http://shd-amg-fast.edgenextcdn.net/tx010/playlist.m3u8",
     "ref": "",
     "q": 1080
-   }
-  ],
-  "cat": "شاهد"
- },
- {
-  "name": "Shahid Alsham | شاهد الشام",
-  "logo": "http://logo.twoapistack.work/img/topics/shahid.jpg",
-  "group": "مسلسلات وأفلام",
-  "sources": [
+   },
    {
     "type": "hls",
     "url": "https://shd-amg-fast.edgenextcdn.net/tx010/playlist.m3u8?aws.manifestfilter=video_height:144-1080;video_codec:H264&video_height=144-1080&video_codec=H264",
@@ -219,6 +195,12 @@
     "url": "https://shd-amg-fast.edgenextcdn.net/tx001/playlist.m3u8?aws.manifestfilter=video_height:144-1080;video_codec:H264&video_height=144-1080&video_codec=H264",
     "ref": "",
     "q": 0
+   },
+   {
+    "type": "hls",
+    "url": "http://shd-amg-fast.edgenextcdn.net/tx001/playlist.m3u8",
+    "ref": "",
+    "q": 1080
    }
   ],
   "cat": "شاهد"
@@ -233,6 +215,12 @@
     "url": "https://shd-amg-fast.edgenextcdn.net/tx011/playlist.m3u8?aws.manifestfilter=video_height:144-1080;video_codec:H264&video_height=144-1080&video_codec=H264",
     "ref": "",
     "q": 0
+   },
+   {
+    "type": "hls",
+    "url": "http://shd-amg-fast.edgenextcdn.net/tx011/playlist.m3u8",
+    "ref": "",
+    "q": 1080
    }
   ],
   "cat": "شاهد"
@@ -261,6 +249,12 @@
     "url": "https://shd-amg-fast.edgenextcdn.net/tx029/playlist.m3u8?aws.manifestfilter=video_height:144-1080;video_codec:H264&video_height=144-1080&video_codec=H264",
     "ref": "",
     "q": 0
+   },
+   {
+    "type": "hls",
+    "url": "http://shd-amg-fast.edgenextcdn.net/tx029/playlist.m3u8",
+    "ref": "",
+    "q": 1080
    }
   ],
   "cat": "شاهد"
@@ -303,6 +297,12 @@
     "url": "https://shd-amg-fast.edgenextcdn.net/tx012/playlist.m3u8?aws.manifestfilter=video_height:144-1080;video_codec:H264&video_height=144-1080&video_codec=H264",
     "ref": "",
     "q": 0
+   },
+   {
+    "type": "hls",
+    "url": "http://shd-amg-fast.edgenextcdn.net/tx012/playlist.m3u8",
+    "ref": "",
+    "q": 1080
    }
   ],
   "cat": "شاهد"
@@ -373,12 +373,6 @@
     "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-drama/2c28a458e2f3253e678b07ac7d13fe71/index.m3u8",
     "ref": "",
     "q": 1080
-   },
-   {
-    "type": "hls",
-    "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f6c98f75cd0fa37cd28/index.m3u8",
-    "ref": "",
-    "q": 1080
    }
   ],
   "cat": "قنوات MBC"
@@ -393,6 +387,12 @@
     "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://shd-gcp-live.lg.mncdn.com/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات MBC"
@@ -440,7 +440,7 @@
   "cat": "قنوات MBC"
  },
  {
-  "name": "MBC 3 USA",
+  "name": "MBC 3 | ام بي سي 3",
   "logo": "http://wh736718.ispot.cc/logos/f2bfa15148b0.png",
   "group": "Kids",
   "sources": [
@@ -449,6 +449,18 @@
     "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-3-usa/5d58265a862a476dc7f97694addb5ded/index.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-3-usa/5d58265a862a476dc7f97694addb5ded/index.m3u8",
+    "ref": "",
+    "q": 0
+   },
+   {
+    "type": "hls",
+    "url": "http://185.9.2.18/chid_376/mono.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات MBC"
@@ -505,6 +517,12 @@
     "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-drama/567b703c19ede6598222de81b0e4508b/index.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-drama/567b703c19ede6598222de81b0e4508b/index.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات MBC"
@@ -519,6 +537,12 @@
     "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-usa/cd8d40acdab28aac0582faa3bd3983f1/index.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-usa/cd8d40acdab28aac0582faa3bd3983f1/index.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات MBC"
@@ -538,26 +562,6 @@
   "cat": "قنوات MBC"
  },
  {
-  "name": "MBC 3 | ام بي سي 3",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_mbc3.png?v=1790300170",
-  "group": "MBC & روتانا",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-3-usa/5d58265a862a476dc7f97694addb5ded/index.m3u8",
-    "ref": "",
-    "q": 0
-   },
-   {
-    "type": "hls",
-    "url": "http://185.9.2.18/chid_376/mono.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات MBC"
- },
- {
   "name": "MBC 2 | ام بي سي 2",
   "logo": "http://logo.twoapistack.work/img/channels/live_tv_mbc2.png?v=1790519405",
   "group": "MBC & روتانا",
@@ -565,26 +569,6 @@
    {
     "type": "hls",
     "url": "http://185.9.2.18/chid_375/mono.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات MBC"
- },
- {
-  "name": "MBC Masr 1 |  ام بي سي مصر 1",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_mbcmsr.png?v=1790303401",
-  "group": "MBC & روتانا",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://shd-gcp-live.lg.mncdn.com/live/bitmovin-mbc-masr/956eac069c78a35d47245db6cdbb1575/index.m3u8",
-    "ref": "",
-    "q": 0
-   },
-   {
-    "type": "hls",
-    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-usa/cd8d40acdab28aac0582faa3bd3983f1/index.m3u8",
     "ref": "",
     "q": 0
    }
@@ -615,20 +599,12 @@
     "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f6c98f75cd0fa37cd28/index.m3u8",
     "ref": "",
     "q": 0
-   }
-  ],
-  "cat": "قنوات MBC"
- },
- {
-  "name": "MBC Drama Masr | ام بي سي مصر دراما",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_panel_c6ab30c8f13fb5b6fc3756b08e5afd1a.png?v=1792332420",
-  "group": "MBC & روتانا",
-  "sources": [
+   },
    {
     "type": "hls",
-    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-masr-drama/567b703c19ede6598222de81b0e4508b/index.m3u8",
+    "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-plus-drama/e37251ec2aac8f6c98f75cd0fa37cd28/index.m3u8",
     "ref": "",
-    "q": 0
+    "q": 1080
    }
   ],
   "cat": "قنوات MBC"
@@ -668,6 +644,20 @@
   "cat": "قنوات MBC"
  },
  {
+  "name": "Alalam News Channel Syria",
+  "logo": "http://wh736718.ispot.cc/logos/2e431a53325c.png",
+  "group": "News",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://live2.alalam.ir/alalam.m3u8",
+    "ref": "",
+    "q": 1080
+   }
+  ],
+  "cat": "قنوات إخبارية"
+ },
+ {
   "name": "TRT Arabi",
   "logo": "http://wh736718.ispot.cc/logos/422c9a5b8b8d.png",
   "group": "News",
@@ -677,6 +667,12 @@
     "url": "http://tv-trtarabi.medya.trt.com.tr/master.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://tv-trtarabi.medya.trt.com.tr/master.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات إخبارية"
@@ -733,6 +729,12 @@
     "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-hadath/2ff87ec4c2f3ede35295a20637d9f8fd/index.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات إخبارية"
@@ -969,6 +971,12 @@
     "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-al-ekhbaria/297b3ef1cd0633ad9cfba7473a686a06/index.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://cdn-globecast.akamaized.net/live/eds/al_ekhbariya/hls_roku/al_ekhbariya-avc1_600000=2-mp4a_145600_eng=3.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات إخبارية"
@@ -983,6 +991,12 @@
     "url": "http://imn-live.esite-lab.com/hls/iraqia-news.m3u8",
     "ref": "",
     "q": 720
+   },
+   {
+    "type": "hls",
+    "url": "https://imn-live.esite-lab.com/hls/iraqia-news.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات إخبارية"
@@ -1193,6 +1207,12 @@
     "url": "https://live.channel8.com/Channel8-Kurdish/index.fmp4.m3u8",
     "ref": "",
     "q": 720
+   },
+   {
+    "type": "hls",
+    "url": "https://proxy.monleytv.com/lite/https://live.channel8.com/Channel8-Kurdish/index.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات إخبارية"
@@ -1431,6 +1451,12 @@
     "url": "http://live.kwikmotion.com/redtvlive/redtv.smil/playlist.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://live.kwikmotion.com/redtvlive/redtv.smil/playlist.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات إخبارية"
@@ -1473,6 +1499,12 @@
     "url": "http://43869de4e1a0d641.servers.dvcloud.tv/hls/al_aqsa_channel/6udfi7v8a3eof6nlps6e9ovfrs65c7l7.m3u8",
     "ref": "https://www.alaqsanet.news/",
     "q": 0
+   },
+   {
+    "type": "hls",
+    "url": "https://43869de4e1a0d641.servers.dvcloud.tv/hls/al_aqsa_channel/6udfi7v8a3eof6nlps6e9ovfrs65c7l7.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات إخبارية"
@@ -1501,6 +1533,12 @@
     "url": "http://svs.itworkscdn.net/vdltvlive/vdltv.smil/playlist.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://live.kwikmotion.com/vdltvlive/vdltv.smil/playlist.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات إخبارية"
@@ -1541,20 +1579,6 @@
    {
     "type": "hls",
     "url": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات إخبارية"
- },
- {
-  "name": "Al Arabiya Al Hadath | العربية الحدث",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_uaealarabyalhadath.png?v=1792273116",
-  "group": "أخبار",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://av.alarabiya.net/alarabiapublish/alhadath.smil/playlist.m3u8",
     "ref": "",
     "q": 0
    }
@@ -1627,34 +1651,12 @@
     "url": "https://mn-nl.mncdn.com/elsharq_live/live/playlist.m3u8",
     "ref": "",
     "q": 0
-   }
-  ],
-  "cat": "قنوات إخبارية"
- },
- {
-  "name": "Al Iraqiya News | العراقية الاخبارية",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_iraqnews.png?v=1794060395",
-  "group": "أخبار",
-  "sources": [
+   },
    {
     "type": "hls",
-    "url": "https://imn-live.esite-lab.com/hls/iraqia-news.m3u8",
+    "url": "http://mn-nl.mncdn.com/elsharq_live/live/playlist.m3u8",
     "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات إخبارية"
- },
- {
-  "name": "TRT Arabic | تي ار تي عربي",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_trtarabia.png?v=1793385530",
-  "group": "أخبار",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://tv-trtarabi.medya.trt.com.tr/master.m3u8",
-    "ref": "",
-    "q": 0
+    "q": 1080
    }
   ],
   "cat": "قنوات إخبارية"
@@ -1673,20 +1675,6 @@
    {
     "type": "hls",
     "url": "https://media2.streambrothers.com:1936/aggutshtkm/aggutshtkm/playlist.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات إخبارية"
- },
- {
-  "name": "Saudi news | الاخبارية السعودية",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_sanews.png?v=1792183233",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://cdn-globecast.akamaized.net/live/eds/al_ekhbariya/hls_roku/al_ekhbariya-avc1_600000=2-mp4a_145600_eng=3.m3u8",
     "ref": "",
     "q": 0
    }
@@ -1743,20 +1731,6 @@
    {
     "type": "hls",
     "url": "http://ns8.indexforce.com:1935/home/mystream/playlist.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات إخبارية"
- },
- {
-  "name": "Channel 8 | القناة 8",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_panel_eaca610db3efa7afd784bd88551ea378.jpg?v=1792705457",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://proxy.monleytv.com/lite/https://live.channel8.com/Channel8-Kurdish/index.m3u8",
     "ref": "",
     "q": 0
    }
@@ -1956,6 +1930,12 @@
     "url": "http://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8",
     "ref": "",
     "q": 720
+   },
+   {
+    "type": "hls",
+    "url": "https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات رياضية"
@@ -2102,20 +2082,6 @@
   ]
  },
  {
-  "name": "Arryadia 3 | الرياضية المغربية 3",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_morrowcowsport.png?v=1791129342",
-  "group": "رياضة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://149.100.11.252:8000/play/a065/index.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات رياضية"
- },
- {
   "name": "ON Sport | اون سبورت",
   "logo": "http://logo.twoapistack.work/img/channels/live_tv_onsport.png?v=1790526739",
   "group": "رياضة",
@@ -2179,20 +2145,6 @@
    {
     "type": "hls",
     "url": "https://service-stitcher.clusters.pluto.tv/stitch/hls/channel/5df975e2b27cf5000921c102/master.m3u8?advertisingId=&appName=web&appStoreUrl=&appVersion=2.9.3-b879e400d5df7a969d4bff8863fe5cb02c7120e6&app_name=&architecture=&buildVersion=&deviceDNT=0&deviceId=b702181a-c1d6-4ee2-9481-753f471e2ce7&deviceLat=40.8364&deviceLon=-74.1403&deviceMake=Opera&deviceModel=Opera&deviceType=web&deviceVersion=66.0.3515.44&includeExtendedEvents=false&serverSideAds=tr&sid=855d6801-c912-428d-b620-ede4dd0c3b15&userId=",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات رياضية"
- },
- {
-  "name": "Al Iraqiya Sports | العراقية الرياضية",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_iraqsport.png?v=1794060154",
-  "group": "رياضة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8",
     "ref": "",
     "q": 0
    }
@@ -2326,20 +2278,6 @@
   "cat": "قنوات رياضية"
  },
  {
-  "name": "Aflam",
-  "logo": "http://wh736718.ispot.cc/logos/610f6ea321c6.png",
-  "group": "Movies",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://shd-amg-fast.edgenextcdn.net/tx001/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ],
-  "cat": "أفلام ومسلسلات"
- },
- {
   "name": "iFilm Arabic",
   "logo": "http://wh736718.ispot.cc/logos/b68d98b797ca.png",
   "group": "Movies",
@@ -2361,34 +2299,6 @@
    {
     "type": "hls",
     "url": "http://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Comedy/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ],
-  "cat": "أفلام ومسلسلات"
- },
- {
-  "name": "Movies Action",
-  "logo": "http://wh736718.ispot.cc/logos/12841262a394.png",
-  "group": "Movies",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://shd-amg-fast.edgenextcdn.net/tx011/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ],
-  "cat": "أفلام ومسلسلات"
- },
- {
-  "name": "Movies Thriller",
-  "logo": "http://wh736718.ispot.cc/logos/06ee6bb561e2.png",
-  "group": "Movies",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://shd-amg-fast.edgenextcdn.net/tx012/playlist.m3u8",
     "ref": "",
     "q": 1080
    }
@@ -2699,6 +2609,12 @@
     "url": "http://svs.itworkscdn.net/asharqdocumentarylive/asharqdocumentary.smil/playlist_dvr.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://live-documentary.asharq.com/asharq.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "ثقافة ووثائقيات"
@@ -2783,6 +2699,12 @@
     "url": "http://136044159.r.cdnsun.net/storychannel.m3u8",
     "ref": "",
     "q": 720
+   },
+   {
+    "type": "hls",
+    "url": "https://136044159.r.cdnsun.net/storychannel.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "ثقافة ووثائقيات"
@@ -2816,20 +2738,6 @@
   "cat": "ثقافة ووثائقيات"
  },
  {
-  "name": "ِAsharq Documentary | الشرق الوثائقية",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_panel_7056e33154398cea074716f0e294d811.png?v=1793203089",
-  "group": "أخبار",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://live-documentary.asharq.com/asharq.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "ثقافة ووثائقيات"
- },
- {
   "name": "National Geographic | ناشيونال جيوغرافيك",
   "logo": "http://logo.twoapistack.work/img/channels/live_tv_nationaljeo.png?v=1790534943",
   "group": "منوعة",
@@ -2851,20 +2759,6 @@
    {
     "type": "hls",
     "url": "https://ch14.tv/live/ch4teendoc/playlist.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "ثقافة ووثائقيات"
- },
- {
-  "name": "Story Channel | ستوري شانيل",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_panel_4f045b3addd530270d6e2f5cb12a1645.png?v=1794335249",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://136044159.r.cdnsun.net/storychannel.m3u8",
     "ref": "",
     "q": 0
    }
@@ -3007,6 +2901,12 @@
     "url": "http://qatartv.akamaized.net/hls/live/20000612/qtvquran/master.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://qatartv.akamaized.net/hls/live/20000612/qtvquran/stream_01/index.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات دينية"
@@ -3217,20 +3117,6 @@
     "url": "http://live.kwikmotion.com/smc1live/smc1tv.smil/playlist.m3u8",
     "ref": "",
     "q": 1080
-   }
-  ],
-  "cat": "قنوات دينية"
- },
- {
-  "name": "Qatar Quran | قطر قرءان",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_panel_c618e72e9db86f44b06163a7634474a2.png?v=1792521169",
-  "group": "دينية",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://qatartv.akamaized.net/hls/live/20000612/qtvquran/stream_01/index.m3u8",
-    "ref": "",
-    "q": 0
    }
   ],
   "cat": "قنوات دينية"
@@ -3581,6 +3467,12 @@
     "url": "http://45.63.116.205/hls3/stream1.m3u8",
     "ref": "",
     "q": 720
+   },
+   {
+    "type": "hls",
+    "url": "https://tarab.me/streams/hls/hls3/stream1.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات موسيقية"
@@ -3595,6 +3487,12 @@
     "url": "http://d2hng5r56zpsbw.cloudfront.net/out/v1/9c4c990f44bb4767bb46271f326dd574/index.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-abdulmajeed-abdullah/def450c25e1f2dd4379ca782e07c96a8/index.m3u8?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات موسيقية"
@@ -3609,6 +3507,12 @@
     "url": "http://cdn.streamlane.tv/hls/aghanitv/index.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://cdn.streamlane.tv/hls/aghanitv/master.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات موسيقية"
@@ -3623,20 +3527,6 @@
     "url": "http://istream.binarywaves.com:8081/hls/arabica/playlist.m3u8",
     "ref": "",
     "q": 720
-   }
-  ],
-  "cat": "قنوات موسيقية"
- },
- {
-  "name": "Fairuz",
-  "logo": "http://wh736718.ispot.cc/logos/91896cc99ba6.png",
-  "group": "Music",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://shd-amg-fast.edgenextcdn.net/tx029/playlist.m3u8",
-    "ref": "",
-    "q": 1080
    }
   ],
   "cat": "قنوات موسيقية"
@@ -3665,6 +3555,12 @@
     "url": "http://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Song/playlist.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Song/playlist.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات موسيقية"
@@ -3679,6 +3575,12 @@
     "url": "http://shd-amg-fast.edgenextcdn.net/tx019/playlist.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://b641c63d8b804b078646779ef2b110a7.mediatailor.eu-west-1.amazonaws.com/v1/master/065e37dd36f6dc7043679a61592f17340f3617b6/amagi-now-prod-live-hls-apps/tx019/playlist.m3u8?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات موسيقية"
@@ -3722,6 +3624,12 @@
     "url": "http://d2ow8h651gs7dx.cloudfront.net/out/v1/371fb663da604e659a2fb99bf89d92d4/index.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mohammed-abdou/ae9bed6024bb80026b2ab5a4de4754ef/index.m3u8?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات موسيقية"
@@ -3736,6 +3644,12 @@
     "url": "http://nogoumtv.nrpstream.com/hls/stream.m3u8",
     "ref": "",
     "q": 672
+   },
+   {
+    "type": "hls",
+    "url": "https://nogoumtv.nrpstream.com/hls/stream.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات موسيقية"
@@ -3778,6 +3692,12 @@
     "url": "http://shd-amg-fast.edgenextcdn.net/tx004/playlist.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://b641c63d8b804b078646779ef2b110a7.mediatailor.eu-west-1.amazonaws.com/v1/master/065e37dd36f6dc7043679a61592f17340f3617b6/amagi-now-prod-live-hls-apps/tx004/playlist.m3u8?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات موسيقية"
@@ -3792,6 +3712,12 @@
     "url": "http://dphwv2ufgnfsq.cloudfront.net/out/v1/59cd80dfe93a479eb8b4d79bc6f225ca/index.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-rashed-almajed/5acf573bde2dd6f133cbd6a338b1f312/index.m3u8?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات موسيقية"
@@ -3825,26 +3751,6 @@
   "cat": "قنوات موسيقية"
  },
  {
-  "name": "Rotana Tarab | روتانا طرب",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_rotanatarab.png?v=1793395306",
-  "group": "MBC & روتانا",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://tarab.me/streams/hls/hls3/stream1.m3u8",
-    "ref": "",
-    "q": 0
-   },
-   {
-    "type": "hls",
-    "url": "http://45.63.116.205/hls3/stream1.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات موسيقية"
- },
- {
   "name": "Rotana M+ | روتانا م بلس",
   "logo": "http://logo.twoapistack.work/img/channels/live_tv_panel_cc3b15a65f9e22a61a09a2241f723aa8.png?v=1792269432",
   "group": "MBC & روتانا",
@@ -3852,118 +3758,6 @@
    {
     "type": "hls",
     "url": "https://cdn1.iptvcdn.tv/mcnc/ROTANA_MPLUS/playlist.m3u8?token=demo",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات موسيقية"
- },
- {
-  "name": "راشد الماجد",
-  "logo": "https://shahid.mbc.net/mediaObject/d83a0912-18cf-43e6-a7ae-ab97b8e3b060?height=200&width=200",
-  "group": "مسلسلات وأفلام",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-rashed-almajed/5acf573bde2dd6f133cbd6a338b1f312/index.m3u8?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات موسيقية"
- },
- {
-  "name": "رابح صقر",
-  "logo": "https://shahid.mbc.net/mediaObject/b96e8146-0e05-4362-b6ec-e3c33f7b59c5?height=200&width=200",
-  "group": "مسلسلات وأفلام",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://b641c63d8b804b078646779ef2b110a7.mediatailor.eu-west-1.amazonaws.com/v1/master/065e37dd36f6dc7043679a61592f17340f3617b6/amagi-now-prod-live-hls-apps/tx004/playlist.m3u8?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات موسيقية"
- },
- {
-  "name": "محمد عبده",
-  "logo": "https://shahid.mbc.net/mediaObject/df3d20a9-b9a7-4d07-a96d-1a55f5fe79de?height=200&width=200",
-  "group": "مسلسلات وأفلام",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mohammed-abdou/ae9bed6024bb80026b2ab5a4de4754ef/index.m3u8?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات موسيقية"
- },
- {
-  "name": "ماجد المهندس",
-  "logo": "https://shahid.mbc.net/mediaObject/120be426-b64c-41a0-a0dc-ee35bf5a298e?height=200&width=200",
-  "group": "مسلسلات وأفلام",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://b641c63d8b804b078646779ef2b110a7.mediatailor.eu-west-1.amazonaws.com/v1/master/065e37dd36f6dc7043679a61592f17340f3617b6/amagi-now-prod-live-hls-apps/tx019/playlist.m3u8?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات موسيقية"
- },
- {
-  "name": "عبدالمجيد عبدالله",
-  "logo": "https://shahid.mbc.net/mediaObject/77d8d385-8582-4d4f-bbb0-e49889cefaf4?height=200&width=200",
-  "group": "مسلسلات وأفلام",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-abdulmajeed-abdullah/def450c25e1f2dd4379ca782e07c96a8/index.m3u8?aws.manifestfilter=video_height:144-720;video_codec:H264&video_height=144-720&video_codec=H264",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات موسيقية"
- },
- {
-  "name": "Jordan Song | الأردن أغانينا",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_panel_8dd652f33dc2a47570fc659a0beab581.png?v=1792440216",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://playlist.fasttvcdn.com/pl/cc0blorawy1ibohhrupraa/Song/playlist.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات موسيقية"
- },
- {
-  "name": "Aghani TV | أغاني",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_aghnilayf.png?v=1792248555",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://cdn.streamlane.tv/hls/aghanitv/master.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات موسيقية"
- },
- {
-  "name": "Nogoum FM TV | نجوم أف أم تي في",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_egnogoum.png?v=1793372537",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://nogoumtv.nrpstream.com/hls/stream.m3u8",
     "ref": "",
     "q": 0
    }
@@ -4092,6 +3886,12 @@
     "url": "http://45.63.116.205/hls2/stream1.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://fann.fm/streams/hls/hls2/stream1.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "إذاعات"
@@ -4106,6 +3906,12 @@
     "url": "http://45.63.116.205/hls4/stream1.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://radioyaqeen.com/streams/hls/hls4/stream1.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "إذاعات"
@@ -4120,6 +3926,12 @@
     "url": "http://45.63.116.205/hls/stream1.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://radiorotana.com/streams/hls/hls/stream1.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "إذاعات"
@@ -4190,6 +4002,12 @@
     "url": "http://9090video.mobtada.com/hls/stream.m3u8",
     "ref": "",
     "q": 480
+   },
+   {
+    "type": "hls",
+    "url": "https://9090video.mobtada.com/hls/0/stream.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "إذاعات"
@@ -4251,26 +4069,6 @@
   "cat": "إذاعات"
  },
  {
-  "name": "Rotana Radio JR | روتانا راديو",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_panel_12b56125ea2cecdf4863457771684b98.png?v=1793393003",
-  "group": "MBC & روتانا",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://radiorotana.com/streams/hls/hls/stream1.m3u8",
-    "ref": "",
-    "q": 0
-   },
-   {
-    "type": "hls",
-    "url": "http://45.63.116.205/hls/stream1.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "إذاعات"
- },
- {
   "name": "MBC FM | ام بي سي اف ام",
   "logo": "http://logo.twoapistack.work/img/channels/live_tv_panel_d10a4fad659868c79562db2d4a4f4313.png?v=1793224914",
   "group": "MBC & روتانا",
@@ -4293,46 +4091,6 @@
     "type": "hls",
     "url": "https://d2lfa0y84k5bwn.cloudfront.net/out/v1/86dd4506a70c4d7fb35e2ab50296d9a3/index.m3u8",
     "ref": "https://mbc.net/",
-    "q": 0
-   }
-  ],
-  "cat": "إذاعات"
- },
- {
-  "name": "Radio Fann | راديو فن",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_panel_2f1bdac79598ab0faef6417c2c00d490.png?v=1792443127",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://fann.fm/streams/hls/hls2/stream1.m3u8",
-    "ref": "",
-    "q": 0
-   },
-   {
-    "type": "hls",
-    "url": "http://45.63.116.205/hls2/stream1.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "إذاعات"
- },
- {
-  "name": "Radio Yaqeen | إذاعة يقين",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_panel_c839f7c07407dc23e83c3faa698c2816.png?v=1792442597",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://radioyaqeen.com/streams/hls/hls4/stream1.m3u8",
-    "ref": "",
-    "q": 0
-   },
-   {
-    "type": "hls",
-    "url": "http://45.63.116.205/hls4/stream1.m3u8",
-    "ref": "",
     "q": 0
    }
   ],
@@ -4430,20 +4188,6 @@
    {
     "type": "hls",
     "url": "http://webcam.radiotunisienne.tn:1935/radiotn/sfax_video/playlist.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "إذاعات"
- },
- {
-  "name": "El Radio 9090 | الراديو 9090",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_panel_77c83f7872b450bbe132cfd22c15e57b.png?v=1793373116",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://9090video.mobtada.com/hls/0/stream.m3u8",
     "ref": "",
     "q": 0
    }
@@ -4551,6 +4295,12 @@
     "url": "http://imn-live.esite-lab.com/hls/iraqia-general.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://imn-live.esite-lab.com/hls/iraqia-general.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات عامة"
@@ -4664,6 +4414,12 @@
     "url": "http://shd-gcp-live.edgenextcdn.net/live/bitmovin-saudi-tv/2ad66056b51fd8c1b624854623112e43/index.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://cdn-globecast.akamaized.net/live/eds/saudi_tv/hls_roku/saudi_tv-avc1_600000=2-mp4a_145600_ara=3.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات عامة"
@@ -4697,7 +4453,7 @@
   "cat": "قنوات عامة"
  },
  {
-  "name": "Al Sharqiya Min Kabla",
+  "name": "Sharqiya Kalba | الشرقية كلباء",
   "logo": "http://wh736718.ispot.cc/logos/e6c84af9266d.png",
   "group": "General",
   "sources": [
@@ -4706,6 +4462,12 @@
     "url": "http://svs.itworkscdn.net/kablatvlive/kabtv1.smil/playlist.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://svs.itworkscdn.net/kablatvlive/kabtv1.smil/playlist.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات عامة"
@@ -4720,6 +4482,12 @@
     "url": "http://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات عامة"
@@ -4851,20 +4619,6 @@
   "cat": "قنوات عامة"
  },
  {
-  "name": "Elsharq TV",
-  "logo": "http://wh736718.ispot.cc/logos/3001ae522caf.png",
-  "group": "General",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://mn-nl.mncdn.com/elsharq_live/live/playlist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ],
-  "cat": "قنوات عامة"
- },
- {
   "name": "ERi-TV 1",
   "logo": "http://wh736718.ispot.cc/logos/102a4d1874c5.png",
   "group": "General",
@@ -4902,6 +4656,12 @@
     "url": "http://stream.panet.com/edge/halaTV/playlist.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://stream.panet.com/edge/halaTV/playlist.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات عامة"
@@ -5128,6 +4888,18 @@
     "url": "http://otv.hibridcdn.net/otv/tv_abr/playlist.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://otv.hibridcdn.net/otv/tv_abr/playlist.m3u8",
+    "ref": "",
+    "q": 0
+   },
+   {
+    "type": "hls",
+    "url": "http://185.9.2.18/chid_312/mono.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات عامة"
@@ -5156,6 +4928,12 @@
     "url": "http://live.kwikmotion.com/qtv1live/qtv1.smil/playlist.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://live.kwikmotion.com/qtv1live/qtv1.smil/playlist.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات عامة"
@@ -5170,6 +4948,12 @@
     "url": "http://live.kwikmotion.com/qtv2live/qtv2.smil/playlist.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://live.kwikmotion.com/qtv2live/qtv2.smil/playlist.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات عامة"
@@ -5310,6 +5094,12 @@
     "url": "http://kilolink.pulsarstarsolutions.com/live/smil:tanasuhtv.smil/manifest.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://kilolink.pulsarstarsolutions.com/live/smil:tanasuhtv.smil/manifest.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات عامة"
@@ -5343,7 +5133,7 @@
   "cat": "قنوات عامة"
  },
  {
-  "name": "TV2",
+  "name": "Algeria 2 | الجزائر 2",
   "logo": "http://wh736718.ispot.cc/logos/e2dafe1cdd2f.png",
   "group": "General",
   "sources": [
@@ -5353,6 +5143,12 @@
     "ref": "",
     "q": 1080,
     "mpv": true
+   },
+   {
+    "type": "hls",
+    "url": "http://185.9.2.18/chid_347/mono.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات عامة"
@@ -5367,6 +5163,12 @@
     "url": "http://utviraqi-live.lg.mncdn.com/utviraqi-live/64c80359/index.m3u8",
     "ref": "",
     "q": 1080
+   },
+   {
+    "type": "hls",
+    "url": "https://utviraqi-live.lg.mncdn.com/utviraqi-live/64c80359/index.m3u8",
+    "ref": "",
+    "q": 0
    }
   ],
   "cat": "قنوات عامة"
@@ -5554,34 +5356,6 @@
   "cat": "قنوات عامة"
  },
  {
-  "name": "Qatar TV 2 | قطر 2",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_qatartv2.png?v=1790547989",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://live.kwikmotion.com/qtv2live/qtv2.smil/playlist.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات عامة"
- },
- {
-  "name": "Qatar TV | قطر",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_qatartv.png?v=1790548170",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://live.kwikmotion.com/qtv1live/qtv1.smil/playlist.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات عامة"
- },
- {
   "name": "Al Khalij | الخليج",
   "logo": "http://logo.twoapistack.work/img/channels/live_tv_saalkhalij.png?v=1790301104",
   "group": "منوعة",
@@ -5602,34 +5376,6 @@
   "cat": "قنوات عامة"
  },
  {
-  "name": "KSA 1 | السعودية الاولى",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_sa1.png?v=1792184225",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://cdn-globecast.akamaized.net/live/eds/saudi_tv/hls_roku/saudi_tv-avc1_600000=2-mp4a_145600_ara=3.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات عامة"
- },
- {
-  "name": "Al Wusta TV | الوسطى من الذيد",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_uaealwasta.png?v=1790537838",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://svs.itworkscdn.net/alwoustalive/alwoustatv.smil/playlist.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات عامة"
- },
- {
   "name": "Noor TV | نور",
   "logo": "http://logo.twoapistack.work/img/channels/live_tv_panel_b79d42bb1ce664ae8d37c11f5c5c37cc.png?v=1793389085",
   "group": "منوعة",
@@ -5637,48 +5383,6 @@
    {
     "type": "hls",
     "url": "https://sscsott.com/srt/noortvuk/index.fmp4.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات عامة"
- },
- {
-  "name": "Sharqiya Kalba | الشرقية كلباء",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_uaealsharqekalb.png?v=1790539430",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://svs.itworkscdn.net/kablatvlive/kabtv1.smil/playlist.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات عامة"
- },
- {
-  "name": "Al Hawyah Channel | قناة الهوية",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_AlHawyah.png?v=1794945202",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://43869de4e1a0d641.servers.dvcloud.tv/hls/al_aqsa_channel/6udfi7v8a3eof6nlps6e9ovfrs65c7l7.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات عامة"
- },
- {
-  "name": "Al Iraqiya | العراقية الفضائية",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_iraqtvfad.png?v=1795183096",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://imn-live.esite-lab.com/hls/iraqia-general.m3u8",
     "ref": "",
     "q": 0
    }
@@ -5707,26 +5411,6 @@
    {
     "type": "hls",
     "url": "https://qudsunatv-live.cdnnew.com/qudsunatv/qudsuna.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات عامة"
- },
- {
-  "name": "Algeria 2 | الجزائر 2",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_AlgerrieCanal.png?v=1790282286",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://185.9.2.18/chid_347/mono.m3u8",
-    "ref": "",
-    "q": 0
-   },
-   {
-    "type": "hls",
-    "url": "http://185.9.2.18/chid_347/index.m3u8",
     "ref": "",
     "q": 0
    }
@@ -5914,20 +5598,6 @@
   "cat": "قنوات عامة"
  },
  {
-  "name": "Red TV | ريد تي في",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_panel_e1f9f41d2d596297bc66c9379d5b7a96.png?v=1792870237",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://live.kwikmotion.com/redtvlive/redtv.smil/playlist.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات عامة"
- },
- {
   "name": "Tele Liban | تلفزيون لبنان",
   "logo": "http://logo.twoapistack.work/img/channels/live_tv_lebanontv.jpg?v=1792868169",
   "group": "منوعة",
@@ -5935,54 +5605,6 @@
    {
     "type": "hls",
     "url": "https://cdn.catiacast.video/abr/ed8f807e2548db4507d2a6f4ba0c4a06/playlist.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات عامة"
- },
- {
-  "name": "OTV Lebanon | قناة أو تي في اللبنانية",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_otvleb.png?v=1792867279",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://otv.hibridcdn.net/otv/tv_abr/playlist.m3u8",
-    "ref": "",
-    "q": 0
-   },
-   {
-    "type": "hls",
-    "url": "http://185.9.2.18/chid_312/mono.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات عامة"
- },
- {
-  "name": "VDL TV | صوت لبنان",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_panel_06aed6987a9d267a9d526c0dae5c49c9.png?v=1792869085",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://live.kwikmotion.com/vdltvlive/vdltv.smil/playlist.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات عامة"
- },
- {
-  "name": "Al tanasuh tv | التناصح",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_libyatanasoh.png?v=1791391222",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://kilolink.pulsarstarsolutions.com/live/smil:tanasuhtv.smil/manifest.m3u8",
     "ref": "",
     "q": 0
    }
@@ -5998,20 +5620,6 @@
     "type": "hls",
     "url": "https://live.salamtelevisi.com/hls/0/stream.m3u8",
     "ref": "salamtelevisi.com",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات عامة"
- },
- {
-  "name": "UTV Iraq | يو تي في العراقية",
-  "logo": "http://logo.twoapistack.work/img/channels/live_tv_panel_81f78332f104efb79ebba082fafd768d.png?v=1792682916",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://utviraqi-live.lg.mncdn.com/utviraqi-live/64c80359/index.m3u8",
-    "ref": "",
     "q": 0
    }
   ],
@@ -6087,20 +5695,6 @@
    {
     "type": "hls",
     "url": "https://kwtktv2ta.cdn.mangomolo.com/ktv2/smil:ktv2.stream.smil/chunklist.m3u8",
-    "ref": "",
-    "q": 0
-   }
-  ],
-  "cat": "قنوات عامة"
- },
- {
-  "name": "PANET 30 HALA هلا",
-  "logo": "https://i.ibb.co/MG43H4H/hala.png",
-  "group": "منوعة",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "https://stream.panet.com/edge/halaTV/playlist.m3u8",
     "ref": "",
     "q": 0
    }
