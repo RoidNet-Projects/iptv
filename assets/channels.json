@@ -6,6 +6,14 @@
   "sources": [
    {
     "type": "hls",
+    "url": "http://185.9.2.18/chid_423/tracks-v1a1/mono.m3u8",
+    "ref": "",
+    "q": 1080,
+    "mpv": true,
+    "audio_delay_seconds": 3.3
+   },
+   {
+    "type": "hls",
     "url": "http://185.9.2.18/chid_423/index.m3u8",
     "ref": "",
     "q": 1080,
@@ -80,6 +88,12 @@
   "logo": "https://www.althania.tv/themes/custom/althania/assets/images/stv-logo.svg",
   "group": "General",
   "sources": [
+   {
+    "type": "hls",
+    "url": "http://live.kwikmotion.com/syriatv02live/syriatv02.smil/syriatv02publish/syriatv02_720p/chunks.m3u8",
+    "ref": "",
+    "q": 720
+   },
    {
     "type": "hls",
     "url": "http://live.kwikmotion.com/syriatv02live/syriatv02.smil/playlist.m3u8",

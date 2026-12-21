@@ -57,26 +57,26 @@ List<Channel>? parseChannels(String body) {
   }
 }
 
-/// Order: remote list -> last good copy saved on the device -> built-in asset.
+/// Never block the first tune on the playlist host.
 Future<List<Channel>> loadChannels() async {
   final prefs = await SharedPreferences.getInstance();
-  if (kListUrl.isNotEmpty) {
-    try {
-      final r = await http.get(Uri.parse(kListUrl)).timeout(const Duration(seconds: 8));
-      if (r.statusCode == 200) {
-        final body = utf8.decode(r.bodyBytes);
-        final list = parseChannels(body);
-        if (list != null) {
-          await prefs.setString('cache', body);
-          return list;
-        }
-      }
-    } catch (_) {}
-    final cached = prefs.getString('cache');
-    if (cached != null) {
-      final list = parseChannels(cached);
-      if (list != null) return list;
-    }
+  final cached = kListUrl.isEmpty ? null : prefs.getString('cache');
+  final list = cached == null ? null : parseChannels(cached);
+  return list ?? parseChannels(await rootBundle.loadString('assets/channels.json')) ?? [];
+}
+
+Future<List<Channel>?> refreshChannels() async {
+  if (kListUrl.isEmpty) return null;
+  try {
+    final r = await http.get(Uri.parse(kListUrl)).timeout(const Duration(seconds: 8));
+    if (r.statusCode != 200) return null;
+    final body = utf8.decode(r.bodyBytes);
+    final prefs = await SharedPreferences.getInstance();
+    if (body == prefs.getString('cache')) return null;
+    final list = parseChannels(body);
+    if (list != null) await prefs.setString('cache', body);
+    return list;
+  } catch (_) {
+    return null;
   }
-  return parseChannels(await rootBundle.loadString('assets/channels.json')) ?? [];
 }

@@ -186,6 +186,14 @@ void _appendSource(List<Entry> target, Entry source) {
   }
 }
 
+// Known variants from the broadcasters' master manifests. Keep the
+// original adaptive stream as fallback if a variant disappears.
+const _direct = {
+  'http://185.9.2.18/chid_423/index.m3u8': 'http://185.9.2.18/chid_423/tracks-v1a1/mono.m3u8',
+  'http://live.kwikmotion.com/syriatv02live/syriatv02.smil/playlist.m3u8':
+      'http://live.kwikmotion.com/syriatv02live/syriatv02.smil/syriatv02publish/syriatv02_720p/chunks.m3u8',
+};
+
 typedef Entry = Map<String, dynamic>;
 
 List<Entry> organize(List<dynamic> input) {
@@ -224,6 +232,10 @@ List<Entry> organize(List<dynamic> input) {
             });
     final target = entry['sources'] as List<Entry>;
     for (final source in sources) {
+      final direct = _direct[source['url']];
+      if (direct != null) {
+        _appendSource(target, {...source, 'url': direct, if (direct.contains('720p')) 'q': 720});
+      }
       // Use HTTPS directly. The media playlist also avoids the master
       // manifest's inconsistent advertised resolution on some players.
       if (name == 'Lana TV' &&

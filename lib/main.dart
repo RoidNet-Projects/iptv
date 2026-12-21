@@ -47,7 +47,9 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
   final focus = FocusNode();
   final scroll = ScrollController();
   static const rowH = 68.0;
-  static const maxAutoSkips = 3;
+  VideoPlayerController? _opening;
+  List<Channel>? _refreshed;
+  bool _hasPlayed = false;
 
   // Collapsible categories: [rows] is what the list panel actually shows —
   // channel indexes (int) and category headers (_CatHead); only the members
@@ -103,13 +105,56 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
     channels = await loadChannels();
     if (!mounted) return;
     if (channels.isEmpty) {
+      channels = await refreshChannels() ?? [];
+      if (!mounted) return;
+    } else {
+      unawaited(_refresh());
+    }
+    if (channels.isEmpty) {
       setState(() => failed = true);
       return;
     }
     _rebuildRows();
     final savedName = channelName(lastName ?? '');
     final last = channels.indexWhere((c) => c.name == savedName);
+    final first = token + 1;
     await _play(last < 0 ? 0 : last, 0);
+    // A TV may still be bringing Wi-Fi up. Retry only the same selection
+    // once, never a superseded or already successful tune.
+    if (mounted && token == first && failed && !_hasPlayed) {
+      await Future<void>.delayed(const Duration(seconds: 2));
+      if (mounted && token == first && !_pausedByLifecycle) {
+        await _play(index, 0);
+      }
+    }
+  }
+
+  Future<void> _refresh() async {
+    final list = await refreshChannels();
+    if (!mounted || list == null) return;
+    _refreshed = list;
+    _applyRefresh();
+  }
+
+  // Keep the cursor, decoder and source index stable during a refresh.
+  void _applyRefresh() {
+    final list = _refreshed;
+    if (list == null || showList || _opening != null || channels.isEmpty || (video == null && !failed))
+      return;
+    final old = channels[index];
+    final next = list.indexWhere((c) => c.name == old.name);
+    if (next < 0) return;
+    final sources = list[next].sources;
+    if (video != null &&
+        (sources.length != old.sources.length ||
+            sources.asMap().entries.any((e) => e.value.url != old.sources[e.key].url))) return;
+    setState(() {
+      channels = list;
+      index = next;
+      if (sourceIndex >= sources.length) sourceIndex = 0;
+      _refreshed = null;
+      _rebuildRows();
+    });
   }
 
   /// Lazily creates the audio-only sidecar player (once per app run).
@@ -135,17 +180,17 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
     return p;
   }
 
-  /// Plays channel [n] starting at source [k].
-  /// When [zapDir] is +1 or -1 (channel up/down), automatically skips dead channels
-  /// up to [maxAutoSkips] times.
-  Future<void> _play(int n, int k, {int zapDir = 0, int skipsLeft = 0}) async {
+  /// Only an explicit zap can skip once, and only before playback starts.
+  Future<void> _play(int n, int k, {int zapDir = 0, bool reconnect = true}) async {
     final my = ++token;
     index = (n + channels.length) % channels.length;
-    sourceIndex = k;
+    sourceIndex = k < channels[index].sources.length ? k : 0;
     final name = channels[index].name;
     SharedPreferences.getInstance().then((p) => p.setString('lastName', name));
     _banner();
 
+    final pending = _opening;
+    _opening = null;
     final old = video;
     video = null;
     failed = false;
@@ -155,24 +200,13 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
     audioActive = false;
     audioRetries = 0;
     unawaited(audioPlayer?.stop());
+    await pending?.dispose();
     await old?.dispose();
 
     if (my != token) return;
     final ch = channels[index];
-    // This single-source feed can take longer than 10s to load its first segment.
-    final news = ch.name == 'Alikhbaria Syria' && ch.sources.length == 1;
-    final attempts = ch.sources.length + (news && k == 0 ? 1 : 0);
-    // Try every source in order; the viewer never knows which one plays.
-    for (var attempt = k; attempt < attempts; attempt++) {
-      final retry = attempt >= ch.sources.length;
-      final s = retry ? 0 : attempt;
-      if (retry) {
-        if (my != token || _pausedByLifecycle) return;
-        _showSkipHint('إعادة الاتصال بالإخبارية…');
-        await Future<void>.delayed(const Duration(milliseconds: 500));
-        if (_pausedByLifecycle) return;
-      }
-      if (my != token) return;
+    for (var s = k; s < ch.sources.length; s++) {
+      if (my != token || _pausedByLifecycle) return;
       sourceIndex = s;
       final src = ch.sources[s];
 
@@ -181,16 +215,23 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         if (src.referrer.isNotEmpty) 'Referer': src.referrer,
       });
       try {
-        final timeout = Duration(seconds: news && !retry ? 18 : 10);
+        _opening = c;
+        final timeout = Duration(seconds: _hasPlayed ? 15 : 25);
         await c.initialize().timeout(timeout);
         if (my != token) {
           await c.dispose();
           return;
         }
         c.addListener(() {
-          // Mid-stream failure: move on to the next source.
+          // Do not inherit a zap after a source has started.
           if (c.value.hasError && my == token && video == c) {
-            _play(index, s + 1, zapDir: zapDir, skipsLeft: skipsLeft);
+            if (s + 1 < ch.sources.length) {
+              _play(index, s + 1, reconnect: reconnect);
+            } else if (reconnect) {
+              _play(index, 0, reconnect: false);
+            } else {
+              _play(index, ch.sources.length, reconnect: false);
+            }
           }
         });
         await c.play();
@@ -199,7 +240,10 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
           return;
         }
         if (c.value.hasError) throw StateError('Playback failed during startup');
+        _opening = null;
+        _hasPlayed = true;
         setState(() => video = c);
+        _applyRefresh();
         // Known MP2 source: bring the sound in right away.
         if (src.mpv) {
           unawaited(_startMpvAudio(src, my));
@@ -211,16 +255,19 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         }
         return;
       } catch (_) {
+        if (_opening == c) _opening = null;
         await c.dispose();
       }
     }
     if (my != token) return;
-    if (zapDir != 0 && skipsLeft > 0) {
+    if (zapDir != 0 && _hasPlayed && channels.length > 1 && !_pausedByLifecycle) {
       _showSkipHint('تخطي: ${ch.name}');
-      await _play(index + zapDir, 0, zapDir: zapDir, skipsLeft: skipsLeft - 1);
+      await _play(index + zapDir, 0);
       return;
     }
+    sourceIndex = 0;
     setState(() => failed = true);
+    _applyRefresh();
   }
 
   /// Starts the audio-only sidecar for [src]. The video keeps playing on
@@ -247,24 +294,26 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         firstErr ??= '$e';
         if (!done.isCompleted) done.complete(false);
       });
-      await p.open(
-        Media(src.url, httpHeaders: {
-          'User-Agent': 'Mozilla/5.0',
-          if (src.referrer.isNotEmpty) 'Referer': src.referrer,
-        }),
-        play: true,
-      );
-      // Audio only: drop the video track entirely (no wasted CPU).
-      await p.setVideoTrack(VideoTrack.no());
       var ok = false;
       try {
+        await p.open(
+          Media(src.url, httpHeaders: {
+            'User-Agent': 'Mozilla/5.0',
+            if (src.referrer.isNotEmpty) 'Referer': src.referrer,
+          }),
+          play: true,
+        );
+        if (my != token) return;
+        // Audio only: drop the video track entirely (no wasted CPU).
+        await p.setVideoTrack(VideoTrack.no());
         ok = await done.future.timeout(
           const Duration(seconds: 10),
           onTimeout: () => p.state.playing,
         );
-      } catch (_) {}
-      await ps.cancel();
-      await es.cancel();
+      } finally {
+        await ps.cancel();
+        await es.cancel();
+      }
       if (my != token) return;
       if (ok) {
         audioActive = true;
@@ -272,13 +321,14 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         // The sidecar owns the sound now: silence ExoPlayer so a false
         // detection can never produce an echo.
         await video?.setVolume(0.0);
+        if (my != token) return;
         audioErrSub = p.stream.error.listen((_) => _onAudioError(src, my));
       } else {
         _showAudioHint('فشل الصوت: ${firstErr ?? 'مهلة 10 ثوان'}');
         unawaited(p.stop());
       }
     } catch (e) {
-      _showAudioHint('استثناء الصوت: $e');
+      if (my == token) _showAudioHint('استثناء الصوت: $e');
     }
   }
 
@@ -345,6 +395,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
   }
 
   void _openList() {
+    _applyRefresh();
     // Show the playing channel: expand its category when it is folded.
     final cat = channels.isEmpty ? '' : channels[index].cat;
     if (cat.isNotEmpty && !openCats.contains(cat)) openCats.add(cat);
@@ -468,14 +519,19 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       return KeyEventResult.handled;
     }
     if (channels.isEmpty) return KeyEventResult.ignored;
+    if (e is KeyRepeatEvent &&
+        (k == LogicalKeyboardKey.arrowUp ||
+            k == LogicalKeyboardKey.arrowDown ||
+            k == LogicalKeyboardKey.channelUp ||
+            k == LogicalKeyboardKey.channelDown)) return KeyEventResult.handled;
     if (k == LogicalKeyboardKey.arrowUp ||
         k == LogicalKeyboardKey.channelUp ||
         k == LogicalKeyboardKey.pageUp) {
-      _play(index + 1, 0, zapDir: 1, skipsLeft: maxAutoSkips);
+      _play(index + 1, 0, zapDir: 1);
     } else if (k == LogicalKeyboardKey.arrowDown ||
         k == LogicalKeyboardKey.channelDown ||
         k == LogicalKeyboardKey.pageDown) {
-      _play(index - 1, 0, zapDir: -1, skipsLeft: maxAutoSkips);
+      _play(index - 1, 0, zapDir: -1);
     } else if (k == LogicalKeyboardKey.arrowRight || k == LogicalKeyboardKey.arrowLeft) {
       final srcs = channels[index].sources;
       if (srcs.length > 1) {
@@ -512,6 +568,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
     exitTimer?.cancel();
     skipTimer?.cancel();
     audioHintTimer?.cancel();
+    _opening?.dispose();
     video?.dispose();
     audioErrSub?.cancel();
     audioPlayer?.dispose();
@@ -548,8 +605,8 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
           onVerticalDragEnd: (d) {
             if (showList || channels.isEmpty) return;
             final v = d.primaryVelocity ?? 0;
-            if (v <= -250) _play(index + 1, 0, zapDir: 1, skipsLeft: maxAutoSkips);
-            if (v >= 250) _play(index - 1, 0, zapDir: -1, skipsLeft: maxAutoSkips);
+            if (v <= -250) _play(index + 1, 0, zapDir: 1);
+            if (v >= 250) _play(index - 1, 0, zapDir: -1);
           },
           child: Scaffold(
             backgroundColor: Colors.black,
@@ -565,6 +622,9 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
                 if (video != null)
                   Center(
                       child: AspectRatio(aspectRatio: video!.value.aspectRatio, child: VideoPlayer(video!))),
+                if (!failed && video == null)
+                  const Center(
+                      child: Text('جارٍ فتح القناة…', style: TextStyle(color: Colors.white70, fontSize: 20))),
                 if (failed)
                   Center(
                     child: Text(
