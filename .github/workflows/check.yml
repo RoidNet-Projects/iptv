@@ -1,0 +1,39 @@
+name: Check
+
+# The cheap check on every push: analyze, then the whole test suite, then the
+# store-compliance scan. It calls the shared workflow so the rules live in one
+# place rather than in this file, which the work could edit.
+#
+# A README edit does not trigger it; only code, dependencies and assets do.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "lib/**"
+      - "test/**"
+      - "assets/**"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - "analysis_options.yaml"
+      - ".github/workflows/**"
+  pull_request:
+    paths:
+      - "lib/**"
+      - "test/**"
+      - "assets/**"
+      - "pubspec.yaml"
+      - "pubspec.lock"
+      - "analysis_options.yaml"
+      - ".github/workflows/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    uses: RoidNet-Ai/roidnet-workflows/.github/workflows/flutter-check.yml@main
