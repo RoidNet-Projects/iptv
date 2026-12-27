@@ -15,7 +15,7 @@
             <certificates src="@raw/isrg_root_x2" />
         </trust-anchors>
     </domain-config>
-    <!-- Only origins with an observed missing trust anchor on Android API 24. -->
+    <!-- Android 7 trust failures. Two redirect services rotate among numbered subdomains. -->
     <domain-config>
         <domain includeSubdomains="false">316hls.wns.live</domain>
         <domain includeSubdomains="false">9090video.mobtada.com</domain>
@@ -66,7 +66,9 @@
         <domain includeSubdomains="false">sw1.tanitweb.net</domain>
         <domain includeSubdomains="false">tarab.me</domain>
         <domain includeSubdomains="false">tv.radiotunisienne.tn</domain>
-        <domain includeSubdomains="false">ua102.online24.pm</domain>
+        <domain includeSubdomains="true">seeetv.cc</domain>
+        <domain includeSubdomains="false">s3.us-east-005.backblazeb2.com</domain>
+        <domain includeSubdomains="true">online24.pm</domain>
         <domain includeSubdomains="false">vmi747311.contaboserver.net</domain>
         <domain includeSubdomains="false">webcam.mosaiquefm.net</domain>
         <trust-anchors>
