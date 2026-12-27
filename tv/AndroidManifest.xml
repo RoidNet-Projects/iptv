@@ -8,6 +8,7 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:banner="@drawable/tv_banner"
+        android:networkSecurityConfig="@xml/stream_security"
         android:usesCleartextTraffic="true">
         <activity
             android:name=".MainActivity"
