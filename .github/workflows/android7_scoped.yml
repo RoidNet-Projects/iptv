@@ -1,0 +1,23 @@
+name: Android 7 HLS compatibility
+on:
+  push:
+    branches: ['qa/android7-scoped']
+permissions:
+  contents: read
+jobs:
+  scan:
+    if: github.run_number == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [current]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run all playlist sources on API 24
+        env:
+          MODE: ${{ matrix.mode }}
+        run: bash qa/scan.sh
