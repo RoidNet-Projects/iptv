@@ -6,12 +6,75 @@
             <certificates src="system" />
         </trust-anchors>
     </base-config>
-    <!-- Only these two HTTPS origins need the public ISRG X2 root on old TVs. -->
+    <!-- Keep the working X2 policy for Lana and Tom and Jerry unchanged. -->
     <domain-config>
         <domain includeSubdomains="false">cdn.streamlane.tv</domain>
         <domain includeSubdomains="false">183.giatvcdn.com</domain>
         <trust-anchors>
             <certificates src="system" />
+            <certificates src="@raw/isrg_root_x2" />
+        </trust-anchors>
+    </domain-config>
+    <!-- Only origins with an observed missing trust anchor on Android API 24. -->
+    <domain-config>
+        <domain includeSubdomains="false">316hls.wns.live</domain>
+        <domain includeSubdomains="false">9090video.mobtada.com</domain>
+        <domain includeSubdomains="false">a-cdn.klowdtv.com</domain>
+        <domain includeSubdomains="false">afghantv.app</domain>
+        <domain includeSubdomains="false">app-live.org</domain>
+        <domain includeSubdomains="false">cd198.anystream.uk</domain>
+        <domain includeSubdomains="false">cdn.bestream.io</domain>
+        <domain includeSubdomains="false">cdn.ekoturk.net</domain>
+        <domain includeSubdomains="false">cdn.live.easybroadcast.io</domain>
+        <domain includeSubdomains="false">cdn.mediavisionuk.com</domain>
+        <domain includeSubdomains="false">cdn.rabta.stream</domain>
+        <domain includeSubdomains="false">cdn1.iptvcdn.tv</domain>
+        <domain includeSubdomains="false">cdn1.logichost.in</domain>
+        <domain includeSubdomains="false">ch14.tv</domain>
+        <domain includeSubdomains="false">cloud.streamingconnect.tv</domain>
+        <domain includeSubdomains="false">familyhls.avatv.live</domain>
+        <domain includeSubdomains="false">fann.fm</domain>
+        <domain includeSubdomains="false">h.jcp.live.opencaster.com</domain>
+        <domain includeSubdomains="false">hls.afintl.com</domain>
+        <domain includeSubdomains="false">imn-live.esite-lab.com</domain>
+        <domain includeSubdomains="false">ktvlive.online</domain>
+        <domain includeSubdomains="false">live.africamedia.net</domain>
+        <domain includeSubdomains="false">live.alawla.tv</domain>
+        <domain includeSubdomains="false">live.channel8.com</domain>
+        <domain includeSubdomains="false">live.i-news.tv</domain>
+        <domain includeSubdomains="false">live.kwikmotion.com</domain>
+        <domain includeSubdomains="false">live.paltodaytv.com</domain>
+        <domain includeSubdomains="false">live.rudaw.net</domain>
+        <domain includeSubdomains="false">live.saharamedias.net</domain>
+        <domain includeSubdomains="false">live.yementv.tv</domain>
+        <domain includeSubdomains="false">media2.streambrothers.com</domain>
+        <domain includeSubdomains="false">mediaserver.abnvideos.com</domain>
+        <domain includeSubdomains="false">miracle.stream.boxigy.com</domain>
+        <domain includeSubdomains="false">play.video.primcast.com</domain>
+        <domain includeSubdomains="false">proxy.monleytv.com</domain>
+        <domain includeSubdomains="false">radiorotana.com</domain>
+        <domain includeSubdomains="false">radioyaqeen.com</domain>
+        <domain includeSubdomains="false">rt-doc.rttv.com</domain>
+        <domain includeSubdomains="false">sscsott.com</domain>
+        <domain includeSubdomains="false">starmenajo.com</domain>
+        <domain includeSubdomains="false">stream.panet.com</domain>
+        <domain includeSubdomains="false">stream.shams.tv</domain>
+        <domain includeSubdomains="false">stream.starmenajo.com</domain>
+        <domain includeSubdomains="false">streaming.najah.edu</domain>
+        <domain includeSubdomains="false">streaming.zaytonatube.com</domain>
+        <domain includeSubdomains="false">svs.itworkscdn.net</domain>
+        <domain includeSubdomains="false">sw1.tanitweb.net</domain>
+        <domain includeSubdomains="false">tarab.me</domain>
+        <domain includeSubdomains="false">tv.radiotunisienne.tn</domain>
+        <domain includeSubdomains="false">de5.seeetv.cc</domain>
+        <domain includeSubdomains="false">s3.us-east-005.backblazeb2.com</domain>
+        <domain includeSubdomains="false">strhlslb01.streamakaci.tv</domain>
+        <domain includeSubdomains="false">ua102.online24.pm</domain>
+        <domain includeSubdomains="false">vmi747311.contaboserver.net</domain>
+        <domain includeSubdomains="false">webcam.mosaiquefm.net</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/isrg_root_x1" />
             <certificates src="@raw/isrg_root_x2" />
         </trust-anchors>
     </domain-config>
