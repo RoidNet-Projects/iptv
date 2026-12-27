@@ -59,6 +59,15 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
   int token = 0; // Invalidates stale async work when the channel changes
   VideoPlayerController? video;
   bool failed = false;
+  TuneFailure? _lastFailure;
+  String get _reason => switch (_lastFailure) {
+    TuneFailure.certificate => 'تعذّر التحقق من شهادة البث',
+    TuneFailure.timeout => 'انتهت مهلة فتح البث',
+    TuneFailure.decoder => 'تعذّر فك ترميز البث',
+    TuneFailure.network => 'تعذّر الاتصال بالخادم',
+    TuneFailure.unavailable => 'الخادم لم يوفّر البث',
+    _ => 'القناة لا تعمل الآن',
+  };
   bool showBanner = false, showList = false;
   bool showExitHint = false;
   String? skipHint;
@@ -335,6 +344,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
     final old = video;
     video = null;
     failed = false;
+    _lastFailure = null;
     setState(() {});
     audioErrSub?.cancel();
     audioErrSub = null;
@@ -410,6 +420,9 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         if (c.value.hasError) throw StateError('Playback failed during startup');
         _opening = null;
         _hasPlayed = true;
+        if (uri.host == 'cdn.streamlane.tv' || uri.host == '183.giatvcdn.com') {
+          debugPrint('TV startup OK: ${uri.host}');
+        }
         setState(() => video = c);
         _applyRefresh();
         // Known MP2 source: bring the sound in right away.
@@ -427,6 +440,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         await c.dispose();
         if (!_active(my)) return;
         final reason = classifyTuneFailure(error);
+        _lastFailure = reason;
         debugPrint('Tune failed: ${ch.name} source ${s+1} (${reason.name})');
         if (eligible && s != tried && canRecover(reason)) {
           candidate = s;
@@ -845,7 +859,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
                 if (failed)
                   Center(
                     child: Text(
-                      channels.isEmpty ? 'تعذر تحميل قائمة القنوات' : 'القناة لا تعمل الآن',
+                      channels.isEmpty ? 'تعذر تحميل قائمة القنوات' : _reason,
                       style: const TextStyle(color: Colors.white, fontSize: 28),
                     ),
                   ),

@@ -34,7 +34,8 @@ class Backend extends VideoPlayerPlatform {
       eventType: VideoEventType.initialized,
       duration: const Duration(hours: 1),
       size: const Size(1280, 720)));
-  void fail(int id) => streams[id]!.addError(PlatformException(code: 'network', message: 'lost'));
+  String failureMessage = 'lost';
+  void fail(int id) => streams[id]!.addError(PlatformException(code: 'network', message: failureMessage));
   @override
   Stream<VideoEvent> videoEventsFor(int playerId) => streams[playerId]!.stream;
   @override
@@ -200,6 +201,16 @@ void main() {
     await t.pump(const Duration(seconds: 3));
     expect(calls,0);
     expect(b.urls, ['/A','/A']);
+    await close(t);
+  });
+  testWidgets('certificate failures explain the error without exposing the URL', (t) async {
+    b.failureMessage = 'SSLHandshakeException https://example.org/private';
+    b.broken.add('/A');
+    await open(t);
+    expect(find.text('تعذّر التحقق من شهادة البث'), findsOneWidget);
+    expect(find.textContaining('example.org'), findsNothing);
+    await up(t);
+    expect(find.text('تعذّر التحقق من شهادة البث'), findsNothing);
     await close(t);
   });
   test('corrupt cache falls back to bundled channels', () async {

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Keep the existing cleartext policy for HTTP playlists and logos. -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <!-- Only these two HTTPS origins need the public ISRG X2 root on old TVs. -->
+    <domain-config>
+        <domain includeSubdomains="false">cdn.streamlane.tv</domain>
+        <domain includeSubdomains="false">183.giatvcdn.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="@raw/isrg_root_x2" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>
