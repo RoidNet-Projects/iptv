@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:video_player_platform_interface/video_player_platform_interface.dart';
 import 'package:roidnet_tv/main.dart';
+import 'package:roidnet_tv/recovery.dart';
 import 'package:roidnet_tv/channels.dart';
 
 class Backend extends VideoPlayerPlatform {
@@ -98,6 +99,109 @@ void main() {
     expect(b.streams, isEmpty);
   }
 
+  Future<void> withAlternate(WidgetTester t, Future<bool> Function(Source) openAlternate) async {
+    await t.pumpWidget(MaterialApp(home: ZapperPage(recoveryPlayer: openAlternate)));
+    await t.pump();
+    await t.pump();
+  }
+
+  test('do not retry known certificate, offline or refused requests', () {
+    for (final s in ['SSLHandshakeException', 'CertPathValidatorException',
+      'UnknownHostException', 'Response code: 403', 'HTTP 404', 'response code: 503']) {
+      expect(canRecover(classifyTuneFailure(Exception(s))), isFalse, reason: s);
+    }
+    expect(canRecover(classifyTuneFailure(TimeoutException('no frame'))), isTrue);
+    expect(canRecover(classifyTuneFailure(Exception('MediaCodecVideoRenderer'))), isTrue);
+  });
+
+  testWidgets('no alternate player on working streams or a working second URL', (t) async {
+    var calls = 0;
+    b.broken.add('/B');
+    await withAlternate(t, (_) async {calls++; return false;});
+    await up(t);
+    await up(t);
+    expect(b.urls, ['/A','/B','/B2','/C']);
+    expect(calls, 0);
+    await close(t);
+  });
+
+  testWidgets('one fallback only after all sources fail, before one skip', (t) async {
+    final calls = <String>[];
+    b.broken.addAll(['/B', '/B2']);
+    await withAlternate(t, (s) async {calls.add(s.url); return false;});
+    await up(t);
+    expect(calls, ['https://test.tv/B2']);
+    expect(b.urls, ['/A','/B','/B2','/C']);
+    await close(t);
+  });
+
+  testWidgets('slow decoder timeout uses alternate without leaving station', (t) async {
+    final calls = <String>[];
+    b.pending.add('/C');
+    await withAlternate(t, (s) async {calls.add(s.url); return true;});
+    await up(t);
+    await up(t);
+    await t.pump(const Duration(seconds: 15));
+    await t.pump();
+    expect(calls, ['https://test.tv/C']);
+    expect(b.urls, ['/A','/B','/C']);
+    await close(t);
+  });
+
+  testWidgets('remember a stable fallback across launches, forget it on failure', (t) async {
+    b.broken.addAll(['/B','/B2']);
+    final calls = <String>[];
+    await withAlternate(t, (s) async {calls.add(s.url); return true;});
+    await up(t);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.containsKey('mpv.v1.B'), isFalse);
+    await t.pump(const Duration(seconds: 4));
+    expect(prefs.getString('mpv.v1.B'), 'https://test.tv/B2');
+    await close(t);
+    b.broken.clear();
+    await withAlternate(t, (s) async {calls.add(s.url); return false;});
+    expect(calls, ['https://test.tv/B2','https://test.tv/B2']);
+    expect(b.urls, ['/A','/B','/B2','/B']);
+    expect(prefs.containsKey('mpv.v1.B'), isFalse);
+    await close(t);
+  });
+
+  testWidgets('a late fallback result never skips or saves after a zap', (t) async {
+    final result = Completer<bool>();
+    b.broken.addAll(['/B','/B2']);
+    await withAlternate(t, (_) => result.future);
+    await up(t);
+    await up(t);
+    result.complete(true);
+    await t.pump(const Duration(seconds: 5));
+    expect(b.urls, ['/A','/B','/B2','/C']);
+    expect((await SharedPreferences.getInstance()).containsKey('mpv.v1.B'), isFalse);
+    await close(t);
+  });
+
+  testWidgets('a saved alternate never overrides manual source selection', (t) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('mpv.v1.B','https://test.tv/B2');
+    await withAlternate(t, (_) async => true);
+    await up(t);
+    await t.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await t.pump();
+    expect(b.urls, ['/A','/B']);
+    await close(t);
+  });
+
+  testWidgets('new fallback cannot take over Alikhbaria', (t) async {
+    SharedPreferences.setMockInitialValues({'cache':jsonEncode([
+      {'name':'Alikhbaria Syria','sources':[{'url':'https://test.tv/A'}]}
+    ]),'mpv.v1.Alikhbaria Syria':'https://test.tv/A'});
+    b.broken.add('/A');
+    var calls = 0;
+    await withAlternate(t, (_) async {calls++; return false;});
+    await t.pump(const Duration(seconds: 3));
+    expect(calls,0);
+    expect(b.urls, ['/A','/A']);
+    await close(t);
+  });
   test('corrupt cache falls back to bundled channels', () async {
     SharedPreferences.setMockInitialValues({'cache': 'bad'});
     expect((await loadChannels()).first.name, 'Alikhbaria Syria');

@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:video_player/video_player.dart' show VideoPlayer, VideoPlayerController;
 import 'audioprobe.dart';
 import 'audio_sync.dart';
+import 'recovery.dart';
 import 'channels.dart';
 import 'catalog.dart' show channelName;
 
@@ -45,7 +46,8 @@ Future<void> main() async {
 ///   Because it never decodes video, it stays instant even on weak TV boxes.
 class ZapperPage extends StatefulWidget {
   final bool isTV;
-  const ZapperPage({super.key, this.isTV = false});
+  final Future<bool> Function(Source)? recoveryPlayer;
+  const ZapperPage({super.key, this.isTV = false, this.recoveryPlayer});
   @override
   State<ZapperPage> createState() => _ZapperPageState();
 }
@@ -115,6 +117,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
 
   Future<void> _start() async {
     final prefs = await SharedPreferences.getInstance();
+    _prefs = prefs;
     // Resolve old numeric favourites against the pre-upgrade cached order.
     var lastName = prefs.getString('lastName');
     final oldIndex = prefs.getInt('last');
@@ -202,6 +205,44 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
     return p;
   }
 
+  late SharedPreferences _prefs;
+  String _choice(String name) => 'mpv.v1.$name';
+
+  void _forget(String name) {
+    if (_prefs.containsKey(_choice(name))) unawaited(_prefs.remove(_choice(name)));
+  }
+
+  bool _active(int my) => mounted && token == my && !_pausedByLifecycle;
+
+  Future<bool> _recover(Channel ch, int s, int my) async {
+    if (!_active(my)) return true;
+    final src = ch.sources[s];
+    sourceIndex = s;
+    final open = widget.recoveryPlayer;
+    bool ready;
+    try {
+      ready = open == null
+          ? await _openTV(src, my, s, recovery: true)
+          : await open(src);
+    } catch (_) {
+      ready = false;
+    }
+    if (!_active(my)) return true;
+    if (!ready) {
+      _forget(ch.name);
+      return false;
+    }
+    // A brief flash of video followed by an error must not become a preference.
+    final owner = _tvPlayer;
+    Future<void>.delayed(const Duration(seconds: 3), () {
+      if (_active(my) && (open != null || (_tvReady && owner != null && owner == _tvPlayer)) &&
+          _prefs.getString(_choice(ch.name)) != src.url) {
+        unawaited(_prefs.setString(_choice(ch.name), src.url));
+      }
+    });
+    return true;
+  }
+
   Player? _tvPlayer;
   mk.VideoController? _tvVideo;
   StreamSubscription<bool>? _tvEnded;
@@ -218,11 +259,13 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
     await old?.dispose();
   }
 
-  Future<bool> _openTV(Source src, int my, int source) async {
+  Future<bool> _openTV(Source src, int my, int source, {bool recovery = false}) async {
     try {
       final p = Player(configuration: PlayerConfiguration(bufferSize: 8 * 1024 * 1024));
       _tvPlayer = p;
-      final controller = mk.VideoController(p);
+      final controller = recovery
+          ? mk.VideoController(p, configuration: const mk.VideoControllerConfiguration(hwdec: 'no'))
+          : mk.VideoController(p);
       setState(() => _tvVideo = controller);
       final ended = Completer<void>();
       _tvEnded = p.stream.completed.listen((done) {
@@ -230,9 +273,23 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         if (!_tvReady) {
           if (!ended.isCompleted) ended.complete();
         } else {
+          if (recovery) _forget(channels[index].name);
           unawaited(_play(index, source, legacy: true));
         }
       });
+      if (recovery) {
+        final native = p.platform;
+        if (native is NativePlayer) {
+          final path = await systemRoots().timeout(const Duration(seconds: 3));
+          if (!_active(my) || _tvPlayer != p) return true;
+          await native.setProperty('tls-ca-file', path);
+          await native.setProperty('tls-verify', 'yes');
+          if (await native.getProperty('tls-verify') != 'yes') {
+            throw StateError('TLS verification not available');
+          }
+          if (!_active(my) || _tvPlayer != p) return true;
+        }
+      }
       // Let a single decoder synchronize both tracks by their stream timestamps.
       // No sidecar, manual delay or audio probe on this path.
       final prepared = Future.wait<void>([
@@ -264,7 +321,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
   }
 
   /// Only an explicit zap can skip once, and only before playback starts.
-  Future<void> _play(int n, int k, {int zapDir = 0, bool reconnect = true, bool legacy = false}) async {
+  Future<void> _play(int n, int k, {int zapDir = 0, bool reconnect = true, bool legacy = false, bool manualSource = false}) async {
     final my = ++token;
     index = (n + channels.length) % channels.length;
     sourceIndex = k < channels[index].sources.length ? k : 0;
@@ -290,6 +347,20 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
 
     if (my != token) return;
     final ch = channels[index];
+    final eligible = !legacy && ch.name != 'Alikhbaria Syria' &&
+        (Platform.isAndroid || widget.recoveryPlayer != null);
+    final saved = eligible ? _prefs.getString(_choice(ch.name)) : null;
+    var tried = -1;
+    int? candidate;
+    if (saved != null && k < ch.sources.length) {
+      final preferred = ch.sources.indexWhere((src) => src.url == saved);
+      if (preferred < 0) {
+        _forget(ch.name);
+      } else if (preferred == k || (k == 0 && !manualSource)) {
+        tried = preferred;
+        if (await _recover(ch, preferred, my)) return;
+      }
+    }
     for (var s = k; s < ch.sources.length; s++) {
       if (my != token || _pausedByLifecycle) return;
       sourceIndex = s;
@@ -351,12 +422,20 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
           _probeAudio(src, my);
         }
         return;
-      } catch (_) {
+      } catch (error) {
         if (_opening == c) _opening = null;
         await c.dispose();
+        if (!_active(my)) return;
+        final reason = classifyTuneFailure(error);
+        debugPrint('Tune failed: ${ch.name} source ${s+1} (${reason.name})');
+        if (eligible && s != tried && canRecover(reason)) {
+          candidate = s;
+        }
       }
     }
-    if (my != token) return;
+    if (!_active(my)) return;
+    if (candidate != null && tried < 0 && await _recover(ch, candidate, my)) return;
+    if (!_active(my)) return;
     if (zapDir != 0 && _hasPlayed && channels.length > 1 && !_pausedByLifecycle) {
       _showSkipHint('تخطي: ${ch.name}');
       await _play(index + zapDir, 0);
@@ -667,7 +746,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       if (srcs.length > 1) {
         final step = k == LogicalKeyboardKey.arrowRight ? 1 : -1;
         final next = (sourceIndex + step + srcs.length) % srcs.length;
-        _play(index, next);
+        _play(index, next, manualSource: true);
       } else {
         _showSkipHint('مصدر وحيد لهذه القناة');
       }
