@@ -1,0 +1,44 @@
+name: Check live TV playback on Android 7.0
+on:
+  push:
+    branches: ['diagnostics/android7-206']
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.run_number == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - name: Verify broadcaster certificate chains and APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for host in cdn.streamlane.tv 183.giatvcdn.com shd-amg-fast.edgenextcdn.net; do
+            echo "Provider $host"
+            timeout 15 openssl s_client -connect "$host:443" -servername "$host" -verify_hostname "$host" </dev/null 2>&1 | grep -E 'depth=|issuer=|Verify return code' || true
+          done
+          gh release download v2.0.6-16 --repo "$GITHUB_REPOSITORY" -p 'app-x86_64-release.apk'
+          echo '12b68d727a831dbcceea69c5561198b7dc720a1e67c8467308a8f313d22481f9  app-x86_64-release.apk' | sha256sum -c -
+      - name: Run the shipped app on API 24
+        run: |
+          set -eu
+          sudo chmod a+rw /dev/kvm
+          sdkmanager 'system-images;android-24;default;x86_64' 'emulator' 'platform-tools' >/dev/null
+          echo no | avdmanager create avd --force -n tv7 -k 'system-images;android-24;default;x86_64'
+          "$ANDROID_HOME/emulator/emulator" -avd tv7 -gpu swiftshader_indirect -no-window -noaudio -no-boot-anim -no-snapshot >emulator.log 2>&1 &
+          trap 'tail -18 emulator.log' EXIT
+          timeout 180 adb wait-for-device
+          timeout 180 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
+          adb shell input keyevent 82
+          adb install app-x86_64-release.apk
+          adb shell am start -n com.roidnet.iptv/.MainActivity
+          sleep 10
+          for num in 6 125; do
+            echo "Channel $num"
+            adb logcat -c
+            adb shell input text "$num"
+            sleep 46
+            adb logcat -d | grep -Ei 'Tune failed|ExoPlayerImplInternal|Caused by:|certificate|SSLHandshake|MediaCodecVideoRenderer|MediaCodecAudioRenderer|Fatal Exception|ExoPlayerImpl: Init|flutter :|MediaCodec:.*error' | sed -E 's@https?://[^ ]+@[media]@g' | head -65 || true
+            adb shell dumpsys media.codec | head -15 || true
+          done
