@@ -1,0 +1,26 @@
+name: Android 7 HLS compatibility
+on:
+  push:
+    branches: ['qa/android7-confirm']
+permissions:
+  contents: read
+jobs:
+  scan:
+    if: github.run_number == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [current]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Inspect certificate on the intermittent media endpoint
+        run: |
+          timeout 15 openssl s_client -connect siloh-ns1.plutotv.net:443 -servername siloh-ns1.plutotv.net -verify_hostname siloh-ns1.plutotv.net </dev/null 2>&1 | grep -E 'depth=|issuer=|Verify return code' || true
+      - name: Run all playlist sources on API 24
+        env:
+          MODE: ${{ matrix.mode }}
+        run: bash qa/scan.sh
