@@ -1,0 +1,63 @@
+name: Compare news playback on Android 7
+on:
+  push:
+    branches: ['qa/iptv-212-news-comparison-b']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download both signed releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for ver in v2.0.11-21 v2.0.12-22; do
+            gh release download "$ver" -p app-x86_64-release.apk -D "$ver"
+          done
+      - name: Compare channel one on the same device
+        run: |
+          set -eu
+          curl --max-time 12 -A Mozilla/5.0 -sS -w "Live endpoint %{http_code} %{time_total}\n" http://185.9.2.18/chid_423/tracks-v1a1/mono.m3u8 -o /dev/null || true
+          sudo chmod a+rw /dev/kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          sdkmanager 'system-images;android-24;default;x86_64' 'emulator' 'platform-tools' >/dev/null
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          export ANDROID_USER_HOME="$HOME/.android"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd --force -n tv7 -k 'system-images;android-24;default;x86_64' --path "$ANDROID_AVD_HOME/tv7.avd"
+          avdmanager list avd
+          printf 'avd.ini.encoding=UTF-8\npath=%s/tv7.avd\ntarget=android-24\n' "$ANDROID_AVD_HOME" > "$ANDROID_AVD_HOME/tv7.ini"
+          test -e "$ANDROID_AVD_HOME/tv7.avd/config.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds
+          "$ANDROID_HOME/emulator/emulator" -avd tv7 -gpu swiftshader_indirect -no-window -noaudio -no-boot-anim -no-snapshot >emulator.log 2>&1 &
+          trap 'tail -18 emulator.log' EXIT
+          timeout 180 adb wait-for-device
+          timeout 180 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
+          adb shell input keyevent 82
+          for ver in v2.0.11-21 v2.0.12-22; do
+            echo "Release $ver"
+            adb install "$ver/app-x86_64-release.apk"
+            adb logcat -c || true
+            adb shell am start -n com.roidnet.iptv/.MainActivity
+            sleep 12
+            num=1
+            moved=0
+            for attempt in 1 2 3 4 5 6; do
+              adb exec-out screencap > /tmp/frameA
+              sleep 2
+              adb exec-out screencap > /tmp/frameB
+              if python3 -c 'import struct; a,b=[open("/tmp/frame"+k,"rb").read() for k in "AB"]; w,h,f=struct.unpack("<III",a[:12]); assert f in (1,2) and len(a)==len(b)==12+w*h*4; idx=range(12+4*w*(h//3),12+4*w*(h*2//3),68); ratio=sum(abs(a[i]-b[i])>14 for i in idx)/len(idx); print("changed sample ratio",ratio); assert ratio>0.01'; then
+                echo "Moving picture: $num, attempt $attempt"
+                moved=1
+                break
+              fi
+              sleep 4
+            done
+            adb logcat -d | grep -Ei 'Tune failed|TV startup|Caused by:|fallback failed|Player ready|MediaCodec.*error|SSLHandshake|TLS verification|mpv.*error' | sed -E 's@https?://[^ ]+@[media]@g' | head -26 || true
+            if [ "$moved" != 1 ]; then echo "Static image: $num"; fi
+            adb uninstall com.roidnet.iptv || true
+            sleep 4
+          done
