@@ -1,0 +1,25 @@
+name: Current Lana HLS network on Android 7
+on:
+  push:
+    branches: ['qa/lana-net-210']
+permissions:
+  contents: read
+jobs:
+  scan:
+    if: github.run_number == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check both playlists and actual media bytes 
+        env:
+          MODE: current
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get -qq install --no-install-recommends -y ffmpeg > /dev/null
+          for path in master.m3u8 1_0/index.m3u8; do
+            timeout 24 ffmpeg -v warning -nostdin -user_agent Mozilla/5.0 -i "https://cdn.streamlane.tv/hls/ltv/$path" -t 3 -f framehash - 2>&1 | sed -E 's@https?://[^ ]+@[media]@g' | head -24 || true
+          done
+          bash qa/scan.sh
