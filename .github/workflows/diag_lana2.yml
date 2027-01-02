@@ -1,0 +1,61 @@
+name: Recheck Lana 209 on Android 7
+on:
+  push:
+    branches: ['qa/lana-direct-jan']
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.run_number == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - name: Test previous release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release download v2.0.9-19 --repo "$GITHUB_REPOSITORY" -p 'app-x86_64-release.apk'
+          echo '3c5f37cc4ecbd6318b8270d9f3c64509ef48a72fd461488c4d05ad7c8b9f97b7  app-x86_64-release.apk'|sha256sum -c -
+          for path in master.m3u8 1_0/index.m3u8; do
+            curl -sSL --max-time 14 -A 'Mozilla/5.0' -o testlist -w "result %{http_code} %{time_total}\n" "https://cdn.streamlane.tv/hls/ltv/$path" || true
+            head -c 400 testlist | sed -E 's/tkn=[0-9]+/token/g' || true
+          done
+          sudo chmod a+rw /dev/kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          sdkmanager 'system-images;android-24;default;x86_64' 'emulator' 'platform-tools' >/dev/null
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          export ANDROID_USER_HOME="$HOME/.android"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd --force -n tv7 -k 'system-images;android-24;default;x86_64' --path "$ANDROID_AVD_HOME/tv7.avd"
+          avdmanager list avd
+          printf 'avd.ini.encoding=UTF-8\npath=%s/tv7.avd\ntarget=android-24\n' "$ANDROID_AVD_HOME" > "$ANDROID_AVD_HOME/tv7.ini"
+          test -e "$ANDROID_AVD_HOME/tv7.avd/config.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds
+          "$ANDROID_HOME/emulator/emulator" -avd tv7 -gpu swiftshader_indirect -no-window -noaudio -no-boot-anim -no-snapshot >emulator.log 2>&1 &
+          trap 'tail -18 emulator.log' EXIT
+          timeout 180 adb wait-for-device
+          timeout 180 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
+          adb shell input keyevent 82
+          adb install app-x86_64-release.apk
+          adb shell am start -n com.roidnet.iptv/.MainActivity
+          sleep 10
+          for n in 6; do
+            echo "Channel $n"
+            adb logcat -c
+            if [ "$n" = 6 ]; then adb shell input keyevent 13; else adb shell input keyevent 8 10 10; fi
+            sleep 4
+            adb shell input keyevent 22
+            sleep 51
+            adb logcat -d | grep -Ei 'Tune failed|ExoPlayerImplInternal|Caused by:|certificate|SSLHandshake|MediaCodecVideoRenderer|Fatal Exception|ExoPlayerImpl: Init|flutter :|mpv|HTTP.*error|MediaCodec:.*error' | sed -E 's@https?://[^ ]+@[media]@g' | head -60 || true
+            adb exec-out screencap > /tmp/frameA
+            sleep 2
+            adb exec-out screencap > /tmp/frameB
+            if python3 -c 'import struct; a,b=[open("/tmp/frame"+k,"rb").read() for k in "AB"]; w,h,f=struct.unpack("<III",a[:12]); assert f in (1,2) and len(a)==len(b)==12+w*h*4; idx=range(12+4*w*(h//3),12+4*w*(h*2//3),68); ratio=sum(abs(a[i]-b[i])>14 for i in idx)/len(idx); print("changed sample ratio",ratio); assert ratio>0.01'; then
+              echo "Moving picture: $n"
+              :
+            else
+              echo "Inconclusive picture: $n"
+            fi
+            adb logcat -d | grep -E 'Tune failed:|CertPathValidatorException' | head -3 || true
+          done
