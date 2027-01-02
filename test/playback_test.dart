@@ -386,24 +386,14 @@ void main() {
     expect(b.urls.last, '/A');
     await close(t);
   });
-  test('legacy HLS masters get direct variants without losing audio settings', () {
-    final list = parseChannels(jsonEncode([
-      {
-        'name': 'Alikhbaria Syria',
-        'sources': [
-          {'url': 'http://185.9.2.18/chid_423/index.m3u8'}
-        ]
-      },
-      {
-        'name': 'Althania (السورية 2)',
-        'sources': [
-          {'url': 'http://live.kwikmotion.com/syriatv02live/syriatv02.smil/playlist.m3u8'}
-        ]
-      }
-    ]))!;
-    expect(list.first.sources.length, 2);
-    expect(list.first.sources.every((s) => s.mpv && s.audioDelaySeconds == 3.3), isTrue);
-    expect(list.last.sources.first.url, contains('720p'));
-    expect(list.last.sources.last.url, endsWith('playlist.m3u8'));
+  test('published direct variants preserve news sync and second channel fallback', () async {
+    final list = parseChannels(await rootBundle.loadString('assets/channels.json'))!;
+    final news = list.singleWhere((c) => c.name == 'Alikhbaria Syria');
+    final second = list.singleWhere((c) => c.name == 'Althania (السورية 2)');
+    expect(news.sources.length, 2);
+    expect(news.sources.first.url, endsWith('tracks-v1a1/mono.m3u8'));
+    expect(news.sources.every((s) => s.mpv && s.audioDelaySeconds == 3.3), isTrue);
+    expect(second.sources.first.url, contains('720p'));
+    expect(second.sources.last.url, endsWith('playlist.m3u8'));
   });
 }

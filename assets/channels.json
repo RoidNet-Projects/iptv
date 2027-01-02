@@ -110,15 +110,29 @@
   "sources": [
    {
     "type": "hls",
-    "url": "https://cdn.streamlane.tv/hls/ltv/master.m3u8",
+    "url": "https://cdn.streamlane.tv/hls/ltv/1_0/index.m3u8",
     "ref": "",
     "q": 576
    },
    {
     "type": "hls",
-    "url": "https://cdn.streamlane.tv/hls/ltv/1_0/index.m3u8",
+    "url": "https://cdn.streamlane.tv/hls/ltv/master.m3u8",
     "ref": "",
     "q": 576
+   }
+  ],
+  "cat": "قنوات سورية"
+ },
+ {
+  "name": "Prime",
+  "logo": "http://wh736718.ispot.cc/logos/46b14b4ab9ee.png",
+  "group": "General",
+  "sources": [
+   {
+    "type": "hls",
+    "url": "http://cdn.bestream.io/prime/prime.m3u8",
+    "ref": "",
+    "q": 1080
    }
   ],
   "cat": "قنوات سورية"
@@ -2033,20 +2047,6 @@
    {
     "type": "hls",
     "url": "http://kwtsplta.cdn.mangomolo.com/spl/smil:spl.stream.smil/chunklist.m3u8",
-    "ref": "",
-    "q": 1080
-   }
-  ],
-  "cat": "قنوات رياضية"
- },
- {
-  "name": "Prime",
-  "logo": "http://wh736718.ispot.cc/logos/46b14b4ab9ee.png",
-  "group": "General;Sports",
-  "sources": [
-   {
-    "type": "hls",
-    "url": "http://cdn.bestream.io/prime/prime.m3u8",
     "ref": "",
     "q": 1080
    }

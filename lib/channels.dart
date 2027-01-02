@@ -39,7 +39,7 @@ List<Channel>? parseChannels(String body) {
     final data = jsonDecode(body);
     if (data is! List || data.isEmpty) return null;
     final out = <Channel>[];
-    for (final c in organize(data)) {
+    for (final c in validChannels(data)) {
       final srcs = <Source>[];
       for (final s in (c['sources'] as List)) {
         final audioDelay =
@@ -79,4 +79,14 @@ Future<List<Channel>?> refreshChannels() async {
   } catch (_) {
     return null;
   }
+}
+
+bool samePlayback(Channel a, Channel b) {
+  if (a.sources.length != b.sources.length) return false;
+  for (var i = 0; i < a.sources.length; i++) {
+    final x = a.sources[i], y = b.sources[i];
+    if (x.url != y.url || x.referrer != y.referrer ||
+        x.mpv != y.mpv || x.audioDelaySeconds != y.audioDelaySeconds) return false;
+  }
+  return true;
 }

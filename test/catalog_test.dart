@@ -4,9 +4,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:roidnet_tv/catalog.dart';
 import 'package:roidnet_tv/channels.dart';
 import 'package:roidnet_tv/main.dart';
+
+const syrian = 'قنوات سورية';
+const shahid = 'شاهد';
 
 void main() {
   test('published and fallback lists have the same unique category runs', () {
@@ -22,110 +24,74 @@ void main() {
     expect(cats.toSet().expand((cat) => cats.where((c) => c == cat)), cats);
   });
 
-  test('Prime is number seven immediately before Maraya even after refresh', () {
+  test('published catalog mirrors every row, source and category in file order', () {
+    final body = File('public/channels.json').readAsStringSync();
+    final raw = jsonDecode(body) as List;
+    final list = parseChannels(body)!;
+    expect(list, hasLength(381));
+    expect(list.expand((c) => c.sources), hasLength(445));
+    expect(list.map((c) => c.name).toSet(), hasLength(list.length));
+    for (var i = 0; i < raw.length; i++) {
+      expect(list[i].name, raw[i]['name']);
+      expect(list[i].cat, raw[i]['cat']);
+      expect(list[i].logo, raw[i]['logo']);
+      expect(list[i].sources.map((s) => s.url), (raw[i]['sources'] as List).map((s) => s['url']));
+    }
+    expect(list[5].sources.map((s) => Uri.parse(s.url).path),
+        ['/hls/ltv/1_0/index.m3u8', '/hls/ltv/master.m3u8']);
+    expect(list[6].cat, syrian);
+    expect(list[7].cat, shahid);
+  });
+
+  test('publisher can move, rename, recategorize and remove any station', () {
     final raw = jsonDecode(File('assets/channels.json').readAsStringSync()) as List;
-    final first = organize(raw);
-    expect(first.skip(5).take(4).map((c) => c['name']), [
-      'Lana TV', 'Prime', 'Maraya', 'باب الحارة (شاهد الشام)'
-    ]);
-    expect(first.where((c) => c['name'] == 'Prime'), hasLength(1));
-    expect(organize(first), first);
-    final prime = raw.removeAt(raw.indexWhere((c) => c['name'] == 'Prime'));
-    expect(first[6]['cat'], syrian);
-    expect(first[7]['cat'], shahid);
-    expect(organize([<String, dynamic>{...prime, 'cat': syrian}, ...raw]).first['name'], 'Prime');
-    final withoutPrime = organize(raw);
-    expect(withoutPrime.where((c) => c['name'] == 'Prime'), isEmpty);
-    expect(first.where((c) => c['name'] != 'Prime'), withoutPrime);
+    final changed = [raw[7], raw[0], raw[6], raw[5], raw[8]];
+    changed[0]['cat'] = 'تجربة';
+    changed[1]['cat'] = '';
+    changed[2]['cat'] = 'قنوات رياضية';
+    changed[3]['cat'] = 'تجربة';
+    changed[4]['name'] = 'Bab Al Hara';
+    final list = parseChannels(jsonEncode(changed))!;
+    expect(list.map((c) => c.name), ['Maraya','Alikhbaria Syria','Prime','Lana TV','Bab Al Hara']);
+    expect(list.map((c) => c.cat), ['تجربة', '', 'قنوات رياضية', 'تجربة', shahid]);
+    expect(parseChannels(jsonEncode(changed.take(2).toList())), hasLength(2));
   });
 
-  test('Lana opens direct HLS first without duplicating or losing its master', () {
-    const master = 'https://cdn.streamlane.tv/hls/ltv/master.m3u8';
-    const direct = 'https://cdn.streamlane.tv/hls/ltv/1_0/index.m3u8';
-    for (final links in [[master], [master, direct], [direct, master]]) {
-      final result = organize([{
-        'name': 'Lana TV',
-        'sources': [for (final link in links) {'url':link, 'ref':'https://test.tv'}],
-      }]);
-      final sources = result.single['sources'] as List;
-      expect(sources.map((s) => s['url']), [direct, master]);
-      expect(sources.every((s) => s['ref'] == 'https://test.tv'), isTrue);
-      expect(organize(result), result);
-    }
-  });
-
-  test('online aliases share a row and preserve distinct sources and audio', () {
+  test('no implicit alias merges, retired URL bans or injected variants', () {
+    const links = ['https://cdn.streamlane.tv/hls/ltv/master.m3u8',
+      'http://turkmedya-live.ercdn.net/tv24/tv24.m3u8'];
     final raw = [
-      for (final pair in [
-        ('Al-Souriya TV', 1),
-        ('Alsuria | السورية', 2),
-        ('Syria TV', 3),
-        ('Bab Al Hara', 4),
-        ('Shahid Alsham | شاهد الشام', 5),
-        ('Bab Al Hara', 4)
-      ])
-        {
-          'name': pair.$1,
-          'sources': [
-            {'url': 'https://test.tv/${pair.$2}', if (pair.$2 == 2) 'mpv': true}
-          ]
-        }
+      for (final n in ['Lana TV','السورية','Al-Souriya TV','Radio FM','Shahid Movies'])
+        {'name': n,'cat':'اختبار','sources':[for(final u in links) {'url':u}]}
     ];
-    final merged = organize(raw);
-    expect(organize(merged), merged);
     final list = parseChannels(jsonEncode(raw))!;
-    expect(list.length, 3);
-    expect(list.first.sources.length, 2);
-    expect(list.first.sources.last.mpv, isTrue);
-    expect(list[1].sources.length, 2);
-    expect(list.last.name, 'Syria TV');
-  });
-
-  test('old online delay migrates without changing other mpv streams', () {
-    final list = parseChannels(jsonEncode([
-      for (final name in ['Alikhbaria Syria', 'Other', 'Third'])
-        {
-          'name': name,
-          'sources': [
-            {
-              'url': 'https://test.tv/$name',
-              'mpv': true,
-              if (name != 'Third') 'audio_delay_seconds': name == 'Other' ? 0.75 : 2
-            }
-          ]
-        }
-    ]))!;
-    expect(list.map((c) => c.sources.single.audioDelaySeconds), [3.3, 0.75, null]);
-    expect(list.every((c) => c.sources.single.mpv), isTrue);
-  });
-
-  test('news upgrades 2.3s once and respects future manual tuning', () {
-    for (final delay in [2.3, 3.3, 3.7]) {
-      final input = [
-        {
-          'name': 'Alikhbaria Syria',
-          'sources': [
-            {'url': 'https://test.tv/live', 'audio_delay_seconds': delay}
-          ]
-        }
-      ];
-      final stream = organize(organize(input)).single['sources'].single;
-      expect(stream['audio_delay_seconds'], delay == 2.3 ? 3.3 : delay);
+    expect(list.map((c) => c.name), raw.map((c) => c['name']));
+    for (final c in list) {
+      expect(c.cat,'اختبار');
+      expect(c.sources.map((s) => s.url),links);
     }
   });
 
-  test('replacement streams survive stale links and duplicates', () {
+  test('invalid responses do not replace the cache', () {
+    for (final body in ['bad','[]','{}','[null]', '[{"name":"x","sources":[{"url":"file:///tmp"}]}]']) {
+      expect(parseChannels(body), isNull);
+    }
+  });
+
+  test('metadata changes preserve decoder, source edits restart it', () {
+    Channel station(String cat, String url, {double? delay}) =>
+        Channel('TV', '', '', [Source(url,'',audioDelaySeconds:delay)], cat:cat);
+    expect(samePlayback(station('A','a'),station('B','a')),isTrue);
+    expect(samePlayback(station('A','a'),station('A','b')),isFalse);
+    expect(samePlayback(station('A','a'),station('A','a',delay:1)),isFalse);
+  });
+
+  test('explicit server audio parameters are preserved', () {
     final list = parseChannels(jsonEncode([
-      for (final name in ['24 TV', 'Backup'])
-        {
-          'name': name,
-          'sources': [
-            {'url': 'http://turkmedya-live.ercdn.net/tv24/tv24.m3u8'},
-            {'url': 'https://test.tv/new'}
-          ]
-        }
+      {'name':'Alikhbaria Syria','sources':[{'url':'https://test.tv/1','mpv':true,'audio_delay_seconds':3.7}]}
     ]))!;
-    expect(list.single.sources.single.url, 'https://test.tv/new');
+    expect(list.single.sources.single.audioDelaySeconds,3.7);
+    expect(list.single.sources.single.mpv,isTrue);
   });
 
   testWidgets('remote skips headers, opens folded categories and clamps ends', (tester) async {

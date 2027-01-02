@@ -12,7 +12,6 @@ import 'audioprobe.dart';
 import 'audio_sync.dart';
 import 'recovery.dart';
 import 'channels.dart';
-import 'catalog.dart' show channelName;
 
 Future<bool> detectTV() async {
   if (!Platform.isAndroid) return false;
@@ -149,7 +148,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       return;
     }
     _rebuildRows();
-    final savedName = channelName(lastName ?? '');
+    final savedName = lastName ?? '';
     final last = channels.indexWhere((c) => c.name == savedName);
     final first = token + 1;
     await _play(last < 0 ? 0 : last, 0);
@@ -177,18 +176,17 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       return;
     final old = channels[index];
     final next = list.indexWhere((c) => c.name == old.name);
-    if (next < 0) return;
-    final sources = list[next].sources;
-    if ((video != null || _tvReady) &&
-        (sources.length != old.sources.length ||
-            sources.asMap().entries.any((e) => e.value.url != old.sources[e.key].url))) return;
+    // A reorder, category edit or logo change must not restart playback.
+    // If the publisher replaces the stream, dispose the old decoder once.
+    final restart = next < 0 || !samePlayback(old, list[next]);
     setState(() {
       channels = list;
-      index = next;
-      if (sourceIndex >= sources.length) sourceIndex = 0;
+      index = next < 0 ? index.clamp(0, list.length - 1) : next;
+      if (restart) sourceIndex = 0;
       _refreshed = null;
       _rebuildRows();
     });
+    if (restart) unawaited(_play(index, 0));
   }
 
   /// Lazily creates the audio-only sidecar player (once per app run).
@@ -376,7 +374,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
     // Try the independent TLS stack once, retaining native sources on failure.
     if (eligible && Platform.isAndroid && tried < 0 && k == 0 && !manualSource &&
         ch.name == 'Lana TV' && ch.sources.isNotEmpty &&
-        ch.sources.first.url == 'https://cdn.streamlane.tv/hls/ltv/1_0/index.m3u8') {
+        Uri.parse(ch.sources.first.url).host == 'cdn.streamlane.tv') {
       int? sdk;
       try {
         sdk = await const MethodChannel('roidnet/device').invokeMethod<int>('sdkInt');
@@ -443,6 +441,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         }
         setState(() => video = c);
         _applyRefresh();
+        if (my != token) return;
         // Known MP2 source: bring the sound in right away.
         if (src.mpv) {
           unawaited(_startMpvAudio(src, my));
@@ -653,10 +652,11 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
   }
 
   /// Folds/unfolds a category; the cursor stays on its header row.
-  void _toggleCat(String cat) {
+  void _toggleCat(_CatHead header) {
+    final cat = header.cat;
     if (!openCats.remove(cat)) openCats.add(cat);
     _rebuildRows();
-    setState(() => listIndex = rows.indexWhere((r) => r is _CatHead && r.cat == cat));
+    setState(() => listIndex = rows.indexWhere((r) => r is _CatHead && r.first == header.first));
     WidgetsBinding.instance.addPostFrameCallback((_) => _scrollTo());
   }
 
@@ -708,6 +708,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
   void _handleBack() {
     if (showList) {
       setState(() => showList = false);
+      _applyRefresh();
       return;
     }
     if (showExitHint) {
@@ -752,7 +753,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
         // The list stays open either way; close only with Exit/Back.
         final r = rows.isEmpty ? null : rows[listIndex];
         if (r is _CatHead) {
-          _toggleCat(r.cat);
+          _toggleCat(r);
         } else if (r is int) {
           _play(r, 0);
         }
@@ -839,7 +840,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
           behavior: HitTestBehavior.opaque,
           onTap: () {
             if (showList) {
-              setState(() => showList = false);
+              _handleBack();
             } else {
               _openList();
             }
@@ -1087,12 +1088,12 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
   /// A collapsible category header: OK/tap folds or unfolds the group below.
   Widget _catRow(int i, _CatHead h) {
     final selected = i == listIndex;
-    final playing = channels.isEmpty ? false : channels[index].cat == h.cat;
+    final playing = index >= h.first && index < h.first + h.count;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: () {
         listIndex = i;
-        _toggleCat(h.cat);
+        _toggleCat(h);
       },
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
