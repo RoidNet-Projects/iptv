@@ -1,0 +1,168 @@
+name: IPTV playback verification and APK 2.0.11
+on:
+  push:
+    branches: ['release/iptv-2.0.11-21-syria']
+permissions:
+  contents: write
+jobs:
+  build-android:
+    name: Test and build signed APKs
+    if: github.run_number == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      APP_NAME: ${{ github.event.repository.name }}
+      GRADLE_OPTS: >-
+        -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g"
+        -Dorg.gradle.daemon=false
+        -Dorg.gradle.vfs.watch=false
+        -Dorg.gradle.parallel=true
+        -Dorg.gradle.caching=true
+      JAVA_OPTS: "-Xmx3g"
+      FLUTTER_NO_INTERACTIVE: true
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Cache Build Artifacts (Gradle & Pub)
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.pub-cache
+          key: ${{ runner.os }}-build-v3-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties', 'pubspec.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-build-v3-
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: Accept Android Licenses
+        run: yes | flutter doctor --android-licenses || true
+
+      - name: Generate Android Host Project
+        run: bash scripts/setup.sh
+
+      - name: Prepare Android Signing
+        run: |
+          # Create key.properties dynamically
+          echo "storePassword=${{ secrets.KEYSTORE_STORE_PASSWORD }}" > android/key.properties
+          echo "keyPassword=${{ secrets.KEYSTORE_KEY_PASSWORD }}" >> android/key.properties
+          echo "keyAlias=${{ secrets.KEYSTORE_KEY_ALIAS }}" >> android/key.properties
+          echo "storeFile=upload-key.jks" >> android/key.properties
+          
+          # Decode Keystore from Secrets
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/upload-key.jks
+          
+          # Fix common environment issues (Windows Java paths)
+          sed -i '/org.gradle.java.home/d' android/gradle.properties || true
+
+      - name: Update Version Numbers
+        run: |
+          sed -i "s/^version: .*/version: 2.0.11+21/" pubspec.yaml
+          echo "✅ Build Version: 2.0.11+21"
+
+      - name: Debug - Inspect build.gradle.kts
+        run: |
+          echo "📂 Inspecting: android/app/build.gradle.kts"
+          cat android/app/build.gradle.kts
+          echo "✅ Inspection Complete"
+
+      - name: Install Dependencies
+        run: |
+          flutter clean
+          flutter pub get
+          # Patch third-party packages still using deprecated proguard-android.txt under AGP 9
+          find ~/.pub-cache/hosted/pub.dev/ -name "build.gradle" -exec sed -i "s/proguard-android\.txt/proguard-android-optimize\.txt/g" {} + || true
+
+      - name: Verify playback behavior
+        run: flutter test --no-pub -r expanded
+      - name: Build signed APKs
+        run: flutter build apk --release --split-per-abi --no-pub --android-skip-build-dependency-validation
+      - name: Verify signatures
+        run: |
+          signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
+          for apk in build/app/outputs/flutter-apk/*-release.apk; do
+            "$signer" verify "$apk"
+            sha256sum "$apk"
+          done
+      - name: Confirm TLS root and test both broadcasts on API 24
+        run: |
+          set -eu
+          openssl x509 -in tv/res/raw/isrg_root_x2.pem -outform DER | sha256sum | grep -q '^69729b8e15a86efc177a57afb7171dfc64add28c2fca8cf1507e34453ccb1470'
+          openssl x509 -in tv/res/raw/isrg_root_x1.pem -outform DER | sha256sum | grep -q '^96bcec06264976f37460779acf28c5a7cfe8a3c0aae11a8ffcee05c0bddf08c6'
+          cp build/app/outputs/flutter-apk/app-x86_64-release.apk .
+          sudo chmod a+rw /dev/kvm
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
+          sdkmanager 'system-images;android-24;default;x86_64' 'emulator' 'platform-tools' >/dev/null
+          export ANDROID_AVD_HOME="$HOME/.android/avd"
+          export ANDROID_USER_HOME="$HOME/.android"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd --force -n tv7 -k 'system-images;android-24;default;x86_64' --path "$ANDROID_AVD_HOME/tv7.avd"
+          avdmanager list avd
+          printf 'avd.ini.encoding=UTF-8\npath=%s/tv7.avd\ntarget=android-24\n' "$ANDROID_AVD_HOME" > "$ANDROID_AVD_HOME/tv7.ini"
+          test -e "$ANDROID_AVD_HOME/tv7.avd/config.ini"
+          "$ANDROID_HOME/emulator/emulator" -list-avds
+          "$ANDROID_HOME/emulator/emulator" -avd tv7 -gpu swiftshader_indirect -no-window -noaudio -no-boot-anim -no-snapshot >emulator.log 2>&1 &
+          trap 'tail -18 emulator.log' EXIT
+          timeout 180 adb wait-for-device
+          timeout 180 bash -c 'until adb shell getprop sys.boot_completed | grep -q 1; do sleep 2; done'
+          adb shell input keyevent 82
+          adb install app-x86_64-release.apk
+          adb shell am start -n com.roidnet.iptv/.MainActivity
+          sleep 10
+          for num in 6 7 8 9 6; do
+            echo "Testing channel $num"
+            keys=""
+            for (( i=0; i<${#num}; i++ )); do keys="$keys $((7+${num:i:1}))"; done
+            adb logcat -c
+            adb shell input keyevent $keys
+            sleep 9
+            moved=0
+            for attempt in 1 2 3 4 5; do
+              adb exec-out screencap > /tmp/frameA
+              sleep 2
+              adb exec-out screencap > /tmp/frameB
+              if python3 -c 'import struct; a,b=[open("/tmp/frame"+k,"rb").read() for k in "AB"]; w,h,f=struct.unpack("<III",a[:12]); assert f in (1,2) and len(a)==len(b)==12+w*h*4; idx=range(12+4*w*(h//3),12+4*w*(h*2//3),68); ratio=sum(abs(a[i]-b[i])>14 for i in idx)/len(idx); print("changed sample ratio",ratio); assert ratio>0.01'; then
+                echo "Moving picture: $num, attempt $attempt"
+                moved=1
+                break
+              fi
+              sleep 4
+            done
+            adb logcat -d | grep -Ei 'Tune failed|TV startup|Caused by:|fallback failed|Player ready|MediaCodec.*error|SSLHandshake|TLS verification|mpv.*error' | sed -E 's@https?://[^ ]+@[media]@g' | head -26 || true
+            if [ "$moved" != 1 ]; then echo "Static image: $num"; fi
+            if [ "$num" = 6 ] && [ "$moved" = 1 ]; then lana=$(( ${lana:-0} + 1 )); fi
+            if [ "$num" = 7 ] && [ "$moved" = 1 ]; then prime=1; fi
+          done
+          test "${lana:-0}" = 2 && test "${prime:-0}" = 1
+          if [ "${lana:-0}" != 2 ] || [ "${prime:-0}" != 1 ]; then exit 1; fi
+
+      - name: Prevent duplicate publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v2.0.11-21 >/dev/null 2>&1; then exit 1; fi
+
+      - name: Save installable packages in this private repository
+        uses: softprops/action-gh-release@v2
+        with:
+          target_commitish: ${{ github.sha }}
+          tag_name: v2.0.11-21
+          name: RoidNet TV 2.0.11 (21)
+          files: build/app/outputs/flutter-apk/*-release.apk
+          fail_on_unmatched_files: true
+          prerelease: true
+

@@ -17,6 +17,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/channels.json
+    - tv/res/raw/isrg_root_x2.pem
     - public/logos/
 
 dev_dependencies:

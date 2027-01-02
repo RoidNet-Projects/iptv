@@ -81,6 +81,9 @@ const _corrections = <String, String>{
 };
 
 String categoryFor(String name, String cat) {
+  // Only repair the stale sports classification in the old feed.
+  // A publisher-supplied replacement category and order take precedence.
+  if (name == 'Prime' && cat == 'قنوات رياضية') return syrian;
   if (_featured.contains(name) || name.startsWith('Shahid ')) return shahid;
   if (_corrections.containsKey(name)) return _corrections[name]!;
   if (RegExp(r'\b(Radio|FM)\b', caseSensitive: false).hasMatch(name)) return 'إذاعات';
@@ -240,8 +243,8 @@ List<Entry> organize(List<dynamic> input) {
       // manifest's inconsistent advertised resolution on some players.
       if (name == 'Lana TV' &&
           (source['url'] == 'http://cdn.streamlane.tv/hls/ltv/master.m3u8' || source['url'] == _lanaMaster)) {
-        _appendSource(target, {...source, 'url': _lanaMaster});
         _appendSource(target, {...source, 'url': _lanaMedia});
+        _appendSource(target, {...source, 'url': _lanaMaster});
       } else {
         _appendSource(target, source);
       }

@@ -289,7 +289,7 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       if (recovery) {
         final native = p.platform;
         if (native is NativePlayer) {
-          final path = await systemRoots().timeout(const Duration(seconds: 3));
+          final path = await playbackRoots(src.url).timeout(const Duration(seconds: 3));
           if (!_active(my) || _tvPlayer != p) return true;
           await native.setProperty('tls-ca-file', path);
           await native.setProperty('tls-verify', 'yes');
@@ -321,8 +321,9 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       setState(() => _tvReady = true);
       _applyRefresh();
       return true;
-    } catch (_) {
+    } catch (error) {
       if (my != token || !mounted) return true;
+      debugPrint('TV startup failed: ${classifyTuneFailure(error).name}');
       setState(() => _tvVideo = null);
       await _closeTV();
       return my != token || _pausedByLifecycle;
@@ -369,6 +370,23 @@ class _ZapperPageState extends State<ZapperPage> with WidgetsBindingObserver {
       } else if (preferred == k || (k == 0 && !manualSource)) {
         tried = preferred;
         if (await _recover(ch, preferred, my)) return;
+      }
+    }
+    // Android 7 times out before the native player reads Lana's HLS playlist.
+    // Try the independent TLS stack once, retaining native sources on failure.
+    if (eligible && Platform.isAndroid && tried < 0 && k == 0 && !manualSource &&
+        ch.name == 'Lana TV' && ch.sources.isNotEmpty &&
+        ch.sources.first.url == 'https://cdn.streamlane.tv/hls/ltv/1_0/index.m3u8') {
+      int? sdk;
+      try {
+        sdk = await const MethodChannel('roidnet/device').invokeMethod<int>('sdkInt');
+      } on PlatformException {
+        // Keep normal player selection if the OS version is unavailable.
+      }
+      if (!_active(my)) return;
+      if (sdk == 24 || sdk == 25) {
+        tried = 0;
+        if (await _recover(ch, 0, my)) return;
       }
     }
     for (var s = k; s < ch.sources.length; s++) {
