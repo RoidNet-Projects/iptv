@@ -232,6 +232,25 @@ void main() {
     expect(b.streams.keys, [1]);
     await close(t);
   });
+  testWidgets('remote number 7 selects Prime and up selects Maraya from cached catalog', (t) async {
+    final body = (await t.runAsync(() => rootBundle.loadString('assets/channels.json')))!;
+    SharedPreferences.setMockInitialValues({'cache': body, 'lastName': 'Lana TV'});
+    await open(t);
+    expect(b.urls.single, '/hls/ltv/1_0/index.m3u8');
+    await t.sendKeyEvent(LogicalKeyboardKey.digit7);
+    await t.pump(const Duration(milliseconds: 1600));
+    await t.pump();
+    expect(b.urls.last, '/prime/prime.m3u8');
+    final dynamic state = t.state(find.byType(ZapperPage));
+    expect(state.index, 6);
+    await up(t);
+    expect(state.index, 7);
+    expect(state.channels[7].name, 'Maraya');
+    await up(t);
+    expect(state.channels[8].name, 'باب الحارة (شاهد الشام)');
+    await close(t);
+  });
+
   Future<void> tuneSouriya(WidgetTester t) async {
     final list = jsonDecode((await t.runAsync(() => rootBundle.loadString('assets/channels.json')))!) as List;
     final station = list.singleWhere((c) => c['name'] == 'Al-Souriya TV');

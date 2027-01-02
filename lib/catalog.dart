@@ -1,7 +1,7 @@
 const syrian = 'قنوات سورية';
 const shahid = 'شاهد';
 const _bab = 'باب الحارة (شاهد الشام)';
-const _featured = ['Maraya', _bab];
+const _featured = ['Prime', 'Maraya', _bab];
 const _categories = [
   syrian,
   shahid,
@@ -240,8 +240,8 @@ List<Entry> organize(List<dynamic> input) {
       // manifest's inconsistent advertised resolution on some players.
       if (name == 'Lana TV' &&
           (source['url'] == 'http://cdn.streamlane.tv/hls/ltv/master.m3u8' || source['url'] == _lanaMaster)) {
-        _appendSource(target, {...source, 'url': _lanaMaster});
         _appendSource(target, {...source, 'url': _lanaMedia});
+        _appendSource(target, {...source, 'url': _lanaMaster});
       } else {
         _appendSource(target, source);
       }
