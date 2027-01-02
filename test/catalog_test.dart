@@ -17,9 +17,41 @@ void main() {
     final cats = list.map((c) => c.cat).toList();
     expect(cats.first, syrian);
     expect(list.singleWhere((c) => c.name == 'Alalam News Channel Syria').cat, 'قنوات إخبارية');
-    expect(list.skipWhile((c) => c.cat == syrian).take(2).map((c) => c.name),
-        ['Maraya', 'باب الحارة (شاهد الشام)']);
+    expect(list.skip(6).take(3).map((c) => c.name),
+        ['Prime', 'Maraya', 'باب الحارة (شاهد الشام)']);
     expect(cats.toSet().expand((cat) => cats.where((c) => c == cat)), cats);
+  });
+
+  test('Prime is number seven immediately before Maraya even after refresh', () {
+    final raw = jsonDecode(File('assets/channels.json').readAsStringSync()) as List;
+    final first = organize(raw);
+    expect(first.skip(5).take(4).map((c) => c['name']), [
+      'Lana TV', 'Prime', 'Maraya', 'باب الحارة (شاهد الشام)'
+    ]);
+    expect(first.where((c) => c['name'] == 'Prime'), hasLength(1));
+    expect(organize(first), first);
+    final prime = raw.removeAt(raw.indexWhere((c) => c['name'] == 'Prime'));
+    expect(first[6]['cat'], syrian);
+    expect(first[7]['cat'], shahid);
+    expect(organize([{...prime, 'cat': syrian}, ...raw]).first['name'], 'Prime');
+    final withoutPrime = organize(raw);
+    expect(withoutPrime.where((c) => c['name'] == 'Prime'), isEmpty);
+    expect(first.where((c) => c['name'] != 'Prime'), withoutPrime);
+  });
+
+  test('Lana opens direct HLS first without duplicating or losing its master', () {
+    const master = 'https://cdn.streamlane.tv/hls/ltv/master.m3u8';
+    const direct = 'https://cdn.streamlane.tv/hls/ltv/1_0/index.m3u8';
+    for (final links in [[master], [master, direct], [direct, master]]) {
+      final result = organize([{
+        'name': 'Lana TV',
+        'sources': [for (final link in links) {'url':link, 'ref':'https://test.tv'}],
+      }]);
+      final sources = result.single['sources'] as List;
+      expect(sources.map((s) => s['url']), [direct, master]);
+      expect(sources.every((s) => s['ref'] == 'https://test.tv'), isTrue);
+      expect(organize(result), result);
+    }
   });
 
   test('online aliases share a row and preserve distinct sources and audio', () {

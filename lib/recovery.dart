@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:flutter/services.dart' show rootBundle;
 
 enum TuneFailure { timeout, decoder, certificate, unavailable, network, other }
 
@@ -26,7 +27,7 @@ bool canRecover(TuneFailure reason) =>
     reason == TuneFailure.timeout || reason == TuneFailure.decoder || reason == TuneFailure.other;
 
 // libmpv uses a separate TLS implementation. Supply only the read-only
-// Android system roots, and only when the alternate player is actually used.
+// Android system roots by default. Match the app X2 policy for Lana.
 Future<String>? _roots;
 Future<String> systemRoots() => _roots ??= _writeRoots().catchError((Object e) {
   _roots = null;
@@ -49,5 +50,22 @@ Future<String> _writeRoots() async {
   if (buffer.isEmpty) throw StateError('No system roots available');
   final out = File('${Directory.systemTemp.path}/roidnet_system_roots.pem');
   await out.writeAsString(buffer.toString(), flush: true);
+  return out.path;
+}
+
+Future<String>? _lanaRoots;
+Future<String> playbackRoots(String url) {
+  if (Uri.parse(url).host != 'cdn.streamlane.tv') return systemRoots();
+  return _lanaRoots ??= _writeLanaRoots().catchError((Object e) {
+    _lanaRoots = null;
+    throw e;
+  });
+}
+
+Future<String> _writeLanaRoots() async {
+  final path = await systemRoots();
+  final pem = await rootBundle.loadString('tv/res/raw/isrg_root_x2.pem');
+  final out = File('$path.lana');
+  await out.writeAsString((await File(path).readAsString()) + pem, flush: true);
   return out.path;
 }

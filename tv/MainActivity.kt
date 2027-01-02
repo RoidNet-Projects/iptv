@@ -16,6 +16,8 @@ class MainActivity : FlutterActivity() {
                     result.success(type == Configuration.UI_MODE_TYPE_TELEVISION ||
                         packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) ||
                         packageManager.hasSystemFeature(PackageManager.FEATURE_TELEVISION))
+                } else if (call.method == "sdkInt") {
+                    result.success(android.os.Build.VERSION.SDK_INT)
                 } else {
                     result.notImplemented()
                 }
